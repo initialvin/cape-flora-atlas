@@ -1005,6 +1005,232 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
     .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+    /* Map Layer Dynamic Brief & Stratigraphic Timeline */
+    .layer-brief {
+      padding: 15px 18px 17px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-panel);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+    .layer-brief-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      margin-bottom: 8px;
+    }
+    .layer-brief-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .layer-brief-badge {
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .layer-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 10px 0 12px;
+    }
+    .swatch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 600;
+    }
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .strata-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .strata-card {
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--sc, var(--accent));
+      border-radius: 10px;
+      padding: 9px 11px;
+      min-width: 0;
+    }
+    .strata-age { font-size: 11px; color: var(--accent); font-weight: 700; }
+    .strata-name { font-size: 13px; color: var(--text); font-weight: 700; margin: 2px 0 3px; font-family: var(--font-display); }
+    .strata-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* Fynbos Showcase & Concept Contrast Strip */
+    .fynbos-triad {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .triad-box {
+      background: var(--surface-panel);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--tb, var(--accent));
+      border-radius: 14px;
+      padding: 13px 15px;
+      min-width: 0;
+    }
+    .triad-box h4 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--text);
+    }
+    .triad-meta { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-bottom: 5px; }
+    .triad-box p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.62; }
+
+    /* Interactive 6-Topic Evolutionary Deck & Stage */
+    .topic-deck {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .topic-btn {
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 15px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--surface-panel);
+      color: var(--text);
+      font-family: inherit;
+      touch-action: manipulation;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background-color 0.2s;
+    }
+    .topic-btn::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3.5px;
+      background: var(--tc, var(--accent));
+      opacity: 0.72;
+    }
+    .topic-btn:hover { border-color: var(--border-strong); }
+    .topic-btn:active { transform: scale(1.02); }
+    .topic-btn.is-active {
+      border-color: var(--tc, var(--accent));
+      background: var(--surface-elev);
+    }
+    .topic-btn-meta { font-size: 11.5px; color: var(--tc, var(--accent)); font-weight: 700; letter-spacing: 0.05em; }
+    .topic-btn-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin: 2px 0; line-height: 1.35; }
+    .topic-btn-hint { font-size: 11.5px; color: var(--subtle); }
+    .topic-stage-card {
+      background: var(--surface-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px 18px;
+      margin-top: 8px;
+    }
+    .topic-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .topic-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .topic-h3 { font-family: var(--font-display); font-size: clamp(1.2rem, 3.2vw, 1.58rem); line-height: 1.32; margin: 0 0 8px; }
+    .topic-lead { font-size: 14.5px; color: var(--text); margin: 0 0 12px; line-height: 1.68; max-width: 56em; }
+    .topic-prose { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .topic-prose p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.72; }
+    .topic-hi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .topic-hi {
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .topic-hi strong { display: block; font-size: 13px; color: var(--accent); margin-bottom: 4px; }
+    .topic-hi span { font-size: 12.8px; color: var(--muted); line-height: 1.58; display: block; }
+
+    /* Collapsible References Drawer */
+    .ref-drawer {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-panel);
+      overflow: hidden;
+    }
+    .ref-drawer > summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .ref-drawer > summary::-webkit-details-marker { display: none; }
+    .ref-drawer > summary::after {
+      content: "展開查閱 ▾";
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .ref-drawer[open] > summary::after { content: "收合文獻 ▴"; }
+    .ref-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .ref-group { margin-top: 11px; }
+    .ref-group h4 {
+      margin: 0 0 5px;
+      font-size: 12.5px;
+      color: var(--accent);
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+    }
+    .ref-list { margin: 0; padding-left: 18px; }
+    .ref-list li { margin-bottom: 4px; }
+    .ref-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--subtle);
+    }
+
   </style>
 </head>
 <body>
@@ -1073,12 +1299,47 @@
             <canvas class="q-veil" aria-hidden="true"></canvas>
             <div class="q-scrim" aria-hidden="true"></div>
             <div class="q-content">
-              <h3>球根地中植物</h3>
-              <div class="q-sub">Geophytes · 火後群芳</div>
-              <p>以深埋地下之球莖、塊莖與鱗莖度過酷旱夏月，野火焚盡冠層後即於冬雨前集體綻放，涵蓋鳶尾、石蒜與迪薩蘭。</p>
+              <h3>球根植物</h3>
+              <div class="q-sub">Geophytes · 地下芽火後群芳</div>
+              <p>以深埋地下之球莖、塊莖與鱗莖度過酷旱夏月，全區蘊藏逾二千種球根植物（特有率逾八成）；野火焚盡冠層後即集體綻放，涵蓋鳶尾科（肖鳶尾屬、唐菖蒲屬）、石蒜科（布魯氏石蒜屬、垂筒花屬）、酢漿草屬與垂花蘭屬。</p>
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- What is Fynbos? Dedicated Showcase Section & Micro-Dot Wave Rail -->
+    <section class="section-block" id="fynbos-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">何謂凡波斯（Fynbos）？</h2>
+          <p class="section-sub">源自荷蘭語 <em>fijn bosch</em>（細葉灌叢），特指盤踞極端貧磷強酸石英砂岩與海岸鈣質土、仰賴週期性野火更新之硬葉灌叢，乃開普植物界最核心之生態舞台。</p>
+        </div>
+        <div class="fynbos-triad">
+          <div class="triad-box" style="--tb:#c8a86b;">
+            <h4>凡波斯植被（Fynbos <em>sensu stricto</em>）</h4>
+            <div class="triad-meta">強酸極貧磷砂岩（<span class="num">0.4–3.7 μg P g⁻¹</span>）· 擁火更生</div>
+            <p>由山龍眼科、石南化細葉灌木與非洲苔藺科構成，全區零原生外生菌根樹種；靠簇根溶磷、毛細根與煙霧卡里金萌發稱霸荒脊。</p>
+          </div>
+          <div class="triad-box" style="--tb:#7da183;">
+            <h4>雷諾斯特維爾德（Renosterveld）</h4>
+            <div class="triad-meta">博克維爾德／馬姆斯伯里肥沃頁岩 · 球根寶庫</div>
+            <p>同屬廣義凡波斯生物群系，但缺乏山龍眼與苔藺，由灰綠細葉犀牛灌木、禾草與極高密度球根群組成；因土肥宜農，低地原貌逾八九成已墾。</p>
+          </div>
+          <div class="triad-box" style="--tb:#558b72;">
+            <h4>避火溫帶常綠林（Afromontane Forest）</h4>
+            <div class="triad-meta">背風深谷與常流溪澗 · 濕度隔絕火舌</div>
+            <p>由百年黃木與臭木築起陰濕閉合冠層，退守桌山峽谷與克尼斯納深谷，與擁火凡波斯在山坡上以分明火線比鄰共存。</p>
+          </div>
+        </div>
+        <div class="rail-head">
+          <div class="rail-title">凡波斯八大生態面貌與核心機制（點選卡片檢視詳解）</div>
+          <div class="rail-arrows">
+            <button type="button" class="arrow-btn fynbos-arrow" data-st="-1" aria-label="向左滑動">‹</button>
+            <button type="button" class="arrow-btn fynbos-arrow" data-st="1" aria-label="向右滑動">›</button>
+          </div>
+        </div>
+        <div class="rail-viewport" id="vp-F"><div class="rail-track" id="tr-F"></div></div>
       </div>
     </section>
 
@@ -1096,6 +1357,7 @@
         </div>
         <div class="panel">
           <svg class="map-svg" id="main-map" viewBox="0 0 920 460" aria-label="開普植物區系總圖"></svg>
+          <div class="layer-brief" id="map-layer-brief"></div>
         </div>
         <div class="ctrl-strip" id="koppen-strip" style="margin-top:12px;"></div>
         <div class="koppen-box" id="koppen-box"></div>
@@ -1121,6 +1383,18 @@
       </div>
     </section>
 
+    <!-- Interactive Evolutionary Topics Deck (Ordered by Fascination) -->
+    <section class="section-block" id="topics-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">演化奇觀與專題誌・依趣味排序深度導讀</h2>
+          <p class="section-sub">點選任一專題展開背後之演化學、基因組與生態故事，並瀏覽該議題之精選實照網點卡片。</p>
+        </div>
+        <div class="topic-deck" id="topic-deck"></div>
+        <div id="topic-stage"></div>
+      </div>
+    </section>
+
     <!-- 7-Region Comparison Table & Subtle Footer -->
     <section class="section-block">
       <div class="container">
@@ -1143,8 +1417,47 @@
           </table>
         </div>
         <footer class="colophon">
-          <strong>參考文獻：</strong>Goldblatt &amp; Manning (<span class="num">2000</span>) <em>Cape Plants</em>, Strelitzia <span class="num">9</span>; Manning &amp; Goldblatt (<span class="num">2012</span>) <em>Plants of the Greater Cape Floristic Region 1</em>, Strelitzia <span class="num">29</span>; Born et al. (<span class="num">2007</span>) <em>Journal of Biogeography</em> <span class="num">34</span>: <span class="num">147–162</span>.
-          <div class="footer-credit">影像來源：Wikimedia Commons · iNaturalist 研究級開放圖庫</div>
+          <details class="ref-drawer">
+            <summary>學術參考文獻與實證邊界說明（涵蓋全頁地質、凡波斯與六大專題出處）</summary>
+            <div class="ref-body">
+              <div class="ref-group">
+                <h4>一、區系邊界、植被分類與地質土壤化學</h4>
+                <ul class="ref-list">
+                  <li>Manning, J. &amp; Goldblatt, P. (2012). <em>Plants of the Greater Cape Floristic Region 1: The Core Cape Flora</em>. Strelitzia 29, SANBI, Pretoria.（核心開普亞區約 90,760 km²、9,383 種、特有率逾 68%；西北中心 4,259 種、單區特有率 25.7%）</li>
+                  <li>Snijman, D. A. (2013). <em>Plants of the Greater Cape Floristic Region 2: The Extra Cape Flora</em>. Strelitzia 30, SANBI.（外圍開普亞區 98,900 km²、3,715 種；大開普合計約 11,423 種）</li>
+                  <li>Mucina, L. &amp; Rutherford, M. C. (Eds.) (2006) &amp; Rebelo et al. (2006). <em>The Vegetation of South Africa, Lesotho and Swaziland</em>. Strelitzia 19.（凡波斯生物群系三大植被型、九大生態區與十種基質亞型）</li>
+                  <li>Compton, J. S. (2004). <em>The Rocks and Mountains of Cape Town</em>; Scharf et al. (2013)（開普超群地層柱、開普構造折彎與地形倒置）</li>
+                  <li>Cramer, M. D. et al. (2014). <em>Fynbos: Ecology, Evolution, and Conservation of a Megadiverse Region</em>, Oxford Univ. Press; Witkowski &amp; Mitchell (1987).（砂岩有效磷 0.4–3.7 μg P g⁻¹、72% 菌根比例、零原生外生菌根與簇根採磷）</li>
+                  <li>Grobler, B. A. &amp; Cowling, R. M. (2021). Coastal flora endemism across the GCFR &amp; Bredasdorp limestone radiation.</li>
+                </ul>
+              </div>
+              <div class="ref-group">
+                <h4>二、火焰生態、共存機制與地下球根王國</h4>
+                <ul class="ref-list">
+                  <li>Burger, N. &amp; Bond, W. J. (2015). Flammability traits of Cape fynbos shrubs across South African biomes; Keeley, J. E. &amp; Pausas, J. G. (2022). Evolutionary ecology of fire.</li>
+                  <li>de Lange, J. H. &amp; Boucher, C. (1990). Autecological studies on <em>Audouinia capitata</em>: plant-derived smoke as a seed germination cue. <em>South African Journal of Botany</em>; Brown, N. A. C. (1993)（<em>Passerina vulgaris</em> 煙霧水浸液試驗）</li>
+                  <li>Procheș, Ș. et al. (2006). Geophyte diversity in the Greater Cape Floristic Region（2,098 種、特有率 84%）.</li>
+                  <li>Slingsby, J. A. &amp; Verboom, G. A. (2006). Phylogenetic relatedness limits co-occurrence at fine spatial scales (<em>Tetraria</em>). <em>The American Naturalist</em>.</li>
+                  <li>Hawkins, H.-J. et al. (2009). Hydraulic redistribution in <em>Protea repens</em> via ²H₂O tracing; Skelton et al. (2015, 2023) &amp; Yates et al. (2010)（石南狀葉熱力學與水力軟肋）.</li>
+                </ul>
+              </div>
+              <div class="ref-group">
+                <h4>三、綿毛翡蓮、走出開普、歐石南屬與演化時間軸</h4>
+                <ul class="ref-list">
+                  <li>Wang, Y. et al. (2024). Reticulate evolution and transcriptome phylogenomics of Asparagales (455 species). <em>Nature Communications</em> 15(1): 9663 (DOI: 10.1038/s41467-024-53943-6).（證實 <em>Lanaria lanata</em> 未共享蘭科專屬全基因組複製，且仙茅聯盟祖先含約 33% 遠古雜交基因組）</li>
+                  <li>Galley, C. et al. (2007). The Cape element in the Afrotemperate flora: from Cape to Cairo? <em>Proc. R. Soc. B</em>.（四大支系 94% 由開普向北輸出）</li>
+                  <li>Richardson, J. E. et al. (2003). Rapid diversification and 8,000 km transoceanic dispersal in <em>Phylica</em> (Rhamnaceae); Valente et al. (2010)（<em>Protea</em> 闖入熱帶莽原）.</li>
+                  <li>Pirie, M. D. et al. (2016, 2024); Elliott et al. (2024); Oliver, E. G. H. (2000)（歐石南屬 851 種、22 小屬歸併、EDGE 保育評估與二倍體 2n = 24 主導）.</li>
+                  <li>Musker, S. D., Pirie, M. D. &amp; Nürk, N. M. (2024). <em>Molecular Ecology</em>（<em>Erica abietina</em> 雜交與幽靈基因滲入）; McCarren et al. (2021, 2024)（膠水花冠防盜蜜與長喙虻授粉）; Hitchcock &amp; Rebelo (2017)（<em>Erica verticillata</em> 復育）.</li>
+                  <li>Verboom, G. A. et al. (2009); Linder, H. P. (2003, 2014); Bytebier et al. (2011); Hoffmann et al. (2015); Born et al. (2007)（三十三大開普演化支、分批進駐與博物館／搖籃效應）.</li>
+                </ul>
+              </div>
+              <div class="ref-note">
+                <strong>實證邊界說明：</strong><em>Lanaria lanata</em> 迄今尚無獨立組裝之染色體級參考基因組，其成種後轉座子與表觀甲基化數值仍待未來測序確認；歐石南屬（<em>Erica</em>）全屬近七百開普種之確切多倍體與雜交成種比例亦尚未完成全屬普查。影像均採自 iNaturalist 研究級開放圖庫與 Wikimedia Commons 實拍授權影像。
+              </div>
+            </div>
+          </details>
+          <div class="footer-credit">春及殿 Primavera · 開普植物區系誌｜影像來源：Wikimedia Commons · iNaturalist 研究級開放圖庫</div>
         </footer>
       </div>
     </section>
@@ -1548,7 +1861,7 @@
         "紅花迪薩蘭|Disa uniflora|100–1,200 m|Disa uniflora|無蜜猩紅蘭花，專一欺騙桌山驕傲蝶傳粉，生於瀑布霧壁|Rooi-disa · Pride of Table Mountain|西開普省省花與桌山登山會徽章；開普殖民時期流傳海克斯河谷紅花迪薩蘭悲戀傳說。",
         "藍花迪薩蘭|Disa graminifolia|600–1,800 m|Disa graminifolia|夏末綻放純粹天藍色花序，擬態藍花豆科欺騙木蜂|Blou-disa · Blue Disa|",
         "鏽紅迪薩蘭|Disa ferruginea|400–1,600 m|Disa ferruginea|無蜜穗狀赤橙花序，精準擬態蜜源植物誘引桌山驕傲蝶|Cluster Disa|",
-        "綿毛翡蓮|Lanaria lanata|50–950 m|Lanaria lanata|翡蓮科單型特有種，花序密被純白綿毛抗紫外線，火後盛放|Kapokblom · Perdekapok · Cape Edelweiss|",
+        "綿毛翡蓮|Lanaria lanata|50–950 m|Lanaria lanata|翡蓮科單型古特有種，屬蘭科全基因組複製（WGD）前之天門冬目遠古近親（2024 轉錄組研究指共同祖先含 33% 遠古雜交基因）；無真鱗莖，以耐火黑木質根莖躲過野火，火後抽箭並密被白綿毛抗強紫外線|Kapokblom · Perdekapok · Cape Edelweiss|",
         "銀葉樹|Leucadendron argenteum|100–450 m|Leucadendron argenteum|侷限桌山花崗岩坡，葉被銀白絹毛，火後借傘狀花被播種|Witteboom · Silver Tree|開普敦歷史地標樹種，十九世紀維多利亞時期流行於其銀絨葉片上手繪桌山風景寄往歐洲作紀念書籤。",
         "半島松果木|Leucadendron strobilinum|500–1,100 m|Leucadendron strobilinum|開普半島高海拔特有，球果宿存多年待野火高溫裂開|Rotstolbos · Peninsula Conebush|",
         "沼澤玫瑰|Orothamnus zeyheri|450–850 m|Orothamnus zeyheri|科格爾貝格泥炭沼澤極危山龍眼，半透明粉紅苞片如垂懸玫瑰|Vleiroos · Marsh Rose|",
@@ -1964,7 +2277,7 @@
       if (layer === "topo") {
         clipped += CONTOURS.map(c => c.paths.map(d => `<path d="${d}" fill="rgba(200,168,107,${(c.op * 0.45).toFixed(2)})" stroke="rgba(200,168,107,${c.op})" stroke-width="${sw(c.sw)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")).join("");
       } else if (layer === "geo") {
-        clipped += GEO_BELTS.map(g => `<path d="${g.d}" fill="${g.col}" fill-opacity="0.28" stroke="${g.col}" stroke-width="${sw(1.1)}" stroke-linejoin="round"/>`).join("");
+        clipped += GEO_BELTS.map(g => `<path d="${g.d}" fill="${g.col}" fill-opacity="0.54" stroke="${g.col}" stroke-width="${sw(1.6)}" stroke-linejoin="round"/>`).join("");
       }
 
       clipped += RIVERS.map(d => `<path d="${d}" fill="none" stroke="rgba(120,178,205,0.50)" stroke-width="${sw(1.15)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
@@ -1973,10 +2286,12 @@
         const g = REGION_GEO[r.code];
         const match = koppenFilter === "ALL" || r.koppen.includes(koppenFilter);
         const active = (o.focusCode || state.activeReg) === r.code;
-        const fillOp = o.focusCode ? (active ? 0.36 : 0.08) : (active ? 0.48 : (match ? 0.26 : 0.05));
-        const strokeW = active ? sw(2.1) : sw(1.15);
+        const isGeoMode = layer === "geo" && !o.focusCode;
+        const fillOp = o.focusCode ? (active ? 0.36 : 0.08) : (isGeoMode ? (active ? 0.22 : 0.06) : (active ? 0.48 : (match ? 0.26 : 0.05)));
+        const strokeW = active ? sw(2.1) : sw(isGeoMode ? 1.0 : 1.15);
+        const dashAttr = isGeoMode && !active ? ` stroke-dasharray="${sw(4)} ${sw(3)}"` : "";
         return `<g class="map-region-shape" data-code="${r.code}" opacity="${match ? 1 : 0.32}">
-          <path d="${g.path}" fill="${r.color}" fill-opacity="${fillOp}" stroke="${r.color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="${g.path}" fill="${r.color}" fill-opacity="${fillOp}" stroke="${r.color}" stroke-width="${strokeW}"${dashAttr} stroke-linecap="round" stroke-linejoin="round"/>
         </g>`;
       }).join("");
 
@@ -2014,10 +2329,58 @@
       return { vb: `${x1.toFixed(1)} ${y1.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`, k: 920 / Math.max(120, w) };
     }
 
+    const LAYER_BRIEFS = {
+      topo: `
+        <div class="layer-brief-head">
+          <div class="layer-brief-title">地形等高與開普構造折彎帶（Cape Syntaxis）</div>
+          <span class="layer-brief-badge">0 – 2,325 m · 雙造山帶正交匯聚</span>
+        </div>
+        <div class="layer-swatches">
+          <span class="swatch-item"><span class="swatch-dot" style="background:rgba(200,168,107,0.40)"></span>500 m 低山丘陵</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:rgba(200,168,107,0.65)"></span>1,000 m 桌山與主脊</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:rgba(200,168,107,0.88)"></span>1,500–2,000 m 高山雪脊</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#78b2cd"></span>主要河系</span>
+        </div>
+        南北走向之塞德伯格支脈與東西走向之斯瓦特山—朗格山支脈，於西南伍斯特與赫克斯河山脈正交折彎，形成地形劇烈抬升之「開普構造折彎帶」，令迎風山坡年雨量逾 2,000–3,000 mm，翻越山脊數十公里即驟降為 200 mm 以下之卡魯雨影荒漠。
+      `,
+      geo: `
+        <div class="layer-brief-head">
+          <div class="layer-brief-title">地質基質與「五億年岩石密碼」</div>
+          <span class="layer-brief-badge">開普超群逾 7 公里岩柱 · 決定植物一步一變臉</span>
+        </div>
+        <div class="layer-swatches">
+          <span class="swatch-item"><span class="swatch-dot" style="background:#d2a86e"></span>桌山群石英砂岩（極酸極貧磷 · 砂岩凡波斯）</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#6d8c78"></span>馬姆斯伯里／博克維爾德頁岩（肥沃黏壤 · 雷諾斯特維爾德）</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#c47462"></span>開普花崗岩套（微酸粗砂壤 · 銀葉樹林）</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#dfd2a6"></span>布雷達斯多普海岸石灰岩（強鹼鈣質 · 喜鈣新輻射）</span>
+        </div>
+        地圖上已淡化分區底色以凸顯四大母岩帶：石英砂岩有效磷僅 <strong class="num">0.4–3.7 μg P g⁻¹</strong>（全區零原生外生菌根），較博克維爾德頁岩低數倍至十餘倍；南岸強鹼石灰岩與強酸石英砂犬牙交錯，迫使同屬植物在數十公尺內急遽分化。
+        <div class="strata-strip">
+          <div class="strata-card" style="--sc:#c47462;"><div class="strata-age num">5.6–5.1 億年前</div><div class="strata-name">基底頁岩與開普花崗岩</div><div class="strata-desc">馬姆斯伯里變質頁岩與寒武紀花崗岩侵入體，風化出肥沃坡腳與銀葉樹粗砂壤。</div></div>
+          <div class="strata-card" style="--sc:#d2a86e;"><div class="strata-age num">5.0–4.5 億年前</div><div class="strata-name">桌山群半島組石英砂岩</div><div class="strata-desc">厚達 2,000–2,700 m 極純石英砂岩，築就桌山與科格爾貝格峭壁，為凡波斯貧磷母岩。</div></div>
+          <div class="strata-card" style="--sc:#6d8c78;"><div class="strata-age num">約 4.45 億年前</div><div class="strata-name">帕克海斯冰磧＋塞德伯格頁岩</div><div class="strata-desc">奧陶紀冰川消融後沉積海相頁岩，於萬丈砂岩山腰風化出蓄水肥沃的「綠色腰帶」。</div></div>
+          <div class="strata-card" style="--sc:#7a9e7e;"><div class="strata-age num">4.0–3.5 億年前</div><div class="strata-name">博克維爾德頁岩與維特貝格群</div><div class="strata-desc">富三葉蟲化石之深水頁岩化為肥沃河谷（雷諾斯特維爾德與農園）；北緣維特貝格石英岩過渡至卡魯。</div></div>
+          <div class="strata-card" style="--sc:#b58c5a;"><div class="strata-age num">2.8–0.8 億年前</div><div class="strata-name">開普造山折彎與地形倒置</div><div class="strata-desc">岡瓦那聚合折出山系；裂解長期剝蝕削平背斜，反由緻密向斜殘留孤聳成平頂桌山。</div></div>
+          <div class="strata-card" style="--sc:#dfd2a6;"><div class="strata-age num">500–300 萬年前</div><div class="strata-name">布雷達斯多普海岸石灰岩</div><div class="strata-desc">上新世海退暴露鈣質砂岩與鐵矽結殼，短時間內催生佔開普沿海植物四成之喜鈣特有群。</div></div>
+        </div>
+      `,
+      ocean: `
+        <div class="layer-brief-head">
+          <div class="layer-brief-title">寒暖兩洋交匯與五大天氣系統</div>
+          <span class="layer-brief-badge">冬雨帶 WRZ → 全年降雨帶 YRZ → 夏雨帶 SRZ</span>
+        </div>
+        <div class="layer-swatches">
+          <span class="swatch-item"><span class="swatch-dot" style="background:#62b4d8"></span>大西洋本格拉寒流（深水湧升逆溫 · 鑄就西岸盛夏乾旱）</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#e08456"></span>印度洋阿古拉斯暖流（輸送水汽 · 孕育南岸 Cfb 古林）</span>
+        </div>
+        除冬季中緯度冷鋒與盛夏「開普醫生」東南信風（撞擊桌山凝結「桌布雲」隱性降水）外，春秋滯留的<strong>切斷低壓（Cut-off Lows）</strong>常造就單日數百毫米暴雨，而秋冬翻越褶皺帶下沉增溫的<strong>山風焚風（Berg Winds）</strong>數小時內即可飆破 <span class="num">35–40°C</span>、濕度跌破 <span class="num">15%</span>，乃引燃凡波斯野火最猛烈之自然引信。
+      `
+    };
     function renderMainMap() {
       const svg = document.getElementById("main-map");
-      if (!svg) return;
-      svg.innerHTML = buildMapInner(state.mapLayer, state.koppen, { clipId: "cape-land-clip-main", zoomScale: 1 });
+      if (svg) svg.innerHTML = buildMapInner(state.mapLayer, state.koppen, { clipId: "cape-land-clip-main", zoomScale: 1 });
+      const brief = document.getElementById("map-layer-brief");
+      if (brief) brief.innerHTML = LAYER_BRIEFS[state.mapLayer] || LAYER_BRIEFS.topo;
     }
 
     try {
@@ -2098,6 +2461,33 @@
         reg._plantIds = parse(DATA.plants[reg.code], "plant");
       });
     } catch (e) { console.error(e); }
+    /* 4b. Curated Fynbos Showcase & 6 Interactive Evolutionary Topics */
+    const CURATED_EXTRA_PHOTOS = {"F-0":["https://upload.wikimedia.org/wikipedia/commons/6/65/Betty%27s_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled","https://upload.wikimedia.org/wikipedia/commons/c/cb/Cape_Flats_Sand_Fynbos_-_typical_conebush-restio_sample_Cape_Town.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled","https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Cape_Fynbos.JPG/1280px-Cape_Fynbos.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],"F-1":["https://inaturalist-open-data.s3.amazonaws.com/photos/25242034/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/86581297/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/15242696/large.jpg"],"F-2":["https://inaturalist-open-data.s3.amazonaws.com/photos/38925504/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/140383732/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/376826177/large.jpg"],"F-3":["https://inaturalist-open-data.s3.amazonaws.com/photos/19637247/large.jpeg","https://static.inaturalist.org/photos/310469189/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/497627530/large.jpeg"],"F-4":["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Cederberg%2C_South_Africa_2023_13.jpg/1280px-Cederberg%2C_South_Africa_2023_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Cederberg%2C_South_Africa_2023_14.jpg/1280px-Cederberg%2C_South_Africa_2023_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Cederberg%2C_South_Africa_2023_15.jpg/1280px-Cederberg%2C_South_Africa_2023_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],"F-5":["https://inaturalist-open-data.s3.amazonaws.com/photos/258532415/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/35820428/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/499769532/large.jpeg"],"F-6":["https://inaturalist-open-data.s3.amazonaws.com/photos/160848360/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/250217159/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/231469535/large.jpeg"],"F-7":["https://inaturalist-open-data.s3.amazonaws.com/photos/124525743/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/242384767/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/109451709/large.jpeg"],"T1-0":["https://inaturalist-open-data.s3.amazonaws.com/photos/539588554/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/40228530/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/709534776/large.jpg"],"T1-1":["https://inaturalist-open-data.s3.amazonaws.com/photos/29178510/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/240575269/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/27103272/large.jpeg"],"T1-2":["https://inaturalist-open-data.s3.amazonaws.com/photos/46519043/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/23131752/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/702797046/large.jpg"],"T1-3":["https://inaturalist-open-data.s3.amazonaws.com/photos/430790705/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/411758701/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/302773648/large.jpeg"],"T1-4":["https://inaturalist-open-data.s3.amazonaws.com/photos/132360426/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/265258946/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/132360983/large.jpeg"],"T1-5":["https://inaturalist-open-data.s3.amazonaws.com/photos/15546414/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/30271131/large.jpeg","https://static.inaturalist.org/photos/177364961/large.jpg"],"T2-0":["https://inaturalist-open-data.s3.amazonaws.com/photos/53961850/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/451604003/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/768935101/large.jpg"],"T2-1":["https://inaturalist-open-data.s3.amazonaws.com/photos/170954756/large.jpeg","https://static.inaturalist.org/photos/447432016/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/758754446/large.jpg"],"T2-2":["https://inaturalist-open-data.s3.amazonaws.com/photos/32565751/large.jpeg","https://static.inaturalist.org/photos/337806163/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/450747583/large.jpeg"],"T2-3":["https://inaturalist-open-data.s3.amazonaws.com/photos/11591489/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/414258852/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/763143387/large.jpg"],"T2-4":["https://inaturalist-open-data.s3.amazonaws.com/photos/15116026/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/40774594/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/472696160/large.jpg"],"T2-5":["https://inaturalist-open-data.s3.amazonaws.com/photos/277106411/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/53180317/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/617275494/large.jpg"],"T3-0":["https://inaturalist-open-data.s3.amazonaws.com/photos/457509872/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/115560273/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/173586136/large.jpg"],"T3-1":["https://inaturalist-open-data.s3.amazonaws.com/photos/53745963/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/38952236/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/118748246/large.jpeg"],"T3-2":["https://inaturalist-open-data.s3.amazonaws.com/photos/336180701/large.jpeg","https://static.inaturalist.org/photos/54021232/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/335680014/large.jpeg"],"T3-3":["https://inaturalist-open-data.s3.amazonaws.com/photos/178710684/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/568641852/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/423002583/large.jpeg"],"T3-4":["https://inaturalist-open-data.s3.amazonaws.com/photos/348616294/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/1296209/large.","https://inaturalist-open-data.s3.amazonaws.com/photos/176114211/large.jpeg"],"T3-5":["https://inaturalist-open-data.s3.amazonaws.com/photos/111491204/large.jpg","https://static.inaturalist.org/photos/457926598/large.jpeg","https://static.inaturalist.org/photos/462725009/large.jpg"],"T4-0":["https://inaturalist-open-data.s3.amazonaws.com/photos/562359557/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/151845630/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/305933091/large.jpg"],"T4-1":["https://inaturalist-open-data.s3.amazonaws.com/photos/42337081/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/234967194/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/96407793/large.jpeg"],"T4-2":["https://inaturalist-open-data.s3.amazonaws.com/photos/62118782/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/174820154/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/15587447/large.jpg"],"T4-3":["https://inaturalist-open-data.s3.amazonaws.com/photos/15536836/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/234447936/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/192909427/large.jpeg"],"T4-4":["https://inaturalist-open-data.s3.amazonaws.com/photos/213387517/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/28935163/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/29309420/large.jpg"],"T4-5":["https://inaturalist-open-data.s3.amazonaws.com/photos/14344680/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/463396511/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/112985872/large.jpeg"],"T5-0":["https://inaturalist-open-data.s3.amazonaws.com/photos/13686487/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/352582102/large.jpeg","https://static.inaturalist.org/photos/177938176/large.jpeg"],"T5-1":["https://inaturalist-open-data.s3.amazonaws.com/photos/156038158/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/430115123/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/684065911/large.jpg"],"T5-2":["https://inaturalist-open-data.s3.amazonaws.com/photos/304154133/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/154893225/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/155189278/large.jpeg"],"T5-3":["https://inaturalist-open-data.s3.amazonaws.com/photos/758714883/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/242314169/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/28365151/large.jpg"],"T5-4":["https://inaturalist-open-data.s3.amazonaws.com/photos/152233223/large.jpeg","https://static.inaturalist.org/photos/94827637/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/302082476/large.jpeg"],"T5-5":["https://inaturalist-open-data.s3.amazonaws.com/photos/289239525/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/136458535/large.jpg","https://static.inaturalist.org/photos/59787658/large.jpg"],"T6-0":["https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/2001_Table_Mountain_%283%29.jpg/1280px-2001_Table_Mountain_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/2009_Table_Mountain_fire.jpg/1280px-2009_Table_Mountain_fire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail","https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/A_piece_of_Table_Mountain%2C_Cape_Town%2C_South_Africa.jpg/1280px-A_piece_of_Table_Mountain%2C_Cape_Town%2C_South_Africa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"],"T6-1":["https://inaturalist-open-data.s3.amazonaws.com/photos/768829436/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/760845402/large.jpg","https://inaturalist-open-data.s3.amazonaws.com/photos/457083107/large.jpg"],"T6-2":["https://inaturalist-open-data.s3.amazonaws.com/photos/148115761/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/21720434/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/159862231/large.jpeg"],"T6-3":["https://static.inaturalist.org/photos/97899388/large.jpg","https://static.inaturalist.org/photos/105568694/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/256499729/large.jpeg"],"T6-4":["https://inaturalist-open-data.s3.amazonaws.com/photos/344103214/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/175358226/large.jpeg","https://inaturalist-open-data.s3.amazonaws.com/photos/344266466/large.jpeg"]};
+    const FYNBOS_CARDS = [{"id":"F-0","zh":"砂岩凡波斯","sub":"Sandstone Fynbos","alt":"0–2,325 m","regCode":"FYNBOS","regName":"凡波斯生態誌","localName":"桌山群與納爾杜石英砂岩","note":"凡波斯面積最廣之核心亞型。發育於奧陶至泥盆紀極純石英砂岩，土壤有效磷僅 0.4–3.7 μg P g⁻¹ 且呈強酸性；由山龍眼型冠層、石南型中層與苔藺型底層共同織就。","ethno":"英文 Fynbos 源自早期開普荷蘭語 fijn bosch（細葉灌叢），專指此類寡養硬葉灌叢，而非開普全境所有植被之統稱。"},{"id":"F-1","zh":"擁火與煙霧新生","sub":"Audouinia capitata","alt":"10–20 年火期","regCode":"FIRE","regName":"凡波斯生態誌","localName":"卡里金煙霧萌發首例","note":"凡波斯灌叢非但絕不防火，反而靠高比表面積細枝與易燃精油主動助燃，藉烈焰清場並把枯落物化為富磷草木灰。假石南科頭狀單蕊假石南為歷史上首宗證實受煙霧卡里金（karrikins）直接誘導發芽之南非灌木（de Lange & Boucher, 1990）。","ethno":"成株以木質塊莖萌蘗復生，而多數實生型石楠與山龍眼則以世代更替換取高速演化。"},{"id":"F-2","zh":"石南狀微葉與熱對流","sub":"Erica plukenetii","alt":"邊界層散熱","regCode":"LEAF","regName":"凡波斯生態誌","localName":"Ericoid Microphyll","note":"橫跨杜鵑花科、假石南科、鼠李科、芸香科、遠志科與菊科等十餘遠緣家族之趨同設計：細窄反捲微葉把葉表靜止空氣層（邊界層）壓薄至極致，盛夏氣孔緊閉時無須耗水即可憑微風對流散熱，隆冬則推高蒸騰抽吸貧土礦質。","ethno":"葉緣反捲圍出「氣孔溝」並密生細毛，於強風酷暑下鎖住局部微濕度。"},{"id":"F-3","zh":"石灰岩與鐵結殼凡波斯","sub":"Protea obtusifolia","alt":"鹼性鈣質岩","regCode":"LIME","regName":"凡波斯生態誌","localName":"布雷達斯多普石灰岩","note":"上新世至更新世海退於厄加勒斯平原暴露之鈣質風成砂岩，以及埃利姆一帶之鐵結殼（ferricrete）低丘。強鹼性石灰岩與鄰旁強酸性石英酸砂在數十公尺內急遽切換，近三五百萬年間催生佔開普沿海植物四成之狹域喜鈣新輻射。","ethno":"鈍葉石灰岩帝王花與厄加勒斯金頂花皆嚴格侷限於此類鹼性基質。"},{"id":"F-4","zh":"塞德伯格頁岩帶走廊","sub":"Shale Band Vegetation","alt":"950–1,400 m","regCode":"SHALE","regName":"凡波斯生態誌","localName":"砂岩絕壁間之綠色腰帶","note":"奧陶紀帕克海斯冰川消融後沉積之深色海相頁岩（塞德伯格組），夾於兩層巨厚堅硬石英砂岩之間。因抗蝕力較弱而風化出平緩凹坡與較富黏土之肥沃窄帶，在萬丈貧瘠砂岩峭壁中切出一條貫穿山脊之草本與肥土灌木走廊。","ethno":"底部蘇姆頁岩段（Soom Shale）更保存珍貴奧陶紀軟組織與腕足類化石。"},{"id":"F-5","zh":"雷諾斯特維爾德","sub":"Elytropappus rhinocerotis","alt":"肥沃頁岩黏土","regCode":"RENO","regName":"凡波斯生態誌","localName":"犀牛灌叢 · 非狹義凡波斯","note":"同屬廣義凡波斯生物群系，卻絕非狹義凡波斯！盤踞博克維爾德與馬姆斯伯里肥沃頁岩黏土，缺乏山龍眼科與苔藺科，改由灰綠細葉之犀牛灌木、禾草及全開普密度最高之球根花卉稱霸。","ethno":"因土質肥沃適宜耕作，西開普低地雷諾斯特維爾德原貌逾八九成已闢為麥田與葡萄園，為全區最受威脅植被。"},{"id":"F-6","zh":"避火溫帶常綠古林","sub":"Afrocarpus falcatus","alt":"無火深谷溪澗","regCode":"FOREST","regName":"凡波斯生態誌","localName":"非洲溫帶常綠林","note":"與擁火凡波斯截然相反之「避火派」：由寬葉高大黃木與臭木構成，退守桌山背風深谷（如 Skeleton Gorge）、格魯特瓦德斯博斯與克尼斯納等長年陰濕地形，憑濕度與閉合林冠隔絕火舌。","ethno":"與凡波斯常以利刃般清脆的火線邊界毗鄰共存，一旦遭特大冠層火破門，古林損失反最慘重。"},{"id":"F-7","zh":"分道採磷與水力接濟","sub":"Protea repens","alt":"零外生菌根","regCode":"ROOTS","regName":"凡波斯生態誌","localName":"簇根溶磷 · 夜間抽水","note":"全開普植物僅 72% 具菌根（62% AM、8% ERM、2% ORM），且完全缺乏原生外生菌根樹種；山龍眼科改以簇根分泌檸檬酸強溶礦物磷，深根匍莖帝王花更會在盛夏夜間將深層地下水抽至淺土「水力再分配」，順帶接濟身邊淺根鄰居（Hawkins et al., 2009）。","ethno":"地下分道採掘與水力接濟，令極端貧瘠之砂土反能容納上百物種比鄰共存。"}];
+    const TOPICS_DATA = [{"id":"T1","idx":"01","tag":"反直覺火焰契約","title":"縱火擁抱者：凡波斯為何非但不防火，反而主動引火焚身？","shortTitle":"縱火擁抱者","color":"#d46a4c","cols3":[[0.84,0.42,0.3],[0.8,0.62,0.34],[0.46,0.56,0.44]],"lead":"坊間常誤以為生於多火之地的石南化灌木必具「防火鎧甲」，實情恰恰南轅北轍：凡波斯細葉灌叢名列全球易燃度最高之植被，與週期性野火締結了「玉石俱焚以換世代新生」的酷烈契約。","prose":["Burger & Bond（2015）跨南非五大生物群系的燃燒實驗證實，凡波斯灌木之所以猛烈燃燒，頭號推手在於高比表面積的極細枝條、冠層刻意蓄留之枯細死枝，以及芸香科布枯屬（Agathosma）、歐石南屬（Erica）體內富含的揮發性單萜與倍半萜精油。","依 Keeley & Pausas（2022）之火焰演化理論，眾多依賴火後實生更新（obligate seeders）的「擁火派」根本不指望成株躲過大火——烈焰可一舉清除遮光老林、將枯落物轉為富含可溶性磷的草木灰，並讓燃燒生成的卡里金化合物（karrikins）隨首場冬雨滲入泥土，精準喚醒沉睡多年的地下種子庫或蟻穴儲種。"],"highlights":[{"k":"擁火派（Fire-embracers）","v":"歐石南屬、布枯屬、金花菊屬、雀梅瑞香屬。樹皮薄、枝細含精油，成株赴死卻藉煙霧訊號觸發全體種子齊發更生。"},{"k":"耐火萌蘗派（Resprouters）","v":"頭狀單蕊假石南、綿毛翡蓮、球根與塊莖苔藺。地上部照常付諸一炬，地下木質塊莖或耐火根莖數週內率先復萌。"},{"k":"避火派（Fire-avoiders）","v":"深谷非洲溫帶常綠林（黃木、臭木）。憑寬葉高濕與背風地形隔絕火舌；秋冬焚風（Berg Winds）飆破 35–40°C 則是野火頭號引信。"}],"cards":[{"id":"T1-0","zh":"頭狀單蕊假石南","sub":"Audouinia capitata","alt":"煙霧萌發首例","localName":"假石南科古孑遺","note":"1990 年由 de Lange & Boucher 證實為歷史上首宗受野火煙霧直接誘導種子發芽的南非灌木；同時兼具地下木質塊莖，火後萌蘗抽開鮮紅鳥媒花。"},{"id":"T1-1","zh":"普通雀梅瑞香","sub":"Passerina vulgaris","alt":"煙霧催化劑","localName":"瑞香科擁火灌木","note":"典型高易燃石南化灌木，枝條極細密；Brown（1993）證實其枝葉焚燒後的煙霧水浸液，能直接催化同域多種火後草本種子萌發。"},{"id":"T1-2","zh":"芳香布枯","sub":"Agathosma betulina","alt":"精油燃料庫","localName":"Boegoe · 芸香科","note":"葉片密佈富含揮發性單萜精油之腺點，既驅避植食昆蟲，亦大幅推高冠層易燃度；同時為科伊桑先民世代傳承之傳統藥草。"},{"id":"T1-3","zh":"海岸蠟梅（金花菊）","sub":"Metalasia muricata","alt":"枯枝助燃型","localName":"Blombos · 菊科","note":"冠層常年蓄留大量乾燥細枯枝與反光乾膜總苞，屬典型「擁火派」實生灌木，火後憑大量輕細種子迅速佔領焦土。"},{"id":"T1-4","zh":"火管歐石南","sub":"Erica cerinthoides","alt":"塊莖火後先鋒","localName":"Rooihaartjie · 杜鵑花科","note":"少數兼具強韌地下木質塊莖的歐石南，野火掠過焦黑山坡後短短數月便率先抽出熾紅黏毛管花，供應花蜜鳥急需之蜜源。"},{"id":"T1-5","zh":"高山黃木","sub":"Podocarpus latifolius","alt":"避火古林代表","localName":"Real Yellowwood · 南非國樹","note":"寬葉高含水、冠層陰濕密閉，徹底奉行「避火」策略，退守陡峭峽谷與常流溪澗；一旦異常特大冠層火侵入，損失反遠重於凡波斯。"}]},{"id":"T2","idx":"02","tag":"基因組與奇異演化","title":"蘭科全基因組複製前之遠古近親，與棄樹返沙的「無假鱗莖奇蘭」","shortTitle":"綿毛翡蓮與奇蘭","color":"#8c72b8","cols3":[[0.6,0.5,0.76],[0.76,0.64,0.44],[0.45,0.64,0.56]],"lead":"外表看似平凡的白絨小草與低調地生蘭，背後竟藏著改寫單子葉植物演化史的基因組秘密——從蘭科誕生前夕的活化石，到捨棄假鱗莖、改以附生蘭「根被」潛入砂地的逆向演化奇觀。","prose":["綿毛翡蓮（Lanaria lanata）獨佔天門冬目翡蓮科（1 屬 1 種），位處蘭科分出後最深層基部節點之一。2024 年 Wang 等人於《Nature Communications》整合 455 種天門冬目轉錄組，證實它並未共享蘭科專屬全基因組複製（Orchidaceae-WGD），保留了 6 枚完全分離雄蕊與含胚乳種子之「蘭科發明唇瓣與蕊柱前的天門冬目原貌」；同時揭露星莉花科—仙茅科—翡蓮科共同祖先曾自一支已滅絕譜系藉遠古雜交繼承高達 33% 基因組！此外，其濃密白色樹狀綿毛並非惹火燃料——它藉地下黑色耐火木質根莖避過烈火，待火後焦黑無蔭之際抽箭綻放，靠白綿毛反射強烈紫外線保護花芽。","另一場驚人逆轉發生在廣義美冠蘭屬（Eulophia）旗下的開普頂冠蘭支系（Acrolophia 7 種，如 Eulophia tristis / A. capensis 與 A. cochlearis）：牠們源自以樹棲附生聞名之樹蘭亞科血脈，卻逆向走回極端貧瘠的凡波斯酸性沙地，甚至徹底捨棄假鱗莖與塊莖，改將原本屬於附生蘭的海綿狀厚層「根被（velamen）」深埋砂土，化為地下吸露儲水庫。"],"highlights":[{"k":"綿毛翡蓮：未歷蘭科 WGD","v":"輻射對稱六瓣、6 枚分離雄蕊、肥厚胚乳，見證蘭科誕生前原貌；火後白綿毛為防紫外線護甲，非助燃材料（Wang et al., 2024）。"},{"k":"頂冠蘭支系：棄樹返沙","v":"Acrolophia 7 種（併入 Eulophia）放棄假鱗莖與塊莖，靠附生祖先遺留之厚層根被（velamen）於貧瘠凡波斯砂地儲水。"},{"k":"同期古特有活化石","v":"蛇髮捕蟲樹憑共生盲蝽排糞消化獵物；具緣鱗葉木一科一種且超量富集鋁離子；沼澤木鳶尾演化出罕見次生木質莖。"}],"cards":[{"id":"T2-0","zh":"綿毛翡蓮","sub":"Lanaria lanata","alt":"蘭科 WGD 前近親","localName":"Kapokblom · 翡蓮科單型屬","note":"天門冬目低等基部古特有科，未共享蘭科全基因組複製；2024 年轉錄組網狀模型顯示其祖先含約 33% 遠古雜交基因。以黑色耐火根莖度火，火後抽箭披白綿毛抗強紫外線。"},{"id":"T2-1","zh":"暗色頂冠蘭","sub":"Eulophia tristis","alt":"棄樹返沙 · 無假鱗莖","localName":"原 Acrolophia capensis","note":"嚴格侷限開普貧瘠凡波斯砂地之頂冠蘭支系代表。承襲樹蘭亞科遠祖之厚層海綿狀根被（velamen），卻徹底放棄假鱗莖與塊莖，在地下砂層儲水度旱。"},{"id":"T2-2","zh":"匙唇頂冠蘭","sub":"Acrolophia cochlearis","alt":"砂地根被儲水","localName":"廣義 Eulophia 支系","note":"開普南岸與西南沙原凡波斯原生，常生於向陽乾燥酸砂或火後林緣；細長花序綻放紫褐配雪白匙狀唇瓣，為附生血脈重返地生之精巧例證。"},{"id":"T2-3","zh":"蛇髮捕蟲樹","sub":"Roridula gorgonias","alt":"消化共生奇觀","localName":"無冠木科 · 1 屬 2 種","note":"分泌非水溶性樹脂黏捕昆蟲卻自身全無消化酶；全憑專一性共生盲蝽（Pameridea roridulae）於黏葉上自由行走取食獵物並排糞，葉面再經特化角質層裂隙吸收氮磷。"},{"id":"T2-4","zh":"具緣鱗葉木","sub":"Geissoloma marginatum","alt":"超富集鋁活化石","localName":"鱗葉木科 · 1 屬 1 種","note":"燧體木目嚴格單型古特有科，數千萬年來僅固守朗格山南坡高濕砂岩，演化出能超量累積鋁離子之罕見生理機制。"},{"id":"T2-5","zh":"沼澤木鳶尾","sub":"Witsenia maura","alt":"木質化灌木鳶尾","localName":"Bokmakieriestert · 單型屬","note":"隸屬開普獨有之木鳶尾亞科（Nivenioideae），少數具有真正次生木質化莖幹的單子葉灌木，生於泥炭沼澤，以黃黑雙色長管花吸引食蜜鳥傳粉。"}]},{"id":"T3","idx":"03","tag":"跨洲生物地理史詩","title":"「走出開普」：從非洲天涯海角遠征全球的植物史詩","shortTitle":"走出開普遠征全球","color":"#4f98a8","cols3":[[0.32,0.62,0.68],[0.5,0.68,0.56],[0.78,0.64,0.42]],"lead":"開普絕非只進不出的演化死胡同！分子系統發育鐵證揭示，高達九成以上關鍵輸出節點由開普向北、向東與跨大洋輻射，造就從埃塞俄比亞高原、阿姆斯特丹孤島、紐西蘭到安地斯山脈的波瀾壯闊版圖。","prose":["最壯闊的「留祖輸孫」絕唱首推桔梗科半邊蓮亞科（Lobelioideae）：早於始新世中期（約 4,070–4,390 萬年前）發跡於非洲南部與開普（當地至今保留 Monopsis、Wimmerella 等約 75 種古基部支系），其後分道出擊——一路橫越印度洋入主澳洲與紐西蘭，一路經東亞四倍體樞紐躍進夏威夷形成 126 種島嶼奇觀，更在南美安地斯雲霧林引爆逾 550 種極速輻射！","陸路方面，Galley et al.（2007）證實垂花蘭屬、鳶尾族、五芒草與苔藺科四大核心支系 94% 節點自開普北上，沿德拉肯斯堡與東非裂谷天空島直抵埃塞俄比亞；帝王花屬（Protea）更演化出厚皮耐火喬木闖入熱帶莽原。跨洋方面，羽毛木屬（Phylica arborea）乘西風漂流飛躍八千公里成為南印度洋阿姆斯特丹島唯一原生喬木；球果菊屬（Bulbinella）17 種留守開普、6 種東渡紐西蘭與亞南極化為巨草。至於為何仍有近七成物種滯留西南角，則受限於界外「夏雨冬乾反轉」、肥土遭 C4 禾草窒息，以及逾千種凡波斯改採數米短距之蟻媒播種自斷遠行之翼。"],"highlights":[{"k":"半邊蓮亞科：留祖輸孫","v":"始新世發源南非開普，老根留守（Monopsis 等），子孫遠掃澳紐、夏威夷（126 種）與安地斯山脈（逾 550 種）。"},{"k":"跨洋八千公里奇蹟","v":"羽毛木屬（Phylica arborea）越過特里斯坦群島直抵南印度洋阿姆斯特丹島獨木成林；球果菊屬東渡紐西蘭與亞南極。"},{"k":"為何七成滯留天涯海角？","v":"夏雨冬乾反轉易致病害、慢生貧土專才在肥土敵不過 C4 草海，加上蟻媒短距播種形成「島嶼化」自限。"}],"cards":[{"id":"T3-0","zh":"黃花單眼草","sub":"Monopsis lutea","alt":"半邊蓮亞科古基幹","localName":"開普留祖代表 · 桔梗科","note":"保留於開普濕潤砂地與滲水坡之半邊蓮亞科古老基部屬成員，與 Wimmerella 共同見證整個亞科於四千餘萬年前自非洲南部啟程遠征全球的起點。"},{"id":"T3-1","zh":"冠葉半邊蓮","sub":"Lobelia coronopifolia","alt":"開普本家支系","localName":"Wild Lobelia · 桔梗科","note":"開普凡波斯常見之深藍紫雙唇花半邊蓮；其親緣支系橫跨大洋洲、夏威夷與美洲安地斯山脈，演化出超過千種極具多樣性之全球譜系。"},{"id":"T3-2","zh":"喬木羽毛木","sub":"Phylica arborea","alt":"跨洋八千公里","localName":"鼠李科遠洋拓殖者","note":"發跡開普之石南化灌木家族竟乘南半球西風帶與海鳥，遠渡特里斯坦—達庫尼亞與戈夫島，再飛躍八千公里成為荒僻阿姆斯特丹島唯一原生喬木（Richardson et al., 2003）。"},{"id":"T3-3","zh":"點頭球果菊","sub":"Bulbinella nutans","alt":"開普 17 種大本營","localName":"Katstert · 阿福花科","note":"全屬 23 種裡有 17 種固守南非開普冬雨區，基部密纏防火纖維鞘，於冬末春初在濕潤山麓與頁岩坡點亮大片金黃花穗。"},{"id":"T3-4","zh":"羅斯球果菊","sub":"Bulbinella rossii","alt":"東渡紐西蘭與亞南極","localName":"Ross Lily · 奧克蘭群島","note":"開普球果菊於中新世超長距跨洋東渡紐西蘭後的極致傑作——南跳至亞南極奧克蘭群島與坎貝爾島，蛻變為株高逾一公尺之壯麗巨型草本。"},{"id":"T3-5","zh":"莽原帝王花","sub":"Protea gaguedi","alt":"突破凡波斯北征","localName":"African White Sugarbush","note":"帝王花屬（Protea）成功跨越冬雨界線北闖熱帶非洲夏雨稀樹莽原之先鋒，演化出厚重軟木質耐火樹皮，一路延伸至東非與埃塞俄比亞（Valente et al., 2010）。"}]},{"id":"T4","idx":"04","tag":"單屬輻射七百種","title":"歐石南屬（Erica）的七百種謎團：膠水花冠、鼠媒與幽靈滲入","shortTitle":"歐石南七百種謎團","color":"#c95b72","cols3":[[0.8,0.36,0.46],[0.82,0.56,0.34],[0.58,0.46,0.68]],"lead":"全球 851 種歐石南有近七百種擠在開普，原鄉卻遠在歐洲！牠們不靠多倍體、僅憑二倍體 2n = 24 與五大授粉行會，在一千餘萬年間雕琢出溫帶植物界最瘋狂的單屬花藝陳列館。","prose":["分子樹證實歐石南屬屬典型「有孫無祖」格局：最深遠的古譜系留在僅餘 23 種的歐洲與非洲山地，開普近 700 種全源於不早於 1,500 萬年前的單次南遷拓殖（Pirie et al., 2016, 2024）。更奇特的是，全屬絕大多數嚴守二倍體 2n = 24，卻憑蜂媒、橙胸花蜜鳥、超長口器擬蜂虻、風媒、夜蛾媒以至吸引條紋草鼠舔蜜的「囓齒類獸媒」（如 E. hanekomii）分化出繁複花冠，並藉紫外光譜、花香指紋與孔裂花藥環精微校準阻止亂交。","許多長管種（如 E. viscaria、E. blenna）花冠外壁宛如塗滿透明膠水，常黏斃螞蟻與小蟲——這並非食肉，而是針對咬破花基偷蜜賊（蜜蜂、木蜂與螞蟻）的物理防盜盾牌（McCarren et al., 2021）！2024 年《Molecular Ecology》基因組研究更在桌山冷杉葉歐石南（E. abietina）四亞種間抓獲跨授粉模式雜交與已滅絕譜系之「幽靈基因滲入」；保育史上則有輪葉歐石南（E. verticillata）自野外滅絕後憑植物園插穗奇蹟重返自然。"],"highlights":[{"k":"膠水花冠防盜蜜","v":"外壁黏液專門攔截咬洞竊蜜的螞蟻與蜜蜂，讓懸空探蜜的長喙虻與太陽鳥獨享花蜜並精準傳粉（McCarren et al., 2021）。"},{"k":"幽靈基因滲入實證","v":"2024 年桌山冷杉葉歐石南四亞種測得天然雜交與源自未知滅絕譜系的遠古基因流，為傳粉切換注入變異彈藥（Musker et al., 2024）。"},{"k":"起死回生與園藝雙面刃","v":"輪葉歐石南憑植物園插穗自野外滅絕中復生；惟 E. baccans 等開普小花種在澳紐酸性土亦成強勢入侵雜草。"}],"cards":[{"id":"T4-0","zh":"冷杉葉歐石南","sub":"Erica abietina","alt":"幽靈滲入活教材","localName":"開普半島四亞種複合群","note":"橫跨鳥媒與蟲媒之開普半島名種；Musker et al.（2024）透過基因組測序證實其亞種間存在偶發雜交及源自已滅絕譜系之「幽靈基因滲入」。"},{"id":"T4-1","zh":"燈籠歐石南","sub":"Erica blenna","alt":"黏液光澤燈籠花","localName":"Riversdalheide · 朗格山","note":"種加詞 blenna 源自希臘文「黏液」：熾橙壺狀花冠鑲翠綠唇邊，表皮披覆晶亮黏性分泌物以阻絕盜蜜昆蟲，為朗格山雲霧帶顏值巔峰。"},{"id":"T4-2","zh":"皇家歐石南","sub":"Erica regia","alt":"琺瑯三色管花","localName":"Elimheide · 極危名種","note":"單一管花兼具猩紅、瓷白與嫩綠三色如烤漆琺瑯，極度侷限於埃利姆鐵質礫岩平地，仰賴橙胸花蜜鳥傳粉。"},{"id":"T4-3","zh":"輪葉歐石南","sub":"Erica verticillata","alt":"野外滅絕奇蹟復生","localName":"植物園保種傳奇","note":"昔日因開普低地開發與濫採切花而徹底野外滅絕；憑歐洲與南非植物園殘存的少數活體插穗繁殖，終成功重歸自然保護區綻放（Hitchcock & Rebelo, 2017）。"},{"id":"T4-4","zh":"腺毛歐石南","sub":"Erica viscaria","alt":"膠水花冠盾牌","localName":"Sticky Heath · 防盜蜜","note":"花冠外壁塗滿厚實樹脂黏液，野外常見偷蜜螞蟻黏附其上，展現開普歐石南與盜蜜賊之間精妙的物理攻防戰。"},{"id":"T4-5","zh":"蠟花歐石南","sub":"Erica ventricosa","alt":"十八世紀歐石南狂熱","localName":"Wax Heath · 邱園傳奇","note":"白瓷粉紅膨大壺狀花宛如精雕瓷瓶；十八世紀末植物獵人 Francis Masson 引種回倫敦，點燃席捲歐洲貴族溫室的「開普歐石南狂熱」。"}]},{"id":"T5","idx":"05","tag":"地下王國與共存密碼","title":"全球第一球根王國與「五重卸力共存」：萬種植物為何未殺成一家獨大？","shortTitle":"球根王國與五重共存","color":"#c89d4c","cols3":[[0.8,0.62,0.3],[0.74,0.42,0.44],[0.46,0.62,0.5]],"lead":"大開普冬雨區聚居 2,098 種球根地下芽植物（特有率 84%），傲視全球地中海氣候區；同在一塊十米見方的山坡上，上百物種又如何化解慘烈競爭而未演變為單一霸權？","prose":["依 Procheș et al.（2006）計量，開普地下王國由球莖（41%）、塊莖（32%）、鱗莖（17%）與根莖（10%）築成：鳶尾科（肖鳶尾屬、唐菖蒲屬、狒狒花屬等 767 種）、天門冬科海蔥亞科（285 種）、地生蘭科（230 種）、雙子葉酢漿草屬（Oxalis 181 種居全區第一球根大屬）與石蒜科（147 種）各自演化出驚人傳粉與播種奇謀——從乘東南強風翻滾彈播種子的布魯氏石蒜「風滾球果序」、專為食蜜鳥演化出「棲木花軸」的鼠尾狒狒花，到火後分泌液態花油誘引長足採油蜂的黑化角蘭。","當近緣物種比鄰而居時，競爭其實相當犀利（Slingsby & Verboom, 2006 證實四鱗莎草屬近親在微尺度樣方內顯著互相排斥）；然這片土地透過「五重卸力機制」避免一家獨大：① 高空間周轉令多數物種「王不見王」；② 根系深淺分層＋帝王花夜間抽深層水接濟鄰居；③ 簇根、毛細根、胡蘿蔔狀根與菌根分道採磷；④ 野火每 10–20 年清盤重洗啟動「再生樂透」；⑤ 貧瘠砂土拖慢優勢種成長節拍，總在徹底排擠弱者前就迎來下一次野火重啟。"],"highlights":[{"k":"2,098 種球根地下王國","v":"特有率高達 84%，天門冬目獨佔 79%（鳶尾科、海蔥亞科、蘭科、石蒜科），另由 181 種酢漿草稱霸雙子葉鱗莖。"},{"k":"奇招盡出的傳粉與播種","v":"風滾球果序（布魯氏石蒜）、酵母異香沙鼠媒（平貼馬森花）、特化鳥類棲木（鼠尾狒狒花）、採油蜂花油（黑化角蘭）。"},{"k":"五重卸力共存機制","v":"空間周轉＋水力再分配＋地下分道採磷＋野火定期清盤樂透＋寡養慢節拍，阻斷單一優勢種壟斷。"}],"cards":[{"id":"T5-0","zh":"東方布魯氏石蒜","sub":"Brunsvigia orientalis","alt":"風滾球果序播種","localName":"Kandelaarblom · 石蒜科","note":"採「先花後葉」策略，旱末抽出巨型緋紅燭台花球；結果後整個球狀果序乾枯脫落，乘東南強風如風滾草般翻滾彈播飽含水分之肉質種子。"},{"id":"T5-1","zh":"平貼馬森花","sub":"Massonia depressa","alt":"酵母香夜間獸媒","localName":"Hedgehog Lily · 海蔥亞科","note":"兩片寬厚肉質葉緊貼沙地，冬夜於貼地花序分泌濃稠果凍狀花蜜並散發酵母發酵氣味，專一吸引夜間沙鼠與刺鼠舔蜜傳粉。"},{"id":"T5-2","zh":"鼠尾狒狒花","sub":"Babiana ringens","alt":"演化出鳥類棲木","localName":"Rotstert · 鳶尾科","note":"花序頂端演化出一根不長花朵的直立裸軸，專供孔雀石太陽鳥倒立抓握俯身吸食地表赤紅花朵花蜜，為植物界最精準之鳥媒建築設計。"},{"id":"T5-3","zh":"黑化角蘭","sub":"Ceratandra atrata","alt":"火後花油採油蜂媒","localName":"科里蘭亞族 · 蘭科","note":"嚴格於野火後第一季集體綻放，不產花蜜而由唇瓣分泌液態花油，吸引長足採油蜂（Rediviva）採油育幼並順勢帶走花粉塊。"},{"id":"T5-4","zh":"好望角孔雀星草","sub":"Spiloxene capensis","alt":"金屬眼斑誘甲蟲","localName":"Peacock Star · 仙茅科","note":"白、黃或粉紅花心點綴虹彩金屬藍綠眼斑，精準模擬同類甲蟲體色，吸引猴甲蟲於花心群聚交配並完成傳粉。"},{"id":"T5-5","zh":"紫花開普酢漿草","sub":"Oxalis purpurea","alt":"開普第一大球根屬","localName":"Suring · 全區 181 種","note":"雙子葉冬雨鱗莖植物，單一酢漿草屬在開普區即分化出 181 種，獨居全區最大球根單屬，秋冬雨季把山麓與頁岩坡點綴成繁星花毯。"}]},{"id":"T6","idx":"06","tag":"五億年時間縱深","title":"先有桌山，抑或先有花？五億年地質骨架與四代「祖孫同堂」","shortTitle":"先有桌山抑或先有花","color":"#8f9e72","cols3":[[0.56,0.64,0.45],[0.76,0.66,0.48],[0.58,0.56,0.52]],"lead":"桌山砂岩比世上第一株被子植物早出數億年！開普九千種植物並非在單一時期集體爆發，而是跨越六千萬年「分批進駐」，造就罕見的「低滅絕博物館」與「不受限搖籃」雙軌奇蹟。","prose":["地質時間軸清晰回答「先山還是先花」：5.6 億年前馬姆斯伯里變質岩與開普花崗岩奠基 → 5.0 億年前淺海沉積巨厚純淨之桌山群石英砂岩 → 2.8–2.3 億年前開普造山運動折出褶皺山脈 → 1.8–0.8 億年前岡瓦那裂解引發「地形倒置（relief inversion）」，軟弱背斜削平、緻密向斜殘留孤聳成桌山 → 至晚中新世至上新世（300 萬年前）再隨本格拉寒流增強與海退暴露布雷達斯多普石灰岩。","分子鐘證實開普植物相分四代層疊進駐（Verboom et al., 2009；Bytebier et al., 2011）：第一代古近紀先驅（6,500–4,000 萬年前：苔藺科、山龍眼科與六大古特有科）→ 第二代漸新世末至早中新世過渡（2,600–1,800 萬年前：垂花蘭屬、肖鳶尾屬）→ 第三代中晚中新世爆發（1,500–800 萬年前：歐石南屬、金花菊支系）→ 第四代上新世超新星（870–300 萬年前：番杏科逾 1,600 種多肉與石灰岩新銳）。因未受更新世大陸冰蓋全面碾壓，古譜系得以倖存並與年輕物種並肩共存，在單一類群內更分化出「真祖孫同堂」、「有孫無祖」、「有祖無孫」與「留祖輸孫」四種截然不同之生命樹構型。"],"highlights":[{"k":"先有五億年貧瘠石島","v":"桌山向斜砂岩早已矗立；不同世代的植物祖先順著氣候與海面變動，跨越六千萬年陸續分批進駐這座外來喬木難立足的孤島。"},{"k":"四代層疊與四種譜系","v":"真祖孫同堂（苔藺／假石南）、有孫無祖（歐石南）、有祖無孫（鱗葉木／綿毛翡蓮）、留祖輸孫（半邊蓮亞科）。"},{"k":"博物館 × 搖籃雙引擎","v":"無冰蓋碾壓維持極低滅絕率；砂岩／石灰岩／乾濕平行棲地轉換＋火後實生世代加速，推動不受限微尺度分化。"}],"cards":[{"id":"T6-0","zh":"桌山向斜砂岩峭壁","sub":"Peninsula Formation","alt":"5.0 億年前沉積","localName":"地形倒置殘餘山體","note":"奧陶紀淺海沉積之巨厚純石英砂岩，經二疊—三疊紀褶皺硬化後，在侏羅—白堊紀剝蝕「地形倒置」中以緻密向斜槽谷殘留孤聳成今日平頂絕壁。"},{"id":"T6-1","zh":"鋸葉藺","sub":"Prionium serratum","alt":"第一代古遺孑","localName":"Palmiet · 古草科單型屬","note":"「有祖無孫」型古近紀活化石代表，以粗壯木質化莖幹盤踞酸性黑水山洪河床，數千萬年來穩固開普砂岩水系與泥炭濕地。"},{"id":"T6-2","zh":"迷迭香葉羽裂果","sub":"Grubbia rosmarinifolia","alt":"嚴格古特有科","localName":"羽裂果科 · 1 屬 3 種","note":"山茱萸目孤立古特有科，早於現代冬雨氣候成形前便紮根貧瘠砂岩，呈現石南狀反捲微葉與腋生球果狀微花，展現「博物館效應」之古譜系留存。"},{"id":"T6-3","zh":"銀葉玉（小卡魯）","sub":"Gibbaeum heathii","alt":"第四代上新世超新星","localName":"番杏科石英礫漠擬態","note":"伴隨 870–380 萬年前本格拉寒流劇烈增強而引爆的番杏科海馬齒亞科超新星輻射，在小卡魯白色石英卵石灘中演化出極致卵石擬態。"},{"id":"T6-4","zh":"肉錐花","sub":"Conophytum truncatum","alt":"83.9% 特有大開普","localName":"Knoopvygie · 多肉新銳","note":"大開普外圍亞區與小卡魯代表多肉，旱季以乾紙膜包覆休眠、冬雨季開出淡香小花，印證上新世至更新世全球最急促之溫帶成種潮。"}]}];
+    const persistentRails = [];
+    const topicRails = [];
+    let activeTopicId = null;
+    function registerExtraCard(c, cols3, kind) {
+      itemsMap.set(c.id, {
+        id: c.id, kind: kind || "plant", regCode: c.regCode || "CFR", regName: c.regName || "開普專題誌",
+        zh: c.zh, sub: c.sub, alt: c.alt, query: c.sub, note: c.note,
+        localName: c.localName || "", ethno: c.ethno || "", cols3
+      });
+      const curated = Array.isArray(CURATED_EXTRA_PHOTOS[c.id]) ? CURATED_EXTRA_PHOTOS[c.id].slice() : [];
+      curated.forEach(u => { const k = photoCanonKey(u); if (k) usedPhotoKeys.add(k); });
+      poolsMap.set(c.id, {
+        idx: 0, seq: 0, fetched: curated.length > 0,
+        urls: [...curated, makeSvgFallback(cols3, 0), makeSvgFallback(cols3, 1)],
+        broken: new Set()
+      });
+      return c.id;
+    }
+    const fynbosIds = FYNBOS_CARDS.map(c => registerExtraCard(c, [[0.78, 0.66, 0.42], [0.44, 0.66, 0.54], [0.76, 0.48, 0.36]], c.id === "F-0" || c.id === "F-4" || c.id === "F-6" ? "land" : "plant"));
+    TOPICS_DATA.forEach(t => {
+      t._cardIds = t.cards.map(c => registerExtraCard({ ...c, regCode: t.idx, regName: t.shortTitle }, t.cols3, c.id === "T6-0" ? "land" : "plant"));
+    });
+
 
     /* 5. Single Shared WebGL 1 v14.5 Mineral Star-Mist Engine */
     const VS_SRC = `attribute vec2 a_pos; void main(){ gl_Position = vec4(a_pos,0.0,1.0); }`;
@@ -2380,7 +2770,7 @@
       }
     }
 
-    function buildRail(vpId, trId, ids, dir, speed) {
+    function buildRail(vpId, trId, ids, dir, speed, targetList) {
       const vp = document.getElementById(vpId), tr = document.getElementById(trId);
       if (!vp || !tr) return;
       let html = "";
@@ -2471,7 +2861,8 @@
         openModal(cardEl.dataset.id);
       });
 
-      activeRails.push(ctrl);
+      (targetList || activeRails).push(ctrl);
+      return ctrl;
     }
 
     function selectRegion(code, scroll) {
@@ -2731,6 +3122,97 @@
       });
     } catch (e) { console.error(e); }
 
+
+    /* 9b. Mount Dedicated Fynbos Rail & Interactive 6-Topic Deck */
+    try {
+      const fRail = buildRail("vp-F", "tr-F", fynbosIds, 1, 15, persistentRails);
+      document.querySelectorAll(".fynbos-arrow").forEach(b => b.addEventListener("click", () => {
+        if (fRail) { fRail.vel += Number(b.dataset.st) * 28; fRail.idleUntil = performance.now() + 2000; }
+      }));
+
+      const tDeck = document.getElementById("topic-deck");
+      const tStage = document.getElementById("topic-stage");
+      function teardownTopicRails() {
+        while (topicRails.length) {
+          const r = topicRails.pop();
+          r.canvases.forEach(c => { c.cv.width = 1; c.cv.height = 1; });
+        }
+      }
+      function updateTopicDeckUI() {
+        document.querySelectorAll("#topic-deck .topic-btn").forEach(b => {
+          const on = b.dataset.tid === activeTopicId;
+          b.classList.toggle("is-active", on);
+          b.querySelector(".topic-btn-hint").textContent = on ? "閱讀中・再點收合" : "點選展開專題與實照";
+        });
+      }
+      function selectTopic(tid, shouldScroll) {
+        if (!tStage) return;
+        if (activeTopicId === tid) {
+          activeTopicId = null;
+          teardownTopicRails();
+          tStage.innerHTML = "";
+          if (!state.activeReg) document.documentElement.style.removeProperty("--wp-tint");
+          updateTopicDeckUI();
+          return;
+        }
+        const t = TOPICS_DATA.find(x => x.id === tid);
+        if (!t) return;
+        activeTopicId = tid;
+        teardownTopicRails();
+        document.documentElement.style.setProperty("--wp-tint", t.color);
+        tStage.innerHTML = `
+          <article class="topic-stage-card">
+            <div class="topic-head-row">
+              <div>
+                <div class="topic-kicker" style="color:${t.color};">${t.idx} · ${t.tag}</div>
+                <h3 class="topic-h3">${t.title}</h3>
+              </div>
+              <button type="button" class="btn-collapse" id="btn-collapse-topic">收合專題 ×</button>
+            </div>
+            <p class="topic-lead">${t.lead}</p>
+            <div class="topic-prose">${t.prose.map(p => `<p>${p}</p>`).join("")}</div>
+            <div class="topic-hi-grid">${t.highlights.map(h => `<div class="topic-hi"><strong>${h.k}</strong><span>${h.v}</span></div>`).join("")}</div>
+            <div class="rail-head">
+              <div class="rail-title">專題關鍵物種與現場實照（點擊看詳細生態筆記）</div>
+              <div class="rail-arrows">
+                <button type="button" class="arrow-btn topic-arrow" data-st="-1" aria-label="向左滑動">‹</button>
+                <button type="button" class="arrow-btn topic-arrow" data-st="1" aria-label="向右滑動">›</button>
+              </div>
+            </div>
+            <div class="rail-viewport" id="vp-T"><div class="rail-track" id="tr-T"></div></div>
+          </article>
+        `;
+        updateTopicDeckUI();
+        document.getElementById("btn-collapse-topic").addEventListener("click", () => selectTopic(tid, false));
+        const tRail = buildRail("vp-T", "tr-T", t._cardIds, -1, 16, topicRails);
+        tStage.querySelectorAll(".topic-arrow").forEach(b => b.addEventListener("click", () => {
+          if (tRail) { tRail.vel += Number(b.dataset.st) * 28; tRail.idleUntil = performance.now() + 2000; }
+        }));
+        if (shouldScroll) tStage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      if (tDeck) {
+        tDeck.innerHTML = TOPICS_DATA.map(t => `
+          <button type="button" class="topic-btn" data-tid="${t.id}" style="--tc:${t.color};">
+            <div style="min-width:0;">
+              <div class="topic-btn-meta num">${t.idx} · ${t.tag}</div>
+              <div class="topic-btn-name">${t.shortTitle}</div>
+              <div class="topic-btn-hint">點選展開專題與實照</div>
+            </div>
+            <span class="region-btn-chev" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </button>
+        `).join("");
+        tDeck.addEventListener("click", e => {
+          const b = e.target.closest(".topic-btn[data-tid]");
+          if (b) selectTopic(b.dataset.tid, true);
+        });
+        // Open Topic 01 by default without scrolling so readers immediately discover the interactive stories
+        selectTopic("T1", false);
+        if (!state.activeReg) document.documentElement.style.removeProperty("--wp-tint");
+      }
+    } catch (e) { console.error(e); }
+
     /* 10. Card Detail Modal (No Image Source Credit Inside) */
     const modal = document.getElementById("field-modal");
     function openModal(id) {
@@ -2866,7 +3348,7 @@
       const sAlpha = isDark ? 0.68 : 0.54;
       const scrollY = window.scrollY || 0;
 
-      for (const r of activeRails) {
+      for (const r of [...persistentRails, ...topicRails, ...activeRails]) {
         if (!r.drag) {
           if (Math.abs(r.vel) > 0.12) { r.offset += r.vel; r.vel *= 0.93; }
           else if (!r.paused && now > r.idleUntil) { r.offset += -r.dir * r.speed * dt; }
