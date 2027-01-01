@@ -129,6 +129,12 @@
       font-weight: 700;
       margin: 0;
     }
+    h1, h2, h3, h4, .section-title, .layer-brief-title, .topic-h3, .rail-title {
+      text-wrap: balance;
+    }
+    p, .swatch-item, .topic-lead, .topic-hi span, .section-sub {
+      text-wrap: pretty;
+    }
     em.taxon, .taxon {
       font-family: var(--font-palatino);
       font-style: italic;
@@ -515,16 +521,19 @@
     }
     .btn-collapse {
       cursor: pointer;
-      min-height: 36px;
-      padding: 6px 14px;
-      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface-elev);
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
+      font-size: 18px;
+      font-weight: 500;
+      line-height: 1;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
       align-self: flex-start;
       touch-action: manipulation;
@@ -1054,6 +1063,13 @@
       font-size: 12.5px;
       color: var(--text);
       font-weight: 600;
+      line-height: 1.4;
+    }
+    .swatch-note {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 3px;
     }
     .swatch-dot {
       width: 11px;
@@ -1204,13 +1220,13 @@
     }
     .ref-drawer > summary::-webkit-details-marker { display: none; }
     .ref-drawer > summary::after {
-      content: "展開查閱 ▾";
+      content: "▾";
       font-size: 12px;
       font-weight: 600;
       color: var(--accent);
       flex-shrink: 0;
     }
-    .ref-drawer[open] > summary::after { content: "收合文獻 ▴"; }
+    .ref-drawer[open] > summary::after { content: "▴"; }
     .ref-body {
       padding: 0 16px 16px;
       border-top: 1px solid var(--border);
@@ -1324,18 +1340,18 @@
         </div>
         <div class="fynbos-triad">
           <div class="triad-box" style="--tb:#c8a86b;">
-            <h4>狹義凡波斯（Fynbos <em class="taxon">sensu stricto</em>）</h4>
-            <div class="triad-meta">強酸寡磷砂岩（<span class="num">0.4–3.7 μg P g⁻¹</span>）· 擁火更生</div>
+            <h4>狹義凡波斯</h4>
+            <div class="triad-meta">Fynbos <em class="taxon">sensu stricto</em> · 強酸寡磷砂岩（<span class="num">0.4–3.7 μg P g⁻¹</span>）</div>
             <p>由山龍眼科、石楠化細葉灌木及非洲苔藺科三足鼎立，全境絕無原生外生菌根喬木；憑簇根溶磷、毛細根系與煙霧活性物喚醒種子，獨步瘠薄荒脊。</p>
           </div>
           <div class="triad-box" style="--tb:#7da183;">
-            <h4>犀牛灌叢（Renosterveld）</h4>
-            <div class="triad-meta">博克維爾德／馬姆斯伯里肥沃頁岩 · 球根淵藪</div>
+            <h4>犀牛灌叢</h4>
+            <div class="triad-meta">Renosterveld · 博克維爾德與馬姆斯伯里肥沃頁岩</div>
             <p>同隸廣義凡波斯生物群系，然缺乏山龍眼與苔藺，改由灰綠細葉之犀牛灌木、禾草及高密度球根植物主導；因泥土肥美宜農，低地原貌逾八九成已闢為耕地。</p>
           </div>
           <div class="triad-box" style="--tb:#558b72;">
-            <h4>避火溫帶常綠林（Afromontane Forest）</h4>
-            <div class="triad-meta">背風深谷與常流溪澗 · 濕氣阻隔火勢</div>
+            <h4>避火溫帶常綠林</h4>
+            <div class="triad-meta">Afromontane Forest · 背風深谷與常流溪澗</div>
             <p>由百年黃木與臭木合抱成蔭，退守桌山幽壑與克尼斯納深谷，與擁火凡波斯於山坡之間劃出涇渭分明之火線邊界。</p>
           </div>
         </div>
@@ -1355,7 +1371,7 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">大開普植物界地形、地質與洋流總圖</h2>
-          <p class="section-sub">切換圖層與柯本氣候分類，或直接點擊地圖上之分區輪廓展開深度導覽。</p>
+          <p class="section-sub">切換圖層與柯本氣候分類，或點擊地圖分區查看詳情。</p>
         </div>
         <div class="ctrl-strip" id="map-layer-tabs">
           <button type="button" class="pill-btn is-on" data-layer="topo">地形等高</button>
@@ -1375,7 +1391,7 @@
     <section class="section-block" id="selector-section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">選擇分區・點選展開深度導覽</h2>
+          <h2 class="section-title">七大分區</h2>
           <p class="section-sub">每次僅載入所選單一分區之地形放大圖、互動海拔剖面、十處山川水文與二十種代表植物。</p>
         </div>
         <div class="region-selector-deck" id="region-deck"></div>
@@ -1394,8 +1410,8 @@
     <section class="section-block" id="topics-section">
       <div class="container">
         <div class="section-head">
-          <h2 class="section-title">演化奇觀與專題誌・依趣味排序深度導讀</h2>
-          <p class="section-sub">點選任一專題展開背後之演化學、基因組與生態故事，並瀏覽該議題之精選實照網點卡片。</p>
+          <h2 class="section-title">演化奇觀與專題誌</h2>
+          <p class="section-sub">點選任一專題，查閱演化、基因組與生態解析及代表物種實照。</p>
         </div>
         <div class="topic-deck" id="topic-deck"></div>
         <div id="topic-stage"></div>
@@ -2339,8 +2355,8 @@
     const LAYER_BRIEFS = {
       topo: `
         <div class="layer-brief-head">
-          <div class="layer-brief-title">地形等高與開普構造折彎帶（Cape Syntaxis）</div>
-          <span class="layer-brief-badge">0 – 2,325 m · 雙造山帶正交匯聚</span>
+          <div class="layer-brief-title">地形等高與開普構造折彎帶</div>
+          <span class="layer-brief-badge">Cape Syntaxis · 0–2,325 m · 雙造山帶正交匯聚</span>
         </div>
         <div class="layer-swatches">
           <span class="swatch-item"><span class="swatch-dot" style="background:rgba(200,168,107,0.40)"></span>500 m 低山丘陵</span>
@@ -2356,10 +2372,10 @@
           <span class="layer-brief-badge">開普超群逾 7 公里岩柱 · 基質決定群落嬗變</span>
         </div>
         <div class="layer-swatches">
-          <span class="swatch-item"><span class="swatch-dot" style="background:#d2a86e"></span>桌山群石英砂岩（強酸寡磷 · 砂岩凡波斯）</span>
-          <span class="swatch-item"><span class="swatch-dot" style="background:#6d8c78"></span>馬姆斯伯里／博克維爾德頁岩（肥沃黏壤 · 犀牛灌叢）</span>
-          <span class="swatch-item"><span class="swatch-dot" style="background:#c47462"></span>開普花崗岩套（微酸粗砂壤 · 銀葉樹林）</span>
-          <span class="swatch-item"><span class="swatch-dot" style="background:#dfd2a6"></span>布雷達斯多普海岸石灰岩（強鹼鈣質 · 喜鈣新輻射）</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#d2a86e"></span><span>桌山群石英砂岩<small class="swatch-note">強酸寡磷 · 砂岩凡波斯</small></span></span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#6d8c78"></span><span>馬姆斯伯里／博克維爾德頁岩<small class="swatch-note">肥沃黏壤</small></span></span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#c47462"></span><span>開普花崗岩套<small class="swatch-note">微酸粗砂壤 · 銀葉樹林</small></span></span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#dfd2a6"></span><span>布雷達斯多普石灰岩<small class="swatch-note">強鹼鈣質 · 喜鈣群落</small></span></span>
         </div>
         圖面已淡化分區底色以凸顯四大母岩帶：石英砂岩有效磷僅 <strong class="num">0.4–3.7 μg P g⁻¹</strong>（全境絕無原生外生菌根樹種），較博克維爾德頁岩低數倍乃至十餘倍；南岸強鹼石灰岩與強酸石英砂犬牙交錯，促使同屬類群於數十米內截然分化。
         <div class="strata-strip">
@@ -2377,8 +2393,8 @@
           <span class="layer-brief-badge">冬雨帶 WRZ → 全年降雨帶 YRZ → 夏雨帶 SRZ</span>
         </div>
         <div class="layer-swatches">
-          <span class="swatch-item"><span class="swatch-dot" style="background:#62b4d8"></span>大西洋本格拉寒流（深水湧升逆溫 · 鑄就西岸盛夏乾旱）</span>
-          <span class="swatch-item"><span class="swatch-dot" style="background:#e08456"></span>印度洋厄加勒斯暖流（輸送充沛水汽 · 滋養南岸 Cfb 古林）</span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#62b4d8"></span><span>大西洋本格拉寒流<small class="swatch-note">深水湧升 · 西岸夏旱</small></span></span>
+          <span class="swatch-item"><span class="swatch-dot" style="background:#e08456"></span><span>印度洋厄加勒斯暖流<small class="swatch-note">暖濕水汽 · 南岸古林</small></span></span>
         </div>
         除冬季中緯度冷鋒與盛夏「開普醫生」東南信風（遇桌山抬升凝成「桌布雲」隱性降水）外，春秋滯留之<strong>切斷低壓（Cut-off Lows）</strong>每能於單日傾瀉數百毫米豪雨；至於秋冬翻越褶皺帶下沉增溫之<strong>山風焚風（Berg Winds）</strong>，數小時內氣溫便可升逾 <span class="num">35–40°C</span>、相對濕度驟降至 <span class="num">15%</span> 以下，實乃引燃凡波斯山火最熾烈之自然導火線。
       `
@@ -2916,7 +2932,7 @@
               <div class="chapter-sub">${reg.nameEn} · ${reg.tag}</div>
               <div class="chapter-badges">${kBadges}</div>
             </div>
-            <button type="button" class="btn-collapse" id="btn-collapse-reg">收合此區 ×</button>
+            <button type="button" class="btn-collapse" id="btn-collapse-reg" aria-label="關閉">×</button>
           </header>
 
           <div class="chapter-grid">
@@ -2930,7 +2946,7 @@
                   </div>
                   <div class="submap-callout" id="submap-callout">
                     <div class="submap-callout-info" id="submap-callout-info"></div>
-                    <button type="button" class="submap-callout-btn" id="btn-callout-modal">查看筆記</button>
+                    <button type="button" class="submap-callout-btn" id="btn-callout-modal">詳情</button>
                   </div>
                 </div>
                 <div class="locator-strip" id="locator-strip">${chipsHtml}</div>
@@ -2969,7 +2985,7 @@
                 ${reg.prose.map(p => `<p>${p}</p>`).join("")}
               </article>
               <article class="panel panel-pad monograph-prose">
-                <h3>地域人文與歷史脈絡</h3>
+                <h3>地域人文</h3>
                 <p>${reg.culture}</p>
               </article>
             </div>
@@ -3090,7 +3106,7 @@
       document.querySelectorAll("#region-deck .region-btn").forEach(btn => {
         const on = btn.dataset.code === state.activeReg;
         btn.classList.toggle("is-active", on);
-        btn.querySelector(".region-btn-hint").textContent = on ? "檢視中・再點收合" : "點選展開詳圖";
+        btn.querySelector(".region-btn-hint").textContent = on ? "已展開" : "點選展開";
       });
     }
 
@@ -3101,7 +3117,7 @@
           <div class="region-btn-main">
             <div class="region-btn-meta num">${r.idx} · ${r.code} · ${r.maxE.toLocaleString()} m</div>
             <div class="region-btn-name">${r.nameZh}</div>
-            <div class="region-btn-hint">點選展開詳圖</div>
+            <div class="region-btn-hint">點選展開</div>
           </div>
           <span class="region-btn-chev" aria-hidden="true">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -3149,7 +3165,7 @@
         document.querySelectorAll("#topic-deck .topic-btn").forEach(b => {
           const on = b.dataset.tid === activeTopicId;
           b.classList.toggle("is-active", on);
-          b.querySelector(".topic-btn-hint").textContent = on ? "閱讀中・再點收合" : "點選展開專題與實照";
+          b.querySelector(".topic-btn-hint").textContent = on ? "已展開" : "點選展開";
         });
       }
       function selectTopic(tid, shouldScroll) {
@@ -3174,13 +3190,13 @@
                 <div class="topic-kicker" style="color:${t.color};">${t.idx} · ${t.tag}</div>
                 <h3 class="topic-h3">${t.title}</h3>
               </div>
-              <button type="button" class="btn-collapse" id="btn-collapse-topic">收合專題 ×</button>
+              <button type="button" class="btn-collapse" id="btn-collapse-topic" aria-label="關閉">×</button>
             </div>
             <p class="topic-lead">${t.lead}</p>
             <div class="topic-prose">${t.prose.map(p => `<p>${p}</p>`).join("")}</div>
             <div class="topic-hi-grid">${t.highlights.map(h => `<div class="topic-hi"><strong>${h.k}</strong><span>${h.v}</span></div>`).join("")}</div>
             <div class="rail-head">
-              <div class="rail-title">專題代表物種與實照</div>
+              <div class="rail-title">代表物種</div>
               <div class="rail-arrows">
                 <button type="button" class="arrow-btn topic-arrow" data-st="-1" aria-label="向左滑動">‹</button>
                 <button type="button" class="arrow-btn topic-arrow" data-st="1" aria-label="向右滑動">›</button>
@@ -3203,7 +3219,7 @@
             <div style="min-width:0;">
               <div class="topic-btn-meta num">${t.idx} · ${t.tag}</div>
               <div class="topic-btn-name">${t.shortTitle}</div>
-              <div class="topic-btn-hint">點選展開專題與實照</div>
+              <div class="topic-btn-hint">點選展開</div>
             </div>
             <span class="region-btn-chev" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -3232,9 +3248,9 @@
         dl += `<div><dt>${it.kind === "plant" ? "本地名稱" : "本地稱謂"}</dt><dd>${it.localName}</dd></div>`;
       }
       dl += `<div><dt>海拔分佈</dt><dd class="num">${it.alt}</dd></div>`;
-      dl += `<div><dt>${it.kind === "plant" ? "生態筆記" : "地理與水文筆記"}</dt><dd>${it.note}</dd></div>`;
+      dl += `<div><dt>${it.kind === "plant" ? "生態" : "地理水文"}</dt><dd>${it.note}</dd></div>`;
       if (it.ethno && it.ethno.trim()) {
-        dl += `<div><dt>人文與民俗脈絡</dt><dd>${it.ethno}</dd></div>`;
+        dl += `<div><dt>人文民俗</dt><dd>${it.ethno}</dd></div>`;
       }
       document.getElementById("modal-dl").innerHTML = dl;
       modal.classList.add("is-open");
