@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>開普植物區系志：地質、海拔與七大分區圖譜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,600&family=Noto+Sans+TC:wght@400;600;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0d0f0d;
+      --surface: #151815;
+      --surface-elev: #1d211d;
+      --glass: rgba(21, 24, 21, 0.78);
+      --text: #e8e4da;
+      --muted: #a9a59b;
+      --subtle: #7f7c73;
+      --border: rgba(232, 228, 218, 0.12);
+      --border-strong: rgba(200, 168, 107, 0.52);
+      --accent: #c8a86b;
+      --accent-soft: rgba(200, 168, 107, 0.16);
+      --sage: #6fa889;
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.44);
+      --btn-shadow: 0 8px 20px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      --badge-bg: rgba(13, 15, 13, 0.72);
+      --badge-border: rgba(232, 228, 218, 0.24);
+      --badge-ink: #e8e4da;
+      --title-shadow: 0 2px 14px rgba(10, 12, 10, 0.90), 0 1px 3px rgba(10, 12, 10, 0.95);
+      --map-ocean: #10171b;
+      --map-bath: rgba(110, 160, 185, 0.10);
+      --map-land: #1a1e1a;
+      --map-land-stroke: rgba(232, 228, 218, 0.28);
+      --map-halo: rgba(16, 23, 27, 0.88);
+      --toast-bg: rgba(21, 24, 21, 0.95);
+    }
+    [data-theme="light"] {
+      --bg: #f5f2ea;
+      --surface: #ffffff;
+      --surface-elev: #ebe6d9;
+      --glass: rgba(245, 242, 234, 0.84);
+      --text: #1c1e1b;
+      --muted: #4f4c44;
+      --subtle: #6e6a5f;
+      --border: rgba(28, 30, 27, 0.12);
+      --border-strong: rgba(139, 101, 40, 0.48);
+      --accent: #8b6528;
+      --accent-soft: rgba(139, 101, 40, 0.12);
+      --sage: #2e664b;
+      --shadow: 0 10px 26px rgba(28, 30, 27, 0.08);
+      --btn-shadow: 0 6px 16px rgba(28, 30, 27, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --badge-bg: rgba(28, 30, 27, 0.78);
+      --badge-border: rgba(255, 255, 255, 0.28);
+      --badge-ink: #f5f2ea;
+      --title-shadow: 0 1px 10px rgba(255, 255, 255, 0.95), 0 0 2px rgba(255, 255, 255, 0.98);
+      --map-ocean: #e4ebf0;
+      --map-bath: rgba(45, 105, 138, 0.10);
+      --map-land: #eae5d8;
+      --map-land-stroke: rgba(28, 30, 27, 0.28);
+      --map-halo: rgba(245, 242, 234, 0.92);
+      --toast-bg: rgba(28, 30, 27, 0.94);
+    }
+    :root {
+      --font-display: "Songti TC", "STSongti-TC-Bold", "Noto Serif TC", "Hiragino Mincho ProN", "PMingLiU", Georgia, serif;
+      --font-sans: "PingFang HK", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-palatino: "Palatino Linotype", Palatino, "Book Antiqua", "EB Garamond", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body, main { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    h1, h2, h3, .brand, .section-title, .region-btn-name, .card-title, #modal-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      margin: 0;
+    }
+    em.taxon, .taxon {
+      font-family: var(--font-palatino);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.015em;
+    }
+    .num {
+      font-family: var(--font-palatino);
+      font-style: normal;
+      font-variant-numeric: tabular-nums;
+    }
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+    }
+
+    /* Sticky Liquid-Glass Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding-top: env(safe-area-inset-top);
+      background: var(--glass);
+      border-bottom: 1px solid var(--border);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      backdrop-filter: blur(16px) saturate(180%);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      height: 52px;
+      padding: 0 max(12px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      max-width: 120px;
+      flex-shrink: 0;
+    }
+    .brand-mark img {
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-logo-img {
+      filter: saturate(0.70) contrast(0.97);
+      transition: filter 0.25s ease;
+    }
+    [data-theme="light"] .brand-logo-img {
+      filter: saturate(0.62) brightness(0.86) contrast(1.04);
+    }
+    .brand-logo-veil {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      opacity: 0.44;
+      mix-blend-mode: color;
+      pointer-events: none;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: left center;
+      mask-position: left center;
+      transition: background-color 0.25s ease, opacity 0.25s ease;
+    }
+    [data-theme="light"] .brand-logo-veil {
+      opacity: 0.48;
+    }
+    .brand-title {
+      font-size: 15.5px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+    @media (max-width: 767px) {
+      .brand { gap: 8px; }
+      .brand-mark { height: 22px; max-width: 96px; }
+      .brand-title { font-size: 14.5px; padding-left: 8px; }
+    }
+    .theme-btn {
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+    }
+    .theme-btn:active { transform: scale(1.06); }
+    .theme-btn:hover { border-color: var(--border-strong); }
+    .theme-btn .icon-moon { display: none; }
+    [data-theme="light"] .theme-btn .icon-sun { display: none; }
+    [data-theme="light"] .theme-btn .icon-moon { display: block; }
+
+    /* Hero & Fynbos Quartet */
+    .hero { padding: 30px 0 22px; }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 5.2vw, 2.85rem);
+      line-height: 1.24;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      max-width: 44em;
+      color: var(--muted);
+      margin: 0 0 22px;
+    }
+    .quartet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      min-width: 0;
+    }
+    .q-card h3 { font-size: 16.5px; margin-bottom: 2px; }
+    .q-sub { font-size: 12.5px; color: var(--accent); margin-bottom: 6px; }
+    .q-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.62; }
+
+    /* Section Headers & Panels */
+    .section-block { padding: 22px 0; }
+    .section-head { margin-bottom: 14px; }
+    .section-title { font-size: clamp(1.3rem, 3.6vw, 1.85rem); line-height: 1.3; margin-bottom: 4px; }
+    .section-sub { font-size: 14px; color: var(--muted); margin: 0; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .panel-pad { padding: 16px; }
+
+    /* Map & Köppen Controls */
+    .ctrl-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pill-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      touch-action: manipulation;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background-color 0.2s;
+    }
+    .pill-btn:active { transform: scale(1.04); }
+    .pill-btn.is-on {
+      border-color: var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--map-ocean);
+    }
+    .map-region-shape {
+      cursor: pointer;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+    .map-region-shape:hover { opacity: 0.92; }
+    .koppen-box {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .koppen-box strong { color: var(--text); }
+
+    /* Tactile 7-Region Selector Deck */
+    .region-selector-deck {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 12px;
+    }
+    @media (min-width: 768px) {
+      .region-selector-deck { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1080px) {
+      .region-selector-deck { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .region-btn {
+      position: relative;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 13px 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--surface-elev) 0%, var(--surface) 100%);
+      color: var(--text);
+      font-family: inherit;
+      box-shadow: var(--btn-shadow);
+      min-width: 0;
+      touch-action: manipulation;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, box-shadow 0.2s;
+    }
+    .region-btn::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--rc, var(--accent));
+    }
+    .region-btn:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .region-btn:active { transform: scale(0.985); }
+    .region-btn.is-active {
+      border-color: var(--border-strong);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 100%);
+      box-shadow: 0 0 0 1px var(--border-strong), var(--btn-shadow);
+    }
+    @media (max-width: 767px) {
+      .region-btn[data-code="ECR"] { grid-column: 1 / -1; }
+    }
+    .region-btn-main { min-width: 0; flex: 1; }
+    .region-btn-meta { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-bottom: 2px; }
+    .region-btn-name { font-size: 16px; line-height: 1.28; color: var(--text); margin-bottom: 3px; }
+    .region-btn-hint { font-size: 11.5px; color: var(--subtle); }
+    .region-btn.is-active .region-btn-hint { color: var(--accent); font-weight: 600; }
+    .region-btn-chev {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.24s ease, background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .region-btn.is-active .region-btn-chev {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+      transform: rotate(90deg);
+    }
+
+    /* On-Demand Region Stage */
+    #region-stage { margin-top: 18px; min-width: 0; }
+    .stage-empty {
+      padding: 26px 20px;
+      border-radius: 18px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .stage-empty strong { color: var(--text); font-family: var(--font-display); font-size: 17px; display: block; margin-bottom: 6px; }
+
+    .chapter-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .chapter-code { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+    .chapter-title { font-size: clamp(1.5rem, 4.4vw, 2.15rem); line-height: 1.24; margin-bottom: 4px; }
+    .chapter-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
+    .chapter-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .k-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      font-size: 12px;
+      color: var(--text);
+    }
+    .btn-collapse {
+      cursor: pointer;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+    .btn-collapse:hover { border-color: var(--border-strong); color: var(--accent); }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 960px) {
+      .chapter-grid { grid-template-columns: 1fr 1.08fr; align-items: start; }
+    }
+    .geo-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .panel-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .panel-label .meta { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+    .submap-wrap { position: relative; background: var(--map-ocean); }
+    .submap-svg { width: 100%; height: auto; display: block; background: var(--map-ocean); }
+    .submap-overlay-top {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      left: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .submap-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--muted);
+      font-size: 10.5px;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .submap-toggle {
+      pointer-events: auto;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      touch-action: manipulation;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .submap-toggle.is-on { border-color: var(--border-strong); color: var(--accent); }
+    .submap-callout {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      color: var(--text);
+      font-size: 12px;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+    .submap-callout.is-open { display: flex; }
+    .submap-callout-info { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .submap-callout-btn {
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      touch-action: manipulation;
+    }
+    .locator-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .loc-chip {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 1.2;
+      touch-action: manipulation;
+      transition: border-color 0.18s, color 0.18s, background-color 0.18s;
+    }
+    .loc-chip:hover { border-color: var(--border-strong); color: var(--text); }
+    .loc-chip.is-on { border-color: var(--border-strong); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .loc-chip .g-ico { font-size: 10px; opacity: 0.8; }
+    .map-feat { cursor: pointer; transition: opacity 0.2s ease; }
+    .map-feat-label {
+      paint-order: stroke;
+      stroke: var(--map-halo);
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    @keyframes featPulse {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.65); }
+    }
+    .feat-pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: featPulse 1.6s ease-in-out infinite;
+    }
+    .submap-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .climate-svg { width: 100%; height: auto; display: block; }
+    .climate-contrast {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+    .climate-contrast strong { color: var(--text); }
+
+    /* Simulated Elevation Profile & Hypsometric Area Occupancy */
+    .profile-svg { width: 100%; height: auto; display: block; cursor: ns-resize; touch-action: none; }
+    .profile-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .profile-metrics strong { color: var(--accent); }
+    .transect-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .transect-slider { flex: 1; accent-color: var(--accent); height: 6px; cursor: pointer; }
+    .transect-readout { font-size: 17px; font-weight: 700; color: var(--accent); min-width: 74px; text-align: right; }
+    .transect-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .t-key { display: block; font-size: 11.5px; color: var(--subtle); }
+    .t-val { color: var(--text); font-weight: 600; }
+    .profile-disclaimer { margin-top: 10px; font-size: 11.5px; color: var(--subtle); text-align: right; }
+
+    .monograph-prose h3 { font-size: 17px; margin-bottom: 8px; }
+    .monograph-prose p { margin: 0 0 10px; font-size: 14.5px; color: var(--muted); line-height: 1.72; }
+    .monograph-prose p:last-child { margin-bottom: 0; }
+
+    /* Rails & Exact v14.5 Card Spec */
+    .rail-block { margin: 22px 0; min-width: 0; }
+    .rail-band-head {
+      max-width: 1220px;
+      margin: 0 auto 10px;
+      padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .rail-band-title { font-size: 18px; letter-spacing: 0.03em; }
+    .rail-arrows { display: none; gap: 6px; }
+    @media (hover: hover) and (pointer: fine) { .rail-arrows { display: flex; } }
+    .arrow-btn {
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .arrow-btn:hover { border-color: var(--border-strong); color: var(--accent); }
+
+    .rail-viewport {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+      touch-action: pan-y;
+      overscroll-behavior-x: contain;
+      padding: 4px 0 12px;
+    }
+    .rail-viewport:active { cursor: grabbing; }
+    .rail-track { display: flex; gap: 14px; will-change: transform; transform: translate3d(0, 0, 0); }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 282px;
+      width: 282px;
+      height: 360px;
+      min-width: 0;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .card { flex: 0 0 296px; width: 296px; height: 366px; }
+    }
+    @media (min-width: 1024px) {
+      .card { flex: 0 0 310px; width: 310px; height: 372px; }
+    }
+    .card-backdrop {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 258px;
+      z-index: 1;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 87%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 87%, transparent 100%);
+    }
+    .card-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      opacity: 0;
+      transition: opacity 0.34s ease;
+      display: block;
+    }
+    .card-photo.is-loaded { opacity: 1; }
+    .dot-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      display: block;
+    }
+    .card-body {
+      position: relative;
+      z-index: 5;
+      margin-top: auto;
+      padding: 14px 16px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .card-title {
+      font-size: 20px;
+      line-height: 1.24;
+      color: var(--text);
+      text-shadow: var(--title-shadow);
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--accent);
+      line-height: 1.25;
+      text-shadow: var(--title-shadow);
+    }
+    .card-footer {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .card-pills {
+      position: absolute;
+      top: 12px; left: 12px; right: 12px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .pill-tag {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      border: 1px solid var(--badge-border);
+      background: var(--badge-bg);
+      color: var(--badge-ink);
+    }
+    .btn-swap {
+      position: relative;
+      z-index: 20;
+      pointer-events: auto;
+      cursor: pointer;
+      touch-action: manipulation;
+      min-height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 228, 218, 0.30);
+      background: rgba(13, 15, 13, 0.76);
+      color: #e8e4da;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+    }
+    .btn-swap:hover { border-color: var(--accent); }
+    .btn-swap:active { transform: scale(1.06); }
+
+    .chapter-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .chapter-nav-btn {
+      cursor: pointer;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+    .chapter-nav-btn:hover { border-color: var(--border-strong); color: var(--accent); }
+
+    /* Comparison Table & Footer */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.cmp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 680px; }
+    table.cmp-table th, table.cmp-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    table.cmp-table th { font-size: 12px; color: var(--accent); font-weight: 700; background: var(--surface-elev); }
+    table.cmp-table tbody tr { cursor: pointer; transition: background-color 0.18s; }
+    table.cmp-table tbody tr:hover { background: var(--accent-soft); }
+
+    .colophon {
+      margin: 26px 0 max(36px, env(safe-area-inset-bottom));
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-credit {
+      margin-top: 10px;
+      font-size: 11px;
+      opacity: 0.6;
+      letter-spacing: 0.03em;
+    }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(8, 10, 8, 0.72);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    #modal-title { font-size: 22px; line-height: 1.25; }
+    .modal-close {
+      cursor: pointer;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .modal-latin { font-size: 14px; color: var(--accent); margin-top: 4px; }
+    .modal-region { font-size: 12.5px; color: var(--subtle); margin-top: 4px; }
+    .modal-dl {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+      margin: 14px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .modal-dl dt { font-size: 11.5px; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .modal-dl dd { margin: 0; color: var(--muted); line-height: 1.66; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 16px);
+      z-index: 90;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--toast-bg);
+      color: #e8e4da;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark"><img class="brand-logo-img" src="data:image/png;base64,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" alt="春及殿 Primavera" width="347" height="84" decoding="async" /><span class="brand-logo-veil" aria-hidden="true"></span></span>
+        <span class="brand-title">開普植物區系志</span>
+      </div>
+      <button type="button" class="theme-btn" id="btn-theme" aria-label="切換深淺外觀">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Fynbos Quartet -->
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">CAPE FLORISTIC REGION · 地質、海拔與七大分區圖譜</div>
+        <h1>開普植物區系志</h1>
+        <p class="hero-lead">盤踞非洲大陸西南隅，面積不足九萬平方公里，卻蘊藏逾九千種維管束植物與近七成特有率。奧陶紀石英砂岩、寒暖兩洋交匯與夏乾冬雨之野火節律，雕琢出全球最袖珍而繁盛之植物界。</p>
+        <div class="quartet-grid">
+          <article class="q-card">
+            <h3>山龍眼科</h3>
+            <div class="q-sub">Proteaceae · 冠層骨架</div>
+            <p>以帝王花、銀葉樹與針墊花構成凡波斯上層灌木冠層，借鳥類與鼠類傳粉，並依賴樹冠儲種與野火裂果更新。</p>
+          </article>
+          <article class="q-card">
+            <h3>杜鵑花科石楠屬</h3>
+            <div class="q-sub"><em class="taxon">Erica</em> · 微葉輻射</div>
+            <p>全區演化出逾六百九十種石楠，針狀捲葉抗旱耐風，花冠形態隨太陽鳥、長喙虻與昆蟲傳粉者劇烈分化。</p>
+          </article>
+          <article class="q-card">
+            <h3>非洲苔藺科</h3>
+            <div class="q-sub">Restionaceae · 草原替代者</div>
+            <p>在極度貧瘠酸性石英砂土中取代禾本科，以常綠光合莖桿織就防風保水之底層草蓆，為凡波斯最根本指標。</p>
+          </article>
+          <article class="q-card">
+            <h3>球根地中植物</h3>
+            <div class="q-sub">Geophytes · 火後群芳</div>
+            <p>以深埋地下之球莖、塊莖與鱗莖度過酷旱夏月，野火焚盡冠層後即於冬雨前集體綻放，涵蓋鳶尾、石蒜與迪薩蘭。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- High-Precision Interactive Cape Map & Köppen Climate Strip -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">大開普植物界地形、地質與洋流總圖</h2>
+          <p class="section-sub">切換圖層與柯本氣候分類，或直接點擊地圖上之分區輪廓展開深度導覽。</p>
+        </div>
+        <div class="ctrl-strip" id="map-layer-tabs">
+          <button type="button" class="pill-btn is-on" data-layer="topo">地形等高</button>
+          <button type="button" class="pill-btn" data-layer="geo">地質基質</button>
+          <button type="button" class="pill-btn" data-layer="ocean">洋流氣候</button>
+        </div>
+        <div class="panel">
+          <svg class="map-svg" id="main-map" viewBox="0 0 920 460" aria-label="開普植物區系總圖"></svg>
+        </div>
+        <div class="ctrl-strip" id="koppen-strip" style="margin-top:12px;"></div>
+        <div class="koppen-box" id="koppen-box"></div>
+      </div>
+    </section>
+
+    <!-- Tactile 7-Region Selector Deck & On-Demand Stage -->
+    <section class="section-block" id="selector-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">選擇分區・點選展開深度導覽</h2>
+          <p class="section-sub">每次僅載入所選單一分區之地形放大圖、互動海拔剖面、十處山川水文與二十種代表植物。</p>
+        </div>
+        <div class="region-selector-deck" id="region-deck"></div>
+      </div>
+      <div id="region-stage">
+        <div class="container">
+          <div class="stage-empty">
+            <strong>請點選上方任一分區按鈕或地圖輪廓</strong>
+            系統將即時展開該區之地形剖面、海拔面積佔比、氣候對比、地域人文及三十張實照卡片。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7-Region Comparison Table & Subtle Footer -->
+    <section class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">七大分區縱橫對照表</h2>
+          <p class="section-sub">點選任一列即可切換並展開對應分區專章。</p>
+        </div>
+        <div class="panel table-wrap">
+          <table class="cmp-table" id="cmp-table">
+            <thead>
+              <tr>
+                <th>代碼與分區</th>
+                <th>最高海拔</th>
+                <th>主導氣候</th>
+                <th>主導基岩</th>
+                <th>代表物種</th>
+              </tr>
+            </thead>
+            <tbody id="cmp-tbody"></tbody>
+          </table>
+        </div>
+        <footer class="colophon">
+          <strong>參考文獻：</strong>Goldblatt &amp; Manning (<span class="num">2000</span>) <em>Cape Plants</em>, Strelitzia <span class="num">9</span>; Manning &amp; Goldblatt (<span class="num">2012</span>) <em>Plants of the Greater Cape Floristic Region 1</em>, Strelitzia <span class="num">29</span>; Born et al. (<span class="num">2007</span>) <em>Journal of Biogeography</em> <span class="num">34</span>: <span class="num">147–162</span>.
+          <div class="footer-credit">影像來源：Wikimedia Commons · iNaturalist 研究級開放圖庫</div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Card Detail Modal (No image source credit inside modal) -->
+  <div class="modal-backdrop" id="field-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title"></h3>
+          <div class="modal-latin" id="modal-latin"></div>
+          <div class="modal-region" id="modal-region"></div>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="關閉視窗">×</button>
+      </div>
+      <dl class="modal-dl" id="modal-dl"></dl>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script id="atlas-data">
+  window.ATLAS_DATA = {
+    koppen: [
+      { code: "ALL", name: "全部氣候", desc: "涵蓋西岸冬雨地中海氣候、南岸全年濕潤海洋氣候，以及內陸雨影半乾旱與冷涼荒漠帶，呈現劇烈水熱梯度。" },
+      { code: "Csb", name: "Csb 地中海型夏乾溫涼氣候", desc: "冬季受西風冷鋒帶來充沛降雨，盛夏乾爽而受大西洋冷流與高山雲霧調溫；為西南核心（SW）及厄加勒斯平原（AP）主導氣候，較北鄰 Csa 更涼爽濕潤。" },
+      { code: "Csa", name: "Csa 地中海型夏乾炎熱氣候", desc: "冬雨集中而夏季漫長酷熱，高溫乾旱篩選出極端耐旱灌木與針葉樹；見於西北山地（NW）低中坡，較南鄰 Csb 夏季高溫且缺乏桌布雲補給。" },
+      { code: "Cfb", name: "Cfb 溫帶海洋性全年濕潤氣候", desc: "緊鄰印度洋厄加勒斯暖流，冬夏皆有降雨而無明顯旱季，支撐溫帶常綠古林與高濕凡波斯；見於朗厄貝格南岸（LB）與東南折皺帶（SE）。" },
+      { code: "BSk", name: "BSk 溫帶半乾旱草原氣候", desc: "位於摺皺山脈背風雨影帶，年雨量偏低且日夜溫差顯著，過渡至多肉卡魯與乾旱灌叢；見於卡魯山地（KM）盆地與東開普內陸。" },
+      { code: "BWk", name: "BWk 冷涼荒漠氣候", desc: "塞德伯格東側坦誇卡魯強烈雨影區，年雨量常不足百毫米，成為開普植物區系向北之極端乾旱邊界。" },
+      { code: "BSh", name: "BSh 亞熱帶半乾旱氣候", desc: "東開普過渡帶（ECR）暖濕谷地與阿爾戈亞灣內陸，無霜期長且夏雨比例上升，孕育阿爾巴尼多肉厚灌叢。" }
+    ],
+    regions: [
+      {
+        idx: "01", code: "NW", nameZh: "西北山地中心", shortZh: "西北山地", nameEn: "Northwestern Centre",
+        tag: "塞德伯格與奧利芬茨河谷", color: "#c98b52", cols3: [[0.82,0.56,0.34],[0.74,0.44,0.28],[0.44,0.56,0.38]],
+        minE: 0, maxE: 2077, area: "24,500 km²", endemics: "約 480 種特有",
+        koppen: ["Csa", "Csb", "BWk"], rockSum: "桌山群石英砂岩・塞德伯格頁岩帶",
+        rain: [18,16,24,44,82,114,108,92,48,28,20,16], temp: [23,23,21,18,14,11,10,11,14,17,20,22],
+        contrast: "較南鄰西南核心（Csb）夏季更炎熱乾燥（Csa）且缺乏夏季桌布雲補給；向東越過山脊即驟降為坦誇卡魯冷涼荒漠（BWk）。",
+        prose: [
+          "西北山地中心以塞德伯格與大冬角山脈為骨幹，乃開普植物區系向北銜接多肉卡魯之乾旱前線。冬季冷鋒為高海拔石英砂岩帶來充沛雨雪，夏季則陷入長達五個月之酷熱乾旱。",
+          "夾於兩層厚重石英砂岩間之「塞德伯格頁岩帶」蓄水力較佳，形成貫穿山脊之草本灌木走廊；高海拔岩縫則庇護殘遺針葉樹塞德伯格雪柏。"
+        ],
+        culture: "塞德伯格砂岩岩棚遺存逾二千處桑人（San）紅赭岩畫（如 Stadsaal 與 Sevilla）；科伊桑先民世代採擷野生南非博士茶與布枯之民俗藥智，以及十九世紀伐取塞德伯格雪柏築屋與架設電報桿之歷史，皆深植此方山谷。",
+        pts: [[0,0,"西岸沙原"],[0.18,180],[0.30,260,"奧利芬茨河谷"],[0.42,1020],[0.50,1120,"塞德伯格頁岩帶"],[0.62,1120],[0.75,2077,"大冬角 2,077 m"],[0.88,820],[1,410,"坦誇卡魯"]],
+        hyps: [{lo:0,hi:400,p:24},{lo:400,hi:900,p:32},{lo:900,hi:1400,p:28},{lo:1400,hi:2077,p:16}],
+        bands: [
+          {lo:0,hi:400,b:"西岸沙原與河谷",r:"沖積沙土・寒流霧沙",rn:"220–380 mm",v:"沙原凡波斯與海岸灌叢",t:"齒葉銀穗藺、開普盾花木"},
+          {lo:400,hi:900,b:"低中坡砂岩帶",r:"貧瘠酸性石英砂岩",rn:"380–580 mm",v:"乾旱山地凡波斯",t:"南非博士茶、芳香布枯"},
+          {lo:900,hi:1400,b:"塞德伯格頁岩台階",r:"納爾多砂岩／頁岩帶",rn:"550–850 mm",v:"頁岩走廊與高坡凡波斯",t:"頁岩銀葉樹、岩縫捕蟲樹"},
+          {lo:1400,hi:2077,b:"高海拔雪脊岩縫",r:"高山寒凍風化石英岩",rn:"850–1,350 mm",v:"高山矮生凡波斯與雪柏林",t:"塞德伯格雪柏、雪山帝王花"}
+        ],
+        rep: "塞德伯格雪柏、南非博士茶、雪山帝王花",
+        mapPoly: "110,95 165,75 215,92 245,165 235,235 190,260 140,255 112,210",
+        subBox: [100, 65, 265, 275]
+      },
+      {
+        idx: "02", code: "SW", nameZh: "西南核心中心", shortZh: "西南核心", nameEn: "Southwestern Centre",
+        tag: "桌山、開普半島與科格爾貝格", color: "#c8685c", cols3: [[0.76,0.38,0.33],[0.68,0.46,0.37],[0.39,0.49,0.45]],
+        minE: 0, maxE: 2249, area: "22,000 km²", endemics: "約 1,100 種特有",
+        koppen: ["Csb"], rockSum: "奧陶紀桌山石英砂岩・開普花崗岩",
+        rain: [24,22,32,68,128,162,154,132,76,48,34,26], temp: [21,21,19,17,14,12,11,12,13,16,18,20],
+        contrast: "以地中海型夏乾溫涼氣候（Csb）為核心，冬季迎風降雨量冠絕西開普，盛夏更借桌山「桌布雲」凝霧獲水；較北鄰 NW 涼爽濕潤，較東鄰 LB 仍具顯著夏乾季。",
+        prose: [
+          "西南核心中心乃開普植物界之物種多樣性心臟，僅開普半島與科格爾貝格兩處，單位面積維管束植物密度便傲視全球溫帶地區。高聳屏障攔截兩洋濕氣，令桌山頂部盛夏仍可借「桌布雲」維繫泥炭濕生譜系。",
+          "此區最顯著者為極致傳粉共演化：紅花迪薩蘭放棄泌蜜，以猩紅花冠專一欺騙桌山驕傲蝶；帝王花與銀葉樹則與糖鳥及螞蟻締造精密共生網絡。"
+        ],
+        culture: "科伊科伊人尊桌山為 Huriǂoaxa（「海中升起之山」）；1652 年荷蘭東印度公司於桌灣建補給園並栽下范里貝克野杏仁樹籬，掀起歐洲採集開普花木熱潮；開普馬來社群以水蕹入饌燉羊肉；1913 年創立之克斯滕博斯國家植物園則成全球首座專注本土植物之國家植物園。",
+        pts: [[0,0,"大西洋岸"],[0.08,50],[0.14,620],[0.17,1086],[0.34,1086,"桌山平頂 1,086 m"],[0.37,390],[0.45,45,"開普平原"],[0.54,75],[0.64,840],[0.72,1590,"科格爾貝格"],[0.80,1140],[0.92,2249,"海克斯河雪脊 2,249 m"],[1,1420]],
+        hyps: [{lo:0,hi:350,p:28},{lo:350,hi:900,p:30},{lo:900,hi:1400,p:26},{lo:1400,hi:2249,p:16}],
+        bands: [
+          {lo:0,hi:350,b:"海岸沙原與花崗岩麓",r:"酸沙平地・開普花崗岩",rn:"550–900 mm",v:"低地沙原凡波斯與銀葉林",t:"銀葉樹、黃鐘石楠"},
+          {lo:350,hi:900,b:"半島與山麓砂岩坡",r:"桌山群石英砂岩",rn:"900–1,400 mm",v:"典型山地凡波斯與黑水沼澤",t:"帝王花、沼澤玫瑰、鋸葉藺"},
+          {lo:900,hi:1400,b:"桌山平頂與雲霧帶",r:"水平石英砂岩・酸性泥炭",rn:"1,400–1,800 mm",v:"高濕雲霧凡波斯與溪壁群落",t:"紅花迪薩蘭、綿毛翡蓮"},
+          {lo:1400,hi:2249,b:"海克斯河高山雪脊",r:"冰緣風化石英砂岩",rn:"1,400–2,000 mm",v:"高山矮生凡波斯與墊狀群落",t:"藍花迪薩蘭、鏽紅迪薩蘭"}
+        ],
+        rep: "帝王花、紅花迪薩蘭、綿毛翡蓮",
+        mapPoly: "135,255 190,260 245,252 272,298 258,342 205,358 158,342 130,300",
+        subBox: [120, 240, 285, 375],
+        cloud: true
+      },
+      {
+        idx: "03", code: "AP", nameZh: "厄加勒斯平原中心", shortZh: "厄加勒斯平原", nameEn: "Agulhas Plain Centre",
+        tag: "兩洋交界與石灰岩海岸", color: "#c2ab6d", cols3: [[0.76,0.70,0.58],[0.52,0.62,0.56],[0.72,0.58,0.46]],
+        minE: 0, maxE: 677, area: "2,700 km²", endemics: "約 110 種特有",
+        koppen: ["Csb"], rockSum: "布雷達斯多普鹼性石灰岩・石英酸沙",
+        rain: [24,25,34,48,62,74,68,66,48,40,34,24], temp: [21,21,20,17,15,13,12,13,14,16,18,20],
+        contrast: "雖同屬夏乾溫涼型（Csb），惟地勢低平且受印度洋暖流餘溫調節，夏季雨量略高於西南核心，強勁海風與鹼性石灰岩成為主導篩選因子。",
+        prose: [
+          "厄加勒斯平原位於非洲最南端，逾七成五地域低於海拔百五十公尺。更新世海平面反覆進退留下一幅「酸鹼基質拼圖」：強鹼性貝殼石灰岩脊與強酸性石英砂平地犬牙交錯，迫使同屬植物在數十公尺內劇烈分化。",
+          "低窪處廣佈季節性鹹淡水潟湖與濕地，成為眾多狹域石灰岩山龍眼、珊瑚石楠與海岸苔藺之最後方舟。"
+        ],
+        culture: "斯蒂爾拜與德胡普沿岸遺存數千年前科伊桑先民砌築之潮間石滬漁堰（Vywers）；兩大洋交會之厄加勒斯角暗礁遍佈，十九世紀末建成非洲第二古燈塔；傳統以本地銀穗蓋屋藺（Dekriet）鋪蓋開普荷蘭茅頂農舍。",
+        pts: [[0,0,"厄加勒斯礁岸"],[0.20,38],[0.44,72,"石灰岩台階與潟湖"],[0.64,105],[0.76,280,"布雷達斯多普低丘"],[0.88,350],[0.95,677,"埃利姆丘陵 677 m"],[1,540]],
+        hyps: [{lo:0,hi:150,p:76},{lo:150,hi:300,p:15},{lo:300,hi:500,p:6},{lo:500,hi:677,p:3}],
+        bands: [
+          {lo:0,hi:150,b:"海岸沙丘、潟湖與低平原",r:"鈣質白沙・鹹淡濕地",rn:"420–550 mm",v:"海岸沙丘灌叢與酸沙凡波斯",t:"銀穗蓋屋藺、珊瑚石楠"},
+          {lo:150,hi:300,b:"布雷達斯多普石灰岩脊",r:"上新世海相貝殼石灰岩",rn:"480–620 mm",v:"喜鈣石灰岩凡波斯",t:"鈍葉石灰岩帝王花、厄加勒斯金頂花"},
+          {lo:300,hi:500,b:"內陸頁岩與低丘帶",r:"博克維爾德頁岩・鐵磐",rn:"550–680 mm",v:"低丘凡波斯與犀牛灌叢",t:"沃克石楠、絨葉千日紅菊"},
+          {lo:500,hi:677,b:"埃利姆與布雷達斯高點",r:"殘存石英砂岩冠頂",rn:"650–800 mm",v:"迎風低山凡波斯",t:"寬葉針墊花、紫苞迪薩蘭"}
+        ],
+        rep: "鈍葉石灰岩帝王花、珊瑚石楠、銀穗蓋屋藺",
+        mapPoly: "258,342 325,332 382,348 398,378 320,398 250,382",
+        subBox: [240, 320, 410, 410]
+      },
+      {
+        idx: "04", code: "LB", nameZh: "朗厄貝格與南岸中心", shortZh: "朗厄貝格", nameEn: "Langeberg Centre",
+        tag: "雲霧分水嶺與克尼斯納古林", color: "#589c78", cols3: [[0.44,0.63,0.65],[0.46,0.60,0.48],[0.78,0.70,0.55]],
+        minE: 0, maxE: 1710, area: "14,200 km²", endemics: "約 310 種特有",
+        koppen: ["Cfb", "Csb"], rockSum: "桌山石英砂岩・南坡深谷腐殖土",
+        rain: [62,64,76,78,74,68,64,76,72,82,78,66], temp: [21,21,19,17,15,13,12,13,14,16,18,20],
+        contrast: "過渡至溫帶海洋性全年濕潤氣候（Cfb），全年皆受印度洋暖流雲霧滋潤而無顯著夏旱，較西鄰 SW 濕潤均勻，較北鄰 KM 雨量高出三倍以上。",
+        prose: [
+          "朗厄貝格與奧特尼誇山脈如東西向屏風，南坡迎納厄加勒斯暖流濕氣，常年雲霧繚繞，既孕育燈籠石楠與活化石具緣鱗葉木，亦於格魯特瓦德斯博斯與克尼斯納深谷庇護古老溫帶常綠林。",
+          "南麓布雷德河寬谷與頁岩丘陵發育肥沃犀牛灌叢，與高脊貧瘠砂岩凡波斯及無火常綠林形成鮮明三層生態階梯。"
+        ],
+        culture: "古屬海瑟夸（Hessequa）與奧特尼夸（Outeniqua，科伊語「載蜜之地」）牧居之域；山麓聚落世代採收野生蜜樹茶烘焙飲用；莫塞爾灣品納克爾角洞穴更保有距今十六萬年前早期智人利用貝類、赭石與火烤球莖之關鍵考古遺存。",
+        pts: [[0,0,"南岸潟湖"],[0.18,120],[0.32,340,"克尼斯納古林"],[0.48,880,"迎風南坡"],[0.64,1710,"朗厄貝格高脊 1,710 m"],[0.78,1180],[0.90,620],[1,420,"北坡雨影帶"]],
+        hyps: [{lo:0,hi:350,p:30},{lo:350,hi:850,p:34},{lo:850,hi:1300,p:24},{lo:1300,hi:1710,p:12}],
+        bands: [
+          {lo:0,hi:350,b:"南岸潟湖與布雷德谷地",r:"海岸沖積土・頁岩丘陵",rn:"650–850 mm",v:"犀牛灌叢與海岸常綠林",t:"山嶺銀葉樹、奧特尼誇黃木"},
+          {lo:350,hi:850,b:"避火峽谷與溫帶古林",r:"深厚腐殖質・砂岩溪谷",rn:"850–1,150 mm",v:"非洲溫帶常綠原始林",t:"高山黃木、克尼斯納君子蘭"},
+          {lo:850,hi:1300,b:"迎風雲霧凡波斯帶",r:"高濕酸性石英砂岩",rn:"1,150–1,500 mm",v:"高濕雲霧石楠凡波斯",t:"燈籠石楠、具緣鱗葉木"},
+          {lo:1300,hi:1710,b:"朗厄貝格高脊嶺線",r:"裸露風化石英岩脊",rn:"1,300–1,650 mm",v:"高山矮生凡波斯",t:"巨花帝王花、翠鐘石楠"}
+        ],
+        rep: "燈籠石楠、具緣鱗葉木、高山黃木",
+        mapPoly: "272,298 370,285 495,292 520,336 398,358 325,332",
+        subBox: [260, 275, 535, 370]
+      },
+      {
+        idx: "05", code: "KM", nameZh: "卡魯山地中心", shortZh: "卡魯山地", nameEn: "Karoo Mountain Centre",
+        tag: "斯瓦特貝格高脊與小卡魯盆地", color: "#b58458", cols3: [[0.74,0.52,0.38],[0.62,0.46,0.42],[0.72,0.64,0.50]],
+        minE: 280, maxE: 2325, area: "19,500 km²", endemics: "約 410 種特有",
+        koppen: ["BSk", "BWk"], rockSum: "摺皺石英岩高脊・小卡魯乾旱礫石",
+        rain: [18,20,26,24,22,20,18,22,20,24,22,18], temp: [24,24,21,17,13,10,9,11,14,17,20,23],
+        contrast: "位於朗厄貝格北側強烈雨影帶，盆地屬溫帶半乾旱（BSk），年雨量不足三百毫米；惟高聳斯瓦特貝格山脊仍可截取高空冬雪，形成「乾盆濕脊」反差。",
+        prose: [
+          "卡魯山地中心坐擁開普植物區系最高峰——海拔二千三百二十五公尺之塞韋威克斯波特峰。低谷小卡魯盆地乾燥酷烈，成為番杏科生石花、肉錐花與玉扇十二卷之王國；高聳斯瓦特貝格石英岩脊卻如空中島嶼截取高空雲雪。",
+          "強烈地形隔離使斯瓦特貝格帝王花與彩繪迪薩蘭在各山頭獨立演化，形成鮮明天空島效應。"
+        ],
+        culture: "小卡魯與斯瓦特貝格存留桑人岩畫及採食塊莖與多肉之傳統；十九世紀工程師托馬斯・貝恩以乾砌石牆鑿通斯瓦特貝格山口；奧茨胡恩一帶至今仍延續十九世紀興起之奇異蘆薈手工割汁熬膠百年工藝。",
+        pts: [[0,1180,"南緣山脊"],[0.16,620],[0.30,320,"小卡魯盆地"],[0.46,410],[0.58,640],[0.72,2325,"塞韋威克斯峰 2,325 m"],[0.86,1380],[1,680,"大卡魯"]],
+        hyps: [{lo:280,hi:650,p:38},{lo:650,hi:1200,p:30},{lo:1200,hi:1750,p:21},{lo:1750,hi:2325,p:11}],
+        bands: [
+          {lo:280,hi:650,b:"小卡魯乾旱盆地",r:"白色石英礫石・紅砂岩",rn:"180–280 mm",v:"多肉卡魯與石英礫石群落",t:"玉扇十二卷、石英生石花、奇異蘆薈"},
+          {lo:650,hi:1200,b:"山麓雨影灌叢帶",r:"博克維爾德頁岩・礫岩",rn:"280–450 mm",v:"乾旱犀牛灌叢與馬齒莧樹",t:"豬耳馬齒莧樹、卡魯金合歡"},
+          {lo:1200,hi:1750,b:"斯瓦特貝格中坡帶",r:"陡傾石英砂岩摺皺",rn:"450–700 mm",v:"內陸乾旱山地凡波斯",t:"細葉帝王花、山巔石楠"},
+          {lo:1750,hi:2325,b:"塞韋威克斯高山雪脊",r:"高山寒凍石英岩",rn:"700–1,050 mm",v:"天空島高山凡波斯",t:"斯瓦特貝格帝王花、彩繪迪薩蘭"}
+        ],
+        rep: "斯瓦特貝格帝王花、奇異蘆薈、玉扇十二卷",
+        mapPoly: "245,215 390,198 545,210 535,288 370,285 272,298",
+        subBox: [235, 185, 560, 305]
+      },
+      {
+        idx: "06", code: "SE", nameZh: "東南折皺帶中心", shortZh: "東南折皺帶", nameEn: "Southeastern Centre",
+        tag: "齊齊卡馬海崖與巴維安斯裂谷", color: "#56969c", cols3: [[0.44,0.63,0.65],[0.46,0.60,0.48],[0.70,0.68,0.58]],
+        minE: 0, maxE: 1757, area: "17,800 km²", endemics: "約 270 種特有",
+        koppen: ["Cfb", "BSk"], rockSum: "庫加石英砂岩・深切黑水峽谷",
+        rain: [72,74,88,76,68,62,58,74,78,92,86,74], temp: [21,21,20,18,16,14,13,14,15,17,18,20],
+        contrast: "南岸受印度洋暖流影響呈全年濕潤海洋性氣候（Cfb），夏秋降雨比例較西開普顯著提高；內陸巴維安斯裂谷則轉為半乾旱（BSk）。",
+        prose: [
+          "東南折皺帶受厄加勒斯暖流充沛水汽滋潤，齊齊卡馬海崖古林與斯托姆河黑水峽谷交織，內陸巴維安斯克盧夫裂谷則罕見匯聚凡波斯、厚灌叢、卡魯與草原等多種生物群系。",
+          "全年均勻降水與深切峽谷為古老常綠林木、森林鶴望蘭與林下球根提供無火避難所。"
+        ],
+        culture: "地名 Tsitsikamma 源自科伊語「清泉豐沛之地」；十八至十九世紀歐裔伐木匠深入溫帶常綠林採伐高山黃木與南非臭木造船及製開普古典家具，同時催生南非最早之林政保育法與克尼斯納森林象傳說。",
+        pts: [[0,0,"印度洋峽口"],[0.14,220],[0.28,390,"齊齊卡馬台地"],[0.44,1320],[0.56,1757,"雞冠峰 1,757 m"],[0.70,440,"巴維安斯裂谷"],[0.86,1420],[1,760]],
+        hyps: [{lo:0,hi:350,p:26},{lo:350,hi:850,p:34},{lo:850,hi:1350,p:27},{lo:1350,hi:1757,p:13}],
+        bands: [
+          {lo:0,hi:350,b:"齊齊卡馬海崖與古林",r:"石英岩海蝕台地・黑水溪",rn:"850–1,150 mm",v:"海岸溫帶常綠林",t:"南非臭木、森林鶴望蘭、開普海芋"},
+          {lo:350,hi:850,b:"巴維安斯裂谷與坡面",r:"頁岩・砂岩沖積谷地",rn:"450–800 mm",v:"多生物群系交錯帶",t:"開普藍雪花、巴維安斯雪柏"},
+          {lo:850,hi:1350,b:"庫加山地凡波斯帶",r:"石英砂岩摺皺坡",rn:"750–1,050 mm",v:"全年濕潤山地凡波斯",t:"齊齊卡馬石楠、帝王針墊花"},
+          {lo:1350,hi:1757,b:"雞冠峰高峻石英脊",r:"高山裸露石英岩脊",rn:"950–1,250 mm",v:"高山雲霧凡波斯",t:"優雅帝王花、雙角迪薩蘭"}
+        ],
+        rep: "南非臭木、齊齊卡馬石楠、森林鶴望蘭",
+        mapPoly: "495,292 665,280 695,334 520,348",
+        subBox: [485, 268, 708, 362]
+      },
+      {
+        idx: "07", code: "ECR", nameZh: "東開普過渡帶", shortZh: "東開普過渡帶", nameEn: "Eastern Cape Transition",
+        tag: "祖爾貝格至大魚河・阿爾巴尼厚灌叢", color: "#7a9e62", cols3: [[0.52,0.62,0.44],[0.74,0.52,0.38],[0.64,0.66,0.60]],
+        minE: 0, maxE: 1490, area: "15,400 km²", endemics: "約 185 種特有",
+        koppen: ["BSh", "Cfb"], rockSum: "恩農礫岩・頁岩・東緣石英砂岩脊",
+        rain: [52,58,72,56,42,32,30,44,54,70,68,54], temp: [22,22,21,19,17,15,14,15,16,18,19,21],
+        contrast: "夏雨比例躍升並轉入亞熱帶半乾旱（BSh）與暖濕海岸（Cfb），冬季嚴寒消失，成為凡波斯向阿爾巴尼厚灌叢與夏雨草原過渡之生態門戶。",
+        prose: [
+          "東開普過渡帶乃開普植物界之東緣門戶。當貧瘠石英砂岩於阿爾戈亞灣以東漸次沉沒，較肥沃頁岩與恩農礫岩成為阿爾巴尼亞熱帶厚灌叢舞台，柱狀大戟樹、古老蘇鐵與天堂鳥花交織成鬱密無火多肉木本景觀。",
+          "惟在祖爾貝格與格雷厄姆斯敦高地砂岩脊上，東緣凡波斯仍頑強延展，與夏雨草原及厚灌叢構成三界拼圖。"
+        ],
+        culture: "科薩族（amaXhosa）與科伊桑族交匯之文化邊疆，傳統草藥師（amagqirha）將蘆薈、草藥與焚香聖草融入療癒與祭祖儀典；巴維安斯克盧夫洞穴保有數千年採集遺存，而馬坎達（格雷厄姆斯敦）則是十九世紀南非植物分類學重鎮。",
+        pts: [[0,0,"阿爾戈亞沙丘"],[0.18,160],[0.36,360,"阿多厚灌叢原"],[0.54,880],[0.66,1490,"東緣高地 1,490 m"],[0.82,520],[0.94,210,"大魚河谷"],[1,170]],
+        hyps: [{lo:0,hi:300,p:34},{lo:300,hi:700,p:36},{lo:700,hi:1100,p:22},{lo:1100,hi:1490,p:8}],
+        bands: [
+          {lo:0,hi:300,b:"阿爾戈亞沙丘與河谷",r:"海岸沙丘・恩農礫岩",rn:"450–650 mm",v:"海岸林與阿爾巴尼厚灌叢",t:"天堂鳥花、珊瑚樹、柱狀大戟樹"},
+          {lo:300,hi:700,b:"星期日與大魚河谷",r:"肥沃頁岩・紅土礫岩",rn:"380–550 mm",v:"無火多肉厚灌叢",t:"阿爾巴尼蘇鐵、樹蘆薈、布紋球"},
+          {lo:700,hi:1100,b:"祖爾貝格砂岩脊",r:"東緣石英砂岩孤脊",rn:"620–820 mm",v:"東緣凡波斯與過渡草原",t:"祖爾貝格蘇鐵、祖爾貝格石楠"},
+          {lo:1100,hi:1490,b:"東緣高地草甸脊",r:"高地砂岩與玄武岩",rn:"750–950 mm",v:"高山草原與亞熱帶帝王花",t:"亞熱帶帝王花、粉穗迪薩蘭"}
+        ],
+        rep: "天堂鳥花、阿爾巴尼蘇鐵、東開普帝王花",
+        mapPoly: "665,245 810,235 845,295 790,330 695,334 665,280",
+        subBox: [655, 225, 860, 348]
+      }
+    ],
+    landscapes: {
+      NW: [
+        "狼堡砂岩拱門|Wolfberg Arch|1,450 m|Wolfberg Arch|風蝕與寒凍於奧陶紀砂岩雕琢巨拱，裂隙形成避火微棲地|Wolfbergboog",
+        "馬耳他十字砂岩柱|Maltese Cross|1,380 m|Maltese Cross Cederberg|直立孤峰展現桌山群砂岩水平層理之差異侵蝕|Malteserkruis",
+        "塞德伯格頁岩帶|Cederberg Shale Band|950–1,350 m|Cederberg Wilderness Area|夾於石英砂岩間之肥沃頁岩走廊，蓄水力佳且貫穿南北山脊|Sederberg-skaliegordel",
+        "奧利芬茨河谷|Olifants River Valley|120–320 m|Olifants River Western Cape|貫穿西北縱谷之冬雨河道，沖積土與砂岩坡對比鮮明|Olifantsriviervallei",
+        "大冬角峰|Groot Winterhoek|2,077 m|Groot Winterhoek Wilderness|西北山地最高峰，冬季積雪融水滋養高海拔石英岩凡波斯|Groot-Winterhoekpiek",
+        "斯內烏堡雪柏高崖|Sneeuberg Cedar Cliffs|1,650–2,026 m|Sneeuberg Cederberg|高海拔寒凍砂岩峭壁，庇護殘遺針葉樹塞德伯格雪柏|Sneeuberg",
+        "蘭伯特灣霧岸|Lambert's Bay Fog Coast|0–120 m|Lambert's Bay|受本吉拉寒流平流海霧洗禮之大西洋礁岸與耐旱沙原|Lambertsbaai",
+        "博克費爾德斷崖高原|Bokkeveld Escarpment|650–1,150 m|Bokkeveld Escarpment|西北高地斷崖與冷涼高原，春季球根花卉密度冠絕南非|Bokkeveldplato",
+        "皮克特貝格孤山|Piketberg Massif|300–1,458 m|Piketberg Mountains|孤立於西岸沙原之砂岩山塊，孕育多項孤島特有凡波斯|Piketberg",
+        "坦夸卡魯東緣雨影帶|Tankwa Karoo Margin|380–650 m|Tankwa Karoo|位於塞德伯格東側強烈雨影帶，年雨量驟降至不足百毫米|Tankwa-Karoo"
+      ],
+      SW: [
+        "桌山平頂與桌布雲|Table Mountain & Tablecloth|1,086 m|Table Mountain tablecloth cloud|盛夏東南信風沿絕壁抬升凝結雲瀑，為平頂泥炭提供隱性降水|Huriǂoaxa · Tafelberg",
+        "開普半島與好望角|Cape Point|0–249 m|Cape Point South Africa|非洲西南海角垂直砂岩海蝕崖，常年承受強烈海風鹽霧|Kaappunt · Kaap die Goeie Hoop",
+        "科格爾貝格生物圈|Kogelberg Biosphere|0–1,590 m|Kogelberg Nature Reserve|全球公認開普植物界核心種源庫，山海高差劇烈且極少干擾|Kogelberg",
+        "海克斯河高山雪脊|Hex River Mountains|800–2,249 m|Matroosberg|西開普冬季積雪最豐之高山帶，孕育耐寒墊狀凡波斯|Hexrivierberge · Matroosberg",
+        "貝恩斯克盧夫峽谷|Bainskloof Gorge|200–900 m|Bainskloof Pass|深切石英砂岩山谷與清冽黑水急流，連通西麓與內陸盆地|Bainskloofpas",
+        "榮克斯胡克集水谷|Jonkershoek Valley|250–1,500 m|Jonkershoek Nature Reserve|三面絕壁環抱之高雨量迎風谷地，年降水逾兩千毫米|Jonkershoek",
+        "福爾斯灣交匯水域|False Bay|0 m|False Bay South Africa|大西洋寒流與印度洋暖流餘波交匯海灣，調節沿岸微氣候|Valsbaai",
+        "帕爾花崗岩巨穹|Paarl Rock|450–729 m|Paarl Rock|圓渾開普花崗岩露頭巨穹，風化肥沃紅壤滋養銀葉灌叢|Paarlberg",
+        "開普低地沙原濕地|Cape Flats Wetlands|10–80 m|Cape Flats|低地深厚酸沙平地與季節性濕地，孕育極危低地石楠與球根|Kaapse Vlakte",
+        "霍屯督荷蘭山脈|Hottentots Holland|400–1,590 m|Hottentots Holland Mountains|陡峭石英岩屏障攔截兩洋濕氣，孕育高密度狹域特有種|Hottentots-Hollandberge"
+      ],
+      AP: [
+        "厄加勒斯角|Cape Agulhas|0–25 m|Cape Agulhas|非洲大陸地理最南端，大西洋與印度洋水體在此分界|Kaap Agulhas · Cabo das Agulhas",
+        "迪胡普沙丘與潟湖|De Hoop Dunes & Vlei|0–90 m|De Hoop Vlei|純白鈣質流動沙丘阻斷河道形成拉姆薩爾鹹淡水濕地|De Hoop-duine en Vlei",
+        "厄加勒斯石灰岩低原|Agulhas Limestone Plain|20–220 m|Bredasdorp Limestone Fynbos|上新世海相貝殼鈣質岩層，孕育全球最獨特之喜鈣凡波斯|Agulhasvlakte",
+        "克萊因河潟湖與赫馬努斯|Klein River Lagoon|0–120 m|Klein River Lagoon Hermanus|季節性開合沙嘴河口與海崖，調節淡水與海水鹽度梯度|Kleinrivier · Hermanus",
+        "蘇特達爾季節鹽沼|Soetendalsvlei|4–15 m|Soetendalsvlei|厄加勒斯平原最大天然湖泊與季節性鹽沼，串聯低地濕地|Soetendalsvlei",
+        "波特貝格海岸孤丘|Potberg Massif|150–611 m|Potberg De Hoop|孤立於海岸平原之石英砂岩孤丘，俯瞰迪胡普與南大洋|Potberg",
+        "布雷達斯多普低嶺|Bredasdorp Ridge|120–380 m|Bredasdorp Mountains|東西走向低矮頁岩與砂岩山嶺，分隔內陸谷地與海岸平原|Bredasdorpberge",
+        "沃克灣鈣質海崖|Walker Bay Cliffs|0–120 m|Hermanus Walker Bay|面向印度洋之鈣質與砂岩斷崖，冬季為南露脊鯨育幼海域|Walkerbaai",
+        "厄加勒斯暖流淺棚|Agulhas Bank Shelf|0 m|Agulhas Bank|寬廣淺海大陸棚承載厄加勒斯暖流餘溫，緩和沿岸冬夏溫差|Agulhasbank",
+        "埃利姆鐵質礫岩低丘|Elim Ferricrete Hills|80–677 m|Elim Western Cape|富含鐵磐與酸性砂礫之低丘地貌，孕育極危珊瑚石楠群落|Elim-heuwels"
+      ],
+      LB: [
+        "朗厄貝格主脊雲霧帶|Langeberg Crest|1,200–1,710 m|Langeberg Mountains|東西走向高聳山脊，南坡常年雲霧鎖峰，北坡晴朗乾旱|Langeberge",
+        "馬爾洛斯霧峰|Marloth Misty Peaks|400–1,600 m|Marloth Nature Reserve Swellendam|鐘樓峰下清冽酸性山澗與雲霧崖壁，高濕石楠與迪薩蘭棲地|Marloth · Klokpieke",
+        "格魯特瓦德斯博斯溫帶雨林|Grootvadersbosch Forest|300–650 m|Grootvadersbosch Nature Reserve|西開普保存最完整之古老溫帶常綠雨林，屹立百年黃木|Grootvadersbosch",
+        "布里德河下游與河口|Lower Breede River|0–180 m|Breede River Valley|西開普流量最豐沛之主要河系，貫穿南麓平原注入印度洋|Breederivier",
+        "古里茨河貫穿深峽|Gourits River Gorge|50–350 m|Gourits River|河川切穿朗厄貝格石英岩脊而成之深切峽谷，連通小卡魯|Gouritsrivier",
+        "斯韋倫丹頁岩丘陵|Swellendam Shale Hills|120–380 m|Swellendam|肥沃博克維爾德頁岩起伏丘陵，原生高多樣性犀牛灌叢|Swellendam",
+        "加西亞埡口|Garcia's Pass|540 m|Garcias Pass|橫越朗厄貝格中段之歷史山道，展現迎風南坡與雨影北坡對比|Garciaspas",
+        "羅賓遜埡口|Robinson Pass|860 m|Robinson Pass|跨越奧特尼夸西段高脊之埡口，高濕雲霧凡波斯夾道叢生|Robinsonpas",
+        "莫塞爾灣聖布拉斯角|Cape St Blaize|0–120 m|Cape St Blaize Mossel Bay|印度洋暖流緊貼南岸流過之砂岩海岬，旁鄰史前洞穴遺址|Kaap St Blaize",
+        "南岸迎風海風斜坡|South Coast Windward Slopes|80–650 m|Mossel Bay coast|終年受印度洋暖濕海風吹拂之南向山麓，無明顯夏季乾旱|Suidkus-hellings"
+      ],
+      KM: [
+        "斯瓦特貝格褶皺主嶺|Swartberg Fold Ridge|1,200–2,132 m|Swartberg Mountains|赤紅與灰白垂直摺皺石英砂岩巨嶺，世界自然遺產核心|Swartberge",
+        "七週埡口峰|Seweweekspoortpiek|2,325 m|Seweweekspoort|開普植物界最高峰，溪流切穿巨厚砂岩層形成壯麗峽谷|Seweweekspoortpiek",
+        "斯瓦特貝格埡口|Swartberg Pass|1,583 m|Swartberg Pass|十九世紀乾砌石牆高海拔山道，冬季銀裝素裹融雪滲入岩隙|Swartbergpas",
+        "小卡魯雨影盆地|Little Karoo Basin|320–650 m|Little Karoo landscape|夾於南北高脊間之乾旱盆地，白色石英礫石灘孕育擬態多肉|Klein Karoo",
+        "邁林斯普特紅岩峽谷|Meiringspoort Gorge|520–750 m|Meiringspoort|二十五公里深切峽谷與高懸岩瀑，貫通小卡魯與大卡魯|Meiringspoort",
+        "卡馬納西高地|Kammanassie Mountains|900–1,955 m|Kammanassie Nature Reserve|孤立於小卡魯東側之石英岩天空島，庇護高海拔特有凡波斯|Kammanassieberge",
+        "康戈喀斯特岩洞帶|Cango Caves Karst|650 m|Cango Caves|前寒武紀甘戈群石灰岩發育出宏偉鐘乳石喀斯特溶洞系統|Kangogrotte",
+        "安尼斯貝格西山|Anysberg Massif|700–1,622 m|Anysberg Nature Reserve|小卡魯西緣孤立山脈，凡波斯與多肉卡魯在此急劇交錯|Anysberg",
+        "羅伊貝格荒漠島山|Rooiberg Inselberg|600–1,490 m|Rooiberg Little Karoo|孤立於小卡魯中央之紅砂岩山丘，頂脊殘存孤島凡波斯|Rooiberg",
+        "奧利芬茨—甘卡乾旱河系|Olifants–Gamka Rivers|280–520 m|Gourits River|匯聚小卡魯季節性山洪之內陸乾旱河系，沿岸成金合歡林帶|Olifants- en Gamkarivier"
+      ],
+      SE: [
+        "奧特尼夸山脈主脊|Outeniqua Crest|800–1,578 m|Outeniqua Mountains|全年攔截印度洋暖濕海風，雲霧繚繞且雨量均勻|Outeniquaberge",
+        "克尼斯納潟湖與岬口|Knysna Lagoon & Heads|0–140 m|Knysna Heads|兩座高聳砂岩海岬夾峙潮汐水道，內側為廣闊生態潟湖與古林|Knysna-strandmeer",
+        "齊齊卡馬海岸與暴風河口|Tsitsikamma & Storms River|0–350 m|Storms River Mouth Tsitsikamma|黑水山溪深切石英岩峽谷直注印度洋狂濤，兩岸古林垂掛|Tsitsikamma · Stormsrivier",
+        "巴維安斯克盧夫大峽谷|Baviaanskloof Mega-Gorge|400–1,600 m|Baviaanskloof|長逾百公里東西向深切裂谷，七大生物群系罕見交匯|Baviaanskloof",
+        "雞冠峰|Cockscomb Peak|1,757 m|Cockscomb Eastern Cape|大冬角摺皺帶東段最高雙峰，雲霧鎖脊孕育高山凡波斯|Toringkop · Cockscomb",
+        "庫哈山脈與蘭克盧夫谷|Kouga & Langkloof|650–1,700 m|Kouga Mountains|夾峙於齊齊卡馬與庫加山脈間之高地縱谷與褶皺山脊|Kougaberge · Langkloof",
+        "懷爾德尼斯海岸湖鏈|Wilderness Lakes|0–40 m|Wilderness National Park lakes|五座天然海岸潟湖由蜿蜒水道相連，水生與濕地群落完整|Wildernis-mere",
+        "羅伯格砂岩海岬|Robberg Peninsula|0–148 m|Robberg Nature Reserve|細長石英砂岩半島伸入海灣，留存史前海蝕洞與攀崖沙丘|Robberg",
+        "布盧克蘭斯茶色河谷|Bloukrans Gorge|0–300 m|Bloukrans River|深切二百公尺之單寧茶色黑水峽谷，分隔西開普與東開普|Bloukransrivier",
+        "聖法蘭西斯灣與范斯塔登峽|St Francis & Van Stadens|0–420 m|Cape St Francis|強風海岸沙丘灌叢向內陸銜接深切砂岩溪谷，物種繁盛|Kaap St Francis · Van Stadens"
+      ],
+      ECR: [
+        "大魚河生物地理東界|Great Fish River|0–350 m|Great Fish River Eastern Cape|傳統界定開普植物區系東界之河谷，兩岸多肉厚灌叢密佈|Groot-Visrivier · iNxuba",
+        "阿爾巴尼厚灌叢核心帶|Albany Thicket Core|100–450 m|Addo Elephant National Park|鬱密無火亞熱帶多肉厚灌叢，由非洲象群與黑犀牛維繫平衡|Albanie-ruigtes",
+        "祖爾貝格與阿多高地|Zuurberg & Addo Heights|450–1,050 m|Zuurberg Mountains|開普摺皺帶最東端高脊，保存最東緣之山地凡波斯孤島|Suurberge · Addo",
+        "星期日河谷|Sundays River Valley|60–320 m|Sundays River Valley|溫暖少霜之半乾旱河谷，貫穿阿爾巴尼厚灌叢注入阿爾戈亞灣|Sondagsrivier · Nqweba",
+        "馬坎達與里特貝格砂岩脊|Makhanda & Rietberg|550–850 m|Makhanda Grahamstown hills|凡波斯、草原、厚灌叢與卡魯四大生物群系交會高地|Makhanda · Rietberg",
+        "巴佛斯特海岸厚灌叢|Bathurst Coastal Thicket|20–280 m|Bathurst Eastern Cape|近海暖濕丘陵與常綠厚灌叢，銜接亞熱帶海岸林帶|Bathurst",
+        "雷西費角與阿爾戈亞灣|Cape Recife & Algoa Bay|0–45 m|Cape Recife|印度洋暖流海灣西端岩岬，輸送夏秋水汽並調節沿岸氣溫|Kaap Recife · Algoabaai",
+        "布什曼斯河感潮河口|Bushmans River Estuary|0–80 m|Bushmans River Eastern Cape|受潮汐深入內陸逾三十公里之河口水道，兩岸覆蓋海岸林|Boesmansrivier",
+        "博斯貝格孤山凡波斯|Bosberg Mountain Fynbos|800–1,490 m|Bosberg Somerset East|北緣孤立高山孤島，頂部殘存罕見東緣凡波斯與高山草甸|Bosberg",
+        "亞歷山德里亞移動沙海|Alexandria Dunefield|0–140 m|Alexandria Dunefield|南半球最大海岸流動沙丘系統之一，緊鄰原始海岸常綠林|Alexandria-duineveld"
+      ]
+    },
+    landGeo: {
+      NW: [
+        { t: "pt", c: [19.24, -32.48], dx: 6, dy: -4, a: "start", s: "狼堡拱門" },
+        { t: "pt", c: [19.14, -32.51], dx: -6, dy: 4, a: "end", s: "馬耳他十字" },
+        { t: "area", c: [[19.05,-32.22],[19.32,-32.26],[19.36,-32.68],[19.10,-32.64]], dx: 0, dy: -12, a: "middle", s: "塞德伯格頁岩帶" },
+        { t: "line", k: "hydro", c: [[19.15,-32.92],[18.96,-32.55],[18.85,-32.18],[18.58,-31.88],[18.22,-31.70]], dx: -6, dy: -4, a: "end", s: "奧利芬茨河谷" },
+        { t: "pt", c: [19.12, -33.11], dx: 6, dy: 3, a: "start", s: "大冬角 2,077m" },
+        { t: "pt", c: [19.16, -32.52], dx: 8, dy: 10, a: "start", s: "斯內烏堡" },
+        { t: "area", clip: false, c: [[18.08,-31.88],[18.38,-31.92],[18.42,-32.35],[18.12,-32.32]], dx: -4, dy: 0, a: "end", s: "蘭伯特灣霧岸" },
+        { t: "area", c: [[18.92,-31.26],[19.36,-31.30],[19.40,-31.78],[18.95,-31.74]], dx: 0, dy: 0, a: "middle", s: "博克費爾德高原" },
+        { t: "area", c: [[18.56,-32.72],[18.88,-32.74],[18.86,-32.96],[18.58,-32.94]], dx: 0, dy: 10, a: "middle", s: "皮克特貝格" },
+        { t: "area", c: [[19.56,-32.15],[19.95,-32.18],[19.92,-32.85],[19.54,-32.80]], dx: 0, dy: 0, a: "middle", s: "坦夸卡魯雨影" }
+      ],
+      SW: [
+        { t: "area", c: [[18.38,-33.93],[18.46,-33.94],[18.45,-34.02],[18.37,-34.00]], dx: -8, dy: -6, a: "end", s: "桌山・桌布雲" },
+        { t: "pt", c: [18.49, -34.36], dx: -6, dy: 8, a: "end", s: "好望角" },
+        { t: "area", c: [[18.86,-34.18],[19.16,-34.20],[19.18,-34.39],[18.85,-34.37]], dx: 4, dy: 8, a: "start", s: "科格爾貝格" },
+        { t: "area", c: [[19.45,-33.28],[19.86,-33.30],[19.84,-33.54],[19.44,-33.52]], dx: 0, dy: -4, a: "middle", s: "海克斯河雪脊" },
+        { t: "line", k: "hydro", c: [[19.04,-33.66],[19.12,-33.58],[19.22,-33.52]], dx: 6, dy: -4, a: "start", s: "貝恩斯克盧夫" },
+        { t: "line", k: "hydro", c: [[18.88,-33.94],[18.96,-33.98],[19.06,-34.02]], dx: 6, dy: 2, a: "start", s: "榮克斯胡克" },
+        { t: "area", clip: false, c: [[18.48,-34.10],[18.82,-34.12],[18.82,-34.36],[18.50,-34.34]], dx: 0, dy: 3, a: "middle", s: "福爾斯灣" },
+        { t: "pt", c: [18.94, -33.74], dx: -6, dy: -4, a: "end", s: "帕爾花崗岩穹" },
+        { t: "area", c: [[18.50,-33.86],[18.78,-33.88],[18.76,-34.06],[18.50,-34.05]], dx: 0, dy: 0, a: "middle", s: "開普低地沙原" },
+        { t: "line", k: "ridge", c: [[18.95,-33.98],[19.05,-34.08],[19.16,-34.16]], dx: 6, dy: -4, a: "start", s: "霍屯督荷蘭山" }
+      ],
+      AP: [
+        { t: "pt", c: [20.00, -34.83], dx: 0, dy: 12, a: "middle", s: "厄加勒斯角" },
+        { t: "area", c: [[20.38,-34.38],[20.68,-34.36],[20.66,-34.52],[20.36,-34.52]], dx: 0, dy: -6, a: "middle", s: "迪胡普沙丘潟湖" },
+        { t: "area", c: [[19.65,-34.48],[20.22,-34.46],[20.25,-34.72],[19.65,-34.70]], dx: 0, dy: 2, a: "middle", s: "厄加勒斯石灰岩原" },
+        { t: "area", c: [[19.22,-34.38],[19.44,-34.38],[19.42,-34.48],[19.22,-34.46]], dx: -6, dy: -6, a: "end", s: "克萊因河潟湖" },
+        { t: "area", c: [[19.95,-34.68],[20.10,-34.68],[20.08,-34.76],[19.94,-34.76]], dx: 8, dy: 4, a: "start", s: "蘇特達爾鹽沼" },
+        { t: "area", c: [[20.52,-34.32],[20.78,-34.32],[20.76,-34.42],[20.52,-34.40]], dx: 6, dy: -6, a: "start", s: "波特貝格" },
+        { t: "line", k: "ridge", c: [[19.72,-34.34],[20.02,-34.36],[20.30,-34.34]], dx: 0, dy: -7, a: "middle", s: "布雷達斯多普嶺" },
+        { t: "line", k: "ridge", c: [[19.26,-34.43],[19.34,-34.52],[19.34,-34.62]], dx: -6, dy: 4, a: "end", s: "沃克灣海崖" },
+        { t: "area", clip: false, c: [[19.75,-34.86],[20.65,-34.72],[20.85,-34.92],[19.85,-34.96]], dx: 0, dy: 3, a: "middle", s: "厄加勒斯暖流淺棚" },
+        { t: "area", c: [[19.58,-34.52],[19.82,-34.52],[19.80,-34.66],[19.58,-34.64]], dx: -6, dy: 6, a: "end", s: "埃利姆低丘" }
+      ],
+      LB: [
+        { t: "line", k: "ridge", c: [[20.12,-33.92],[20.78,-33.94],[21.45,-33.95],[22.05,-33.92]], dx: 0, dy: -8, a: "middle", s: "朗厄貝格主脊" },
+        { t: "pt", c: [20.44, -33.98], dx: -6, dy: -6, a: "end", s: "馬爾洛斯霧峰" },
+        { t: "area", c: [[20.76,-33.96],[20.96,-33.96],[20.94,-34.06],[20.76,-34.04]], dx: 0, dy: 10, a: "middle", s: "格魯特瓦德斯博斯" },
+        { t: "line", k: "hydro", c: [[20.22,-34.08],[20.52,-34.22],[20.85,-34.41]], dx: -6, dy: 4, a: "end", s: "布里德河下游" },
+        { t: "line", k: "hydro", c: [[21.66,-33.76],[21.70,-34.04],[21.88,-34.34]], dx: 6, dy: 2, a: "start", s: "古里茨河峽" },
+        { t: "area", c: [[20.28,-34.04],[20.62,-34.04],[20.60,-34.18],[20.28,-34.16]], dx: 0, dy: 6, a: "middle", s: "斯韋倫丹頁岩丘" },
+        { t: "pt", c: [21.22, -33.96], dx: 0, dy: -8, a: "middle", s: "加西亞埡口" },
+        { t: "pt", c: [22.03, -33.88], dx: 6, dy: -6, a: "start", s: "羅賓遜埡口" },
+        { t: "pt", c: [22.15, -34.18], dx: 6, dy: 8, a: "start", s: "莫塞爾灣" },
+        { t: "area", c: [[21.05,-34.14],[21.60,-34.12],[21.58,-34.34],[21.05,-34.32]], dx: 0, dy: 4, a: "middle", s: "南岸迎風斜坡" }
+      ],
+      KM: [
+        { t: "line", k: "ridge", c: [[21.25,-33.36],[22.05,-33.34],[22.85,-33.38],[23.55,-33.42]], dx: 0, dy: -8, a: "middle", s: "斯瓦特貝格主嶺" },
+        { t: "pt", c: [21.37, -33.40], dx: -6, dy: -6, a: "end", s: "七週埡口峰 2,325m" },
+        { t: "pt", c: [22.05, -33.35], dx: 6, dy: -6, a: "start", s: "斯瓦特貝格埡口" },
+        { t: "area", c: [[21.45,-33.50],[22.45,-33.50],[22.42,-33.72],[21.45,-33.70]], dx: 0, dy: 4, a: "middle", s: "小卡魯雨影盆地" },
+        { t: "line", k: "hydro", c: [[22.55,-33.34],[22.55,-33.44],[22.56,-33.54]], dx: 6, dy: 2, a: "start", s: "邁林斯普特峽" },
+        { t: "area", c: [[22.65,-33.56],[23.22,-33.56],[23.20,-33.72],[22.65,-33.70]], dx: 0, dy: 4, a: "middle", s: "卡馬納西高地" },
+        { t: "pt", c: [22.21, -33.39], dx: 6, dy: 6, a: "start", s: "康戈岩洞" },
+        { t: "area", c: [[20.52,-33.42],[20.92,-33.42],[20.90,-33.58],[20.52,-33.56]], dx: 0, dy: -6, a: "middle", s: "安尼斯貝格" },
+        { t: "area", c: [[21.42,-33.62],[21.66,-33.62],[21.64,-33.72],[21.42,-33.70]], dx: -6, dy: 8, a: "end", s: "羅伊貝格" },
+        { t: "line", k: "hydro", c: [[22.75,-33.58],[22.20,-33.62],[21.72,-33.66],[21.68,-33.48]], dx: 0, dy: 10, a: "middle", s: "奧利芬茨—甘卡河" }
+      ],
+      SE: [
+        { t: "line", k: "ridge", c: [[22.45,-33.88],[22.95,-33.88],[23.45,-33.86]], dx: 0, dy: -8, a: "middle", s: "奧特尼夸主脊" },
+        { t: "area", c: [[22.98,-34.02],[23.14,-34.02],[23.14,-34.10],[22.98,-34.10]], dx: 0, dy: 10, a: "middle", s: "克尼斯納潟湖" },
+        { t: "area", c: [[23.62,-33.94],[24.16,-33.96],[24.14,-34.06],[23.62,-34.04]], dx: 0, dy: 10, a: "middle", s: "齊齊卡馬・暴風河口" },
+        { t: "area", c: [[23.75,-33.52],[24.65,-33.56],[24.62,-33.74],[23.72,-33.70]], dx: 0, dy: -4, a: "middle", s: "巴維安斯大峽谷" },
+        { t: "pt", c: [24.78, -33.57], dx: 6, dy: -6, a: "start", s: "雞冠峰 1,757m" },
+        { t: "line", k: "ridge", c: [[23.45,-33.78],[24.15,-33.82],[24.75,-33.84]], dx: 0, dy: -6, a: "middle", s: "庫哈山・蘭克盧夫" },
+        { t: "area", c: [[22.58,-33.98],[22.88,-33.98],[22.88,-34.04],[22.58,-34.04]], dx: -6, dy: 10, a: "end", s: "懷爾德尼斯湖鏈" },
+        { t: "pt", c: [23.39, -34.10], dx: 0, dy: 12, a: "middle", s: "羅伯格海岬" },
+        { t: "line", k: "hydro", c: [[23.64,-33.86],[23.65,-33.94],[23.65,-34.00]], dx: -6, dy: -2, a: "end", s: "布盧克蘭斯谷" },
+        { t: "area", c: [[24.82,-33.94],[25.25,-33.94],[25.22,-34.18],[24.80,-34.18]], dx: 4, dy: 8, a: "start", s: "聖法蘭西斯・范斯塔登" }
+      ],
+      ECR: [
+        { t: "line", k: "hydro", c: [[26.15,-32.80],[26.65,-33.08],[26.92,-33.32],[27.14,-33.49]], dx: 6, dy: -4, a: "start", s: "大魚河東界" },
+        { t: "area", c: [[25.55,-33.42],[26.25,-33.40],[26.22,-33.66],[25.55,-33.66]], dx: 0, dy: 4, a: "middle", s: "阿爾巴尼厚灌叢" },
+        { t: "area", c: [[25.35,-33.24],[25.88,-33.24],[25.86,-33.42],[25.35,-33.42]], dx: -6, dy: -6, a: "end", s: "祖爾貝格・阿多" },
+        { t: "line", k: "hydro", c: [[25.25,-33.15],[25.55,-33.45],[25.85,-33.72]], dx: -6, dy: 4, a: "end", s: "星期日河谷" },
+        { t: "area", c: [[26.35,-33.26],[26.68,-33.26],[26.66,-33.38],[26.35,-33.38]], dx: 0, dy: -6, a: "middle", s: "馬坎達砂岩脊" },
+        { t: "area", c: [[26.68,-33.44],[26.96,-33.44],[26.94,-33.58],[26.68,-33.58]], dx: 6, dy: 6, a: "start", s: "巴佛斯特厚灌叢" },
+        { t: "pt", c: [25.70, -34.03], dx: 0, dy: 12, a: "middle", s: "雷西費角" },
+        { t: "line", k: "hydro", c: [[26.32,-33.48],[26.52,-33.60],[26.66,-33.70]], dx: 6, dy: 4, a: "start", s: "布什曼斯河口" },
+        { t: "pt", c: [25.58, -32.72], dx: 6, dy: -4, a: "start", s: "博斯貝格孤山" },
+        { t: "area", c: [[25.88,-33.68],[26.42,-33.68],[26.42,-33.76],[25.88,-33.76]], dx: 0, dy: 10, a: "middle", s: "亞歷山德里亞沙海" }
+      ]
+    },
+    plants: {
+      NW: [
+        "塞德伯格雪柏|Widdringtonia wallichii|1,000–1,900 m|Widdringtonia wallichii|柏科殘遺針葉樹，盤踞高海拔石英岩縫以避烈火|Sederberg-seder · Clanwilliam Cedar|十九世紀因木質芳香防腐遭大量砍伐以充開普荷蘭農莊屋樑及電報桿，促成南非早期林木保育。",
+        "南非博士茶|Aspalathus linearis|450–900 m|Aspalathus linearis|豆科針葉灌木，深沙酸性土原生，具固氮根瘤與耐旱習性|Rooibos · Redbush|科伊桑族原住民世代採收其針狀嫩枝發酵日曬沖泡，作為消暑安神與舒緩腸胃之無咖啡因茶飲。",
+        "雪山帝王花|Protea cryophila|1,750–1,950 m|Protea cryophila|貼地巨花山龍眼，密被雪白絨毛以抗塞德伯格高脊寒霜|Sneeublom · Snow Protea|",
+        "頁岩銀葉樹|Leucadendron concavum|900–1,350 m|Leucadendron concavum|侷限於帕克霍伊斯砂岩坡之極危雌雄異株灌木|Pakhuis Conebush|",
+        "粗葉針墊花|Leucospermum reflexum|1,000–1,800 m|Leucospermum reflexum|花柱下垂如焰火箭，專一由太陽鳥傳粉|Perdekop · Rocket Pincushion|",
+        "塞德伯格石楠|Erica syngenesia|900–1,600 m|Erica syngenesia|西北山地高海拔特有石楠，花冠呈管狀耐風|Cederberg Heath|",
+        "腺毛石楠|Erica viscaria|300–1,200 m|Erica viscaria|花表具黏性腺毛以阻絕盜蜜蟻類|Kleefheide · Sticky Heath|",
+        "長距迪薩蘭|Disa draconis|200–1,200 m|Disa draconis|具極長花距之白花地生蘭，專一由長喙虻傳粉|Dragon Disa|",
+        "濕地迪薩蘭|Disa racemosa|300–1,400 m|Disa racemosa|火後第一季於濕滲草坡綻放鮮亮玫紅花穗|Rose Disa|",
+        "塞德伯格苔藺|Cannomois virgata|400–1,500 m|Cannomois virgata|高大竹狀苔藺科，構成溪澗與山坡主體骨架|Bergbamboes · Bell Reed|",
+        "齒葉銀穗藺|Thamnochortus bachmannii|100–600 m|Thamnochortus bachmannii|西岸沙原與山麓耐旱苔藺，雌雄花序異形|Bachmann's Thatching Reed|",
+        "斑喉長筒鳶尾|Gladiolus equitans|300–1,100 m|Gladiolus equitans|乾旱岩坡球根花卉，具鮮明斑紋吸引長吻虻|Namaqua Kalkoentjie|",
+        "藍眼孔雀花|Moraea villosa|200–800 m|Moraea villosa|花被基部具虹彩藍綠眼斑，專一吸引猴甲蟲傳粉|Poublom · Peacock Moraea|",
+        "絲瓣拉佩魯茲鳶尾|Lapeirousia oreogena|600–1,100 m|Lapeirousia oreogena|博克維爾德高原深紫帶白斑之長筒地生鳶尾|Bokkeveld Cabong|",
+        "芳香布枯|Agathosma betulina|400–1,200 m|Agathosma betulina|芸香科藥用灌木，葉富精油腺點，科伊桑傳統草藥|Boegoe · Round-leaf Buchu|科伊桑族傳統聖草與要藥，葉片搗油塗身防蟲並入藥利尿、消毒及緩解風濕；荷蘭殖民者亦製布枯白蘭地。",
+        "岩縫捕蟲樹|Roridula dentata|600–1,200 m|Roridula dentata|葉表分泌樹脂黏液，與共生盲蝽互利攝取貧瘠砂岩氮素|Vlieëbos · Flycatcher Bush|昔日開普農戶常懸掛其黏液枝條於屋內充作天然捕蠅紙。",
+        "燭台石蒜|Brunsvigia bosmaniae|200–900 m|Brunsvigia bosmaniae|旱末秋雨前自地下巨鱗莖抽出大型粉紅繖形花球|Maartblom · Candelabra Lily|",
+        "開普盾花木|Serruria aemula|100–450 m|Serruria aemula|低地深沙凡波斯之細裂葉山龍眼科矮灌木|Strawberry Spiderhead|",
+        "塞德伯格銀木|Paranomus bracteolaris|500–1,400 m|Paranomus bracteolaris|具異形葉之山龍眼科灌木，幼葉細裂、頂葉寬闊|Sederberg Sceptre|",
+        "斑紋天竺葵|Pelargonium incrassatum|300–900 m|Pelargonium incrassatum|具地下塊莖之乾旱地生天竺葵，冬雨季綻放洋紅花叢|T'neitjie · Namaqua Pelargonium|"
+      ],
+      SW: [
+        "帝王花|Protea cynaroides|0–1,500 m|Protea cynaroides|南非國花，地下木質塊莖可於野火後迅速萌蘗，糖鳥傳粉|Koningsprotea · King Protea|南非國花；其頭狀花序成為國家體育隊徽與貨幣圖騰，象徵堅韌與重生。",
+        "紅花迪薩蘭|Disa uniflora|100–1,200 m|Disa uniflora|無蜜猩紅蘭花，專一欺騙桌山驕傲蝶傳粉，生於瀑布霧壁|Rooi-disa · Pride of Table Mountain|西開普省省花與桌山登山會徽章；開普殖民時期流傳海克斯河谷紅花迪薩蘭悲戀傳說。",
+        "藍花迪薩蘭|Disa graminifolia|600–1,800 m|Disa graminifolia|夏末綻放純粹天藍色花序，擬態藍花豆科欺騙木蜂|Blou-disa · Blue Disa|",
+        "鏽紅迪薩蘭|Disa ferruginea|400–1,600 m|Disa ferruginea|無蜜穗狀赤橙花序，精準擬態蜜源植物誘引桌山驕傲蝶|Cluster Disa|",
+        "綿毛翡蓮|Lanaria lanata|50–950 m|Lanaria lanata|翡蓮科單型特有種，花序密被純白綿毛抗紫外線，火後盛放|Kapokblom · Perdekapok · Cape Edelweiss|",
+        "銀葉樹|Leucadendron argenteum|100–450 m|Leucadendron argenteum|侷限桌山花崗岩坡，葉被銀白絹毛，火後借傘狀花被播種|Witteboom · Silver Tree|開普敦歷史地標樹種，十九世紀維多利亞時期流行於其銀絨葉片上手繪桌山風景寄往歐洲作紀念書籤。",
+        "半島松果木|Leucadendron strobilinum|500–1,100 m|Leucadendron strobilinum|開普半島高海拔特有，球果宿存多年待野火高溫裂開|Rotstolbos · Peninsula Conebush|",
+        "沼澤玫瑰|Orothamnus zeyheri|450–850 m|Orothamnus zeyheri|科格爾貝格泥炭沼澤極危山龍眼，半透明粉紅苞片如垂懸玫瑰|Vleiroos · Marsh Rose|",
+        "垂鐘石楠|Erica cerinthoides|100–2,000 m|Erica cerinthoides|具強韌木質塊莖，火後數月即抽出鮮紅管狀花叢|Rooihaartjie · Fire Heath|",
+        "管花石楠|Erica plukenetii|50–1,500 m|Erica plukenetii|下垂長管花冠伸出長花藥，專為橙胸太陽鳥演化|Hangertjie · Tassel Heath|",
+        "猩紅石楠|Erica coccinea|50–1,600 m|Erica coccinea|濃密直立赤紅花穗，全年多季為食蜜鳥類提供花蜜|Geelbosheide · Tassel Heath|",
+        "黃鐘石楠|Erica patersonia|10–300 m|Erica patersonia|低地季節性濕地特有，密生金黃筒狀花序如穗|Mielieheide · Mealie Heath|",
+        "頭狀假石楠|Audouinia capitata|50–800 m|Audouinia capitata|假石楠科古老單型屬，具木質塊莖與深紫紅頂生頭狀花序|Valsheide · False Heath|",
+        "藍鈴羅埃拉|Roella ciliata|50–900 m|Roella ciliata|桔梗科開普特有小灌木，紫藍鐘花內具深紫環紋|Blouklokkie · Blue Roella|",
+        "鋸葉藺|Prionium serratum|10–1,200 m|Prionium serratum|古草科單型特有屬，盤踞黑水急流河床，穩定河岸之工程師|Palmiet|早期開普居民取其堅韌葉纖維編織繩索、草帽與刷具，嫩莖髓亦可食用。",
+        "溪畔擬細燈草|Elegia capensis|50–1,300 m|Elegia capensis|高大輪生絲狀側枝酷似木賊，地下走莖強韌耐火|Fonteinriet · Horsetail Restio|",
+        "藍星木鳶尾|Nivenia corymbosa|300–1,000 m|Nivenia corymbosa|罕見次生木質化灌木狀鳶尾，開出濃郁寶藍色星狀花團|Blouster · Bush Iris|",
+        "火炬木鳶尾|Witsenia maura|50–850 m|Witsenia maura|單型木質鳶尾，生於高濕泥炭沼澤，黃黑雙色管花鳥媒傳粉|Bokmakieriestert|",
+        "桌山百子蓮|Agapanthus africanus|100–1,080 m|Agapanthus africanus|常綠革質窄葉，火後於砂岩坡上集體綻放深藍繖形花序|Bloulelie · Cape Agapanthus|南部非洲多族傳統以根莖入藥作孕產調養，並種植於宅畔祈求庇佑。",
+        "兜狀雙袋蘭|Disperis capensis|50–1,200 m|Disperis capensis|奇特絲尾盔狀地生蘭，以油質唇瓣吸引採油蜂傳粉|Moederkappie · Granny Bonnet|"
+      ],
+      AP: [
+        "鈍葉石灰岩帝王花|Protea obtusifolia|10–350 m|Protea obtusifolia|專性喜鈣山龍眼，嚴格分佈於海岸鹼性石灰岩脊|Bredasdorp-suikerbos · Limestone Sugarbush|",
+        "厄加勒斯金頂花|Leucadendron meridianum|10–250 m|Leucadendron meridianum|石灰岩特有銀葉灌木，冬季雄株綻放鮮明金黃總苞|Kalksteentolbos · Limestone Conebush|",
+        "寬葉針墊花|Leucospermum patersonii|10–250 m|Leucospermum patersonii|少數專生於鹼性石灰岩之大型橙紅針墊花灌木|Silwerblaarkreupelhout · Silver-edge Pincushion|",
+        "石灰岩寶塔木|Mimetes saxatilis|10–200 m|Mimetes saxatilis|狹域石灰岩特有山龍眼科，葉片瓦狀緊覆呈寶塔姿態|Kalksteenstompies · Limestone Pagoda|",
+        "厄加勒斯石楠|Erica irregularis|20–250 m|Erica irregularis|僅見於沃克灣至甘斯灣石灰岩山麓之繁花石楠|Gansbaai Heath|",
+        "石灰岩白石楠|Erica calcicola|20–220 m|Erica calcicola|專性石灰岩裂隙石楠，純白花朵耐海鹽風蝕|Kalksteenheide · Limestone Heath|",
+        "珊瑚石楠|Erica regia|50–250 m|Erica regia|埃利姆酸性砂平地極危名種，紅白雙色臘質長管花|Elimheide · Royal Heath|",
+        "沃克石楠|Erica walkeria|100–450 m|Erica walkeria|淡粉紅密穗花枝，西南與厄加勒斯交界岩坡珍稀種|Walker's Heath|",
+        "銀穗蓋屋藺|Thamnochortus insignis|20–300 m|Thamnochortus insignis|高達二公尺之雄偉苔藺，傳統用於開普茅草屋頂|Dekriet · Albertinia Thatching Reed|南岸傳統開普荷蘭建築鋪設耐風雨茅草屋頂之首選材料，造就阿爾伯蒂尼亞百年採藺工藝。",
+        "海岸細燈草|Elegia tectorum|0–200 m|Elegia tectorum|耐鹽風與季節性積水之叢生苔藺，深褐葉鞘對比鮮明|Dakriet · Cape Thatching Reed|傳統與蓋屋藺同用於編織茅屋屋頂與庭園防風籬。",
+        "厄加勒斯小蒼蘭|Freesia leichtlinii|10–150 m|Freesia leichtlinii|海岸石灰岩與沙丘原生香花，現代園藝小蒼蘭親本|Aandblommetjie · Coastal Freesia|",
+        "紅紋唐菖蒲|Gladiolus carinatus|10–400 m|Gladiolus carinatus|紫藍帶黃斑之清香地生鳶尾，晚冬於沙原綻放|Blou-afrikaner · Blue Afrikaner|",
+        "黃金鳶尾蘭|Moraea ochroleuca|50–400 m|Moraea ochroleuca|鮮亮金黃至橙黃花瓣，火後於低地凡波斯成片盛開|Uiltjie · Yellow Moraea|",
+        "石灰岩金盞菊|Osteospermum moniliferum|0–350 m|Osteospermum moniliferum|耐風耐鹽之海岸灌木，漿果狀瘦果由鳥類散播|Bietou · Bush-tick Berry|科伊桑先民採食其成熟紫黑甜果，葉片亦用於傳統草藥敷洗。",
+        "海岸蠟梅|Metalasia muricata|0–450 m|Metalasia muricata|菊科細葉灌木，乳白乾膜總苞於秋冬散發甜香|Blombos|部分南部非洲傳統族群焚燒枝葉產生芳香煙霧，作居所驅晦與淨化儀式之用。",
+        "絨葉千日紅菊|Syncarpha vestita|50–450 m|Syncarpha vestita|全株密被銀白厚絨毛，純白紙質頭狀花序經久不凋|Sewejaartjie · Cape Everlasting|花序乾燥後經年不褪，為南岸傳統乾燥花束與手工飾品要材。",
+        "厄加勒斯布枯|Agathosma collina|10–250 m|Agathosma collina|海岸石灰岩芳香小灌木，白花繁密如星|Kalkboegoe · Limestone Buchu|",
+        "紫苞迪薩蘭|Disa cornuta|10–450 m|Disa cornuta|花盔深紫而側萼呈鮮黃色，少數適應海岸沙丘之迪薩蘭|Goue-orgidee · Golden Orchid|",
+        "黃冠迪薩蘭|Disa tenella|20–350 m|Disa tenella|季節性積水沙原微型迪薩蘭，冬末成片綻放淡黃細花|Slender Disa|",
+        "虎眼萬年青|Ornithogalum thyrsoides|10–400 m|Ornithogalum thyrsoides|潔白花被中心點綴深褐子房，花序長久鮮麗|Tjienkerintjee · Chincherinchee|開普傳統切花名品，因離水仍能綻放數週，昔日遠洋船員常帶返歐洲作紀念花束。"
+      ],
+      LB: [
+        "燈籠石楠|Erica blenna|650–1,400 m|Erica blenna|朗厄貝格名種，熾橙壺狀花冠綴翠綠花口，分泌黏液防盜蜜|Riversdalheide · Lantern Heath|",
+        "朗厄貝格黃管石楠|Erica versicolor|200–1,100 m|Erica versicolor|紅黃漸變長管花冠，南岸鳥媒石楠之代表|Tweekleurheide · Two-tone Heath|",
+        "翠鐘石楠|Erica ardens|500–1,500 m|Erica ardens|晶瑩臘質球鐘狀花朵，生於朗厄貝格迎風雲霧坡|Washeide · Wax Heath|",
+        "絨萼石楠|Erica curviflora|100–1,400 m|Erica curviflora|沿山澗濕岸叢生，弧形橙紅長管花極受太陽鳥青睞|Waterheide · Water Heath|",
+        "具緣鱗葉木|Geissoloma marginatum|600–1,250 m|Geissoloma marginatum|鱗葉木科單型古老活化石，僅存於朗厄貝格高濕砂岩坡|Geissoloma|",
+        "巨花帝王花|Protea grandiceps|1,100–1,700 m|Protea grandiceps|高脊特有，珊瑚紅苞片鑲以雪白濃密絨毛邊|Rooisuikerbos · Red Sugarbush|",
+        "貴族帝王花|Protea aristata|750–1,700 m|Protea aristata|松針狀細長藍綠葉配深緋紅巨花，極具辨識度|Klein-Swartbergsuikerbos · Ladismith Sugarbush|",
+        "山嶺銀葉樹|Leucadendron eucalyptifolium|100–1,400 m|Leucadendron eucalyptifolium|高大灌木至小喬木，冬春滿樹金黃苞葉照亮南岸山坡|Grootgeelbos · Gum-leaved Conebush|",
+        "朗厄貝格針墊花|Leucospermum mundii|450–1,200 m|Leucospermum mundii|朗厄貝格特有針墊花，淡黃至橙色花球生於砂岩南坡|Langeberg Pincushion|",
+        "溪畔捕蟲樹|Roridula gorgonias|150–900 m|Roridula gorgonias|泥炭滲水帶全緣黏毛灌木，與共生盲蝽形成消化互利網|Vlieëbossie · Dewstick|",
+        "白脈迪薩蘭|Disa venosa|200–1,400 m|Disa venosa|火後濕潤泥炭沼澤綻放，粉紅花瓣具鮮明脈紋|Veined Disa|",
+        "幽谷迪薩蘭|Disa tripetaloides|100–1,100 m|Disa tripetaloides|喜生於常流溪石苔蘚間，淡粉白花瓣綴以玫瑰細點|Stream Disa|",
+        "垂葉苔藺|Restio triticeus|100–1,300 m|Restio triticeus|細密叢生之底層苔藺，耐火且迅速再生|Besemriet · Broom Reed|",
+        "高山黃木|Podocarpus latifolius|100–1,200 m|Podocarpus latifolius|南非國樹，盤踞格魯特瓦德斯博斯避火峽谷冠層|Opregte Geelhout · Real Yellowwood|南非國樹；十八至十九世紀為開普荷蘭建築樓板、橫樑與古典家具之頂級良材，曾引爆克尼斯納伐木熱潮。",
+        "奧特尼誇黃木|Afrocarpus falcatus|100–900 m|Afrocarpus falcatus|克尼斯納古林最高巨木，樹高逾四十公尺，壽命達千載|Outenikwageelhout · Outeniqua Yellowwood|克尼斯納林區著名巨木地標之代表，昔日供造船桅杆與建築大樑。",
+        "克尼斯納君子蘭|Clivia nobilis|50–600 m|Clivia nobilis|林下陰濕腐殖土原生，下垂橘紅帶綠尖花序耐蔭長壽|Boslelie · Bush Lily|",
+        "紅花垂筒花|Cyrtanthus elatus|200–1,000 m|Cyrtanthus elatus|火百合名種，野火或盛夏霧雨後抽出豔紅喇叭狀花群|Berglelie · George Lily|",
+        "火焰唐菖蒲|Gladiolus cardinalis|300–1,200 m|Gladiolus cardinalis|垂懸於潮濕瀑布岩壁，鮮紅花瓣具白菱斑，桌山驕傲蝶傳粉|Nuwejaarsblom · Waterfall Gladiolus|",
+        "朗厄貝格羽毛花|Phylica pubescens|200–1,100 m|Phylica pubescens|鼠李科灌木，頂端苞葉密被柔長金白羽毛如絨球|Veerkoppie · Featherhead|",
+        "猩紅華特森鳶尾|Watsonia pillansii|100–1,500 m|Watsonia pillansii|高大常綠劍葉球根，夏季抽出橘紅穗狀花序吸引太陽鳥|Suurkanol · Beatrice Watsonia|"
+      ],
+      KM: [
+        "斯瓦特貝格帝王花|Protea venusta|1,700–2,100 m|Protea venusta|匍匐於高山雪線岩棚之矮生山龍眼，淡粉紅花朵耐嚴寒|Ranksuikerbos · Cascade Sugarbush|",
+        "細葉帝王花|Protea lorifolia|500–1,400 m|Protea lorifolia|乾旱北坡耐旱山龍眼，革質帶狀葉片耐強日照|Riemblaarsuikerbos · Strap-leaf Sugarbush|",
+        "高山銀葉樹|Leucadendron dregei|1,500–2,000 m|Leucadendron dregei|斯瓦特貝格高脊特有，冬雪融後抽出金黃苞片|Swartberg Conebush|",
+        "針墊皇后|Leucospermum cuneiforme|200–1,200 m|Leucospermum cuneiforme|具地下木質塊莖，火後萌蘗並綻放金橙針墊花序|Luisiesbos · Wart-stemmed Pincushion|",
+        "山巔石楠|Erica melanthera|400–1,800 m|Erica melanthera|繁密淡紫粉花配漆黑突出花藥，耐旱且花期綿長|Swartoogheide · Black-eyed Heath|",
+        "乾燥嶺石楠|Erica spectabilis|500–1,500 m|Erica spectabilis|內陸乾旱砂岩脊特有，純白微粉花簇緊密|Showy Karoo Heath|",
+        "密穗石楠|Erica nervata|1,200–2,000 m|Erica nervata|高脊冷涼岩縫矮生石楠，葉緣具顯著脈紋|Ribbed Heath|",
+        "斯瓦特貝格苔藺|Ischyrolepis sieberi|600–2,100 m|Ischyrolepis sieberi|耐寒高山苔藺，構成雪線以下之低矮草墊|Sieber's Restio|",
+        "岩生銀穗藺|Thamnochortus fruticosus|300–1,400 m|Thamnochortus fruticosus|乾燥岩坡耐旱苔藺，垂懸銀褐色花序隨風搖曳|Shrubby Thatching Reed|",
+        "豬耳馬齒莧樹|Portulacaria afra|300–900 m|Portulacaria afra|多肉木本樹種，具 C3／CAM 光合切換彈性，耐旱固碳|Spekboom · iGwanishe|東開普與卡魯傳統可食微酸嫩葉解渴，當地科薩族與牧民亦用以舒緩喉痛及母乳滋補。",
+        "奇異蘆薈|Aloe ferox|300–1,100 m|Aloe ferox|單生木質高莖披厚枯葉裙防火，冬季開橘紅燭台花序|Bitteraalwyn · iKhala|科薩族與科伊人傳統割葉取苦汁熬製「開普蘆薈膠」，用作瀉下、創傷敷料及關節止痛，至今仍是小卡魯百年採割產業。",
+        "卡魯矮蘆薈|Aloe variegata|300–1,000 m|Aloe variegata|葉具白色虎斑紋理，常隱蔽於乾旱灌木叢陰影下|Kanniedood · Partridge-breasted Aloe|",
+        "玉扇十二卷|Haworthia truncata|350–700 m|Haworthia truncata|小卡魯特有，截斷狀半透明葉窗僅露出地表行地下光合|Perdetande · Horse's Teeth|",
+        "石英生石花|Lithops comptonii|350–650 m|Lithops comptonii|完美擬態白色石英礫石之番杏科多肉，秋雨後綻黃花|Beeskloutjie · Living Stone|",
+        "肉錐花|Conophytum truncatum|350–850 m|Conophytum truncatum|旱季以乾膜包覆休眠，冬雨季開出淡香小花|Knoopvygie · Button Mesemb|",
+        "小卡魯棒棰樹|Pachypodium succulentum|350–900 m|Pachypodium succulentum|具巨大地下儲水塊根，刺枝頂端綻放粉紅星狀花|Dikvoet · Bergkambroo|",
+        "瓜形大戟|Euphorbia meloformis|300–800 m|Euphorbia meloformis|球形無刺肉質莖具深淺綠橫紋，雌雄異株且極度耐旱|Kaffersboet · Melon Spurge|",
+        "四棱天竺葵|Pelargonium tetragonum|350–900 m|Pelargonium tetragonum|肉質四稜蔓生莖幹，盛放不對稱四瓣奶油粉紅花|Vierkantmalva · Square-stemmed Pelargonium|",
+        "卡魯金合歡|Vachellia karroo|300–1,000 m|Vachellia karroo|深入地下水層之河岸指標喬木，夏季滿樹金黃芳香球花|Soetdoring · umNga|樹膠甘甜可食（舊稱「開普樹膠」），樹皮富含單寧供製革與傳統止瀉藥用。",
+        "彩繪迪薩蘭|Disa sagittalis|500–1,600 m|Disa sagittalis|棲於陰涼岩隙與瀑布濕壁，花被雪白帶淡紫脈紋|Arrow Disa|"
+      ],
+      SE: [
+        "南非臭木|Ocotea bullata|200–900 m|Ocotea bullata|樟科珍稀常綠喬木，木材深褐芳香，溫帶古林關鍵樹種|Swartstinkhout · Black Stinkwood|開普古典家具史上最名貴之深紋硬木；科薩與祖魯傳統醫藥亦以樹皮粉止頭痛與治腸胃不適。",
+        "開普栗樹|Calodendrum capense|100–900 m|Calodendrum capense|芸香科高大喬木，盛夏滿樹繁茂粉紅星花|Wildekastaiing · umBhaba|科薩族傳統將其圓潤種子串成手腕飾物，以祈求狩獵順利。",
+        "帝王針墊花|Leucospermum glabrum|300–900 m|Leucospermum glabrum|齊齊卡馬南坡特有，亮綠無毛葉配熾紅針墊花|Outeniqua Pincushion|",
+        "優雅帝王花|Protea eximia|300–1,600 m|Protea eximia|抱莖心形革質葉，深玫瑰紅頭狀花序盛放於南岸山脊|Breëblaarsuikerbos · Broad-leaf Sugarbush|",
+        "蒙迪帝王花|Protea mundii|200–1,300 m|Protea mundii|高大直立山龍眼灌木，棲於森林邊緣與潮濕砂岩坡|Bossuikerbos · Forest Sugarbush|",
+        "東南銀葉樹|Leucadendron conicum|100–1,000 m|Leucadendron conicum|喜生於溪畔與林緣濕地，球果緊密呈圓錐狀|Vaaltolbos · Grey Conebush|",
+        "齊齊卡馬石楠|Erica formosa|200–1,100 m|Erica formosa|南岸特有，純白膨大壺狀花瓣具明顯稜紋，晶瑩如瓷|Porseleinheide · Porcelain Heath|",
+        "森林邊緣石楠|Erica densifolia|100–1,000 m|Erica densifolia|深紅帶綠尖之管狀花序，常見於古林與凡波斯交界帶|Forest-edge Heath|",
+        "粉紅鈴石楠|Erica diaphana|100–900 m|Erica diaphana|半透明粉紫長管花配翠綠花口，生於迎風潮濕南坡|Translucent Heath|",
+        "森林鶴望蘭|Strelitzia alba|10–500 m|Strelitzia alba|樹狀高大鶴望蘭，潔白佛焰苞與花瓣生於海岸林緣|Witpiesang · White Wild Banana|",
+        "藍花百子蓮|Agapanthus praecox|10–800 m|Agapanthus praecox|常綠寬葉叢生，夏季抽出碩大天藍繖形花球|Bloulelie · isiCakathi|科薩族稱 isiCakathi，傳統以根莖水浸液作產前安胎與新生兒護佑草藥。",
+        "森林垂筒花|Cyrtanthus obliquus|100–900 m|Cyrtanthus obliquus|寬厚螺旋狀灰綠葉，下垂紅黃綠三色大花極為華麗|Seeroogblom · Knysna Lily|",
+        "開普海芋|Zantedeschia aethiopica|0–900 m|Zantedeschia aethiopica|生於沼澤與溪畔，純白佛焰苞優雅挺立，耐季節積水|Varkoor · Arum Lily|傳統先民將嫩葉柄煮沸去草酸作蔬食，並以溫熱葉片外敷痛風關節與膿瘡消腫。",
+        "雙角迪薩蘭|Disa bicornis|100–1,200 m|Disa bicornis|開闊砂岩草坡原生，長穗狀白綠花序具雙距特徵|Two-spurred Disa|",
+        "森林美冠蘭|Eulophia horsfallii|50–900 m|Eulophia horsfallii|高大常綠地生蘭，生於古林溪畔沼澤，花莖逾一公尺半|Reuse-vleiorgidee · Giant Swamp Orchid|",
+        "開普藍雪花|Plumbago auriculata|10–800 m|Plumbago auriculata|攀援灌木，盛開清雅淡藍花簇，花萼具黏腺助種子傳播|Syselbos · umThi wamadoda|科薩族傳統以根部入藥治頭痛與骨折瘀腫，亦作護宅避雷草木。",
+        "南非凌霄|Tecoma capensis|10–900 m|Tecoma capensis|林緣與灌叢攀援木本，熾橙管狀花為太陽鳥重要蜜源|Kaapse Kanferfoelie · Cape Honeysuckle|傳統民間以樹皮煎服退熱止痛，亦用於舒緩胸悶與失眠。",
+        "富爾卡德苔藺|Restio fourcadei|100–1,200 m|Restio fourcadei|齊齊卡馬南坡特有苔藺，構成濕潤坡面下層|Fourcade's Restio|",
+        "巴維安斯雪柏|Widdringtonia schwarzii|600–1,400 m|Widdringtonia schwarzii|僅見於巴維安斯與庫加峽谷峭壁之極危柏科古樹|Baviaanskloof-seder · Willowmore Cedar|",
+        "裂谷假石楠|Berzelia intermedia|150–1,100 m|Berzelia intermedia|假石楠科灌木，細密針葉頂端綴乳白球狀花序|Knopbos · Buttonbush|"
+      ],
+      ECR: [
+        "天堂鳥花|Strelitzia reginae|50–800 m|Strelitzia reginae|亮橙與深藍花瓣如飛鳥展翅，由織布鳥與太陽鳥踩踏傳粉|Kraanvoëlblom · Crane Flower|十八世紀以英王喬治三世王后夏洛特之家族命名，後成東開普與南非園藝文化象徵。",
+        "阿爾巴尼蘇鐵|Encephalartos altensteinii|50–600 m|Encephalartos altensteinii|東開普河谷與海岸林緣之古老裸子植物，雌雄異株|Oos-Kaapse Broodboom · umGuza|昔日科薩與科伊先民將其富含澱粉之樹幹髓部埋土發酵去毒，焙製成「霍屯督麵包」。",
+        "祖爾貝格蘇鐵|Encephalartos longifolius|200–950 m|Encephalartos longifolius|高達數公尺之雄偉山脊蘇鐵，羽葉弓垂如巨棕櫚|Suurbergbroodboom · Suurberg Cycad|",
+        "珊瑚樹|Erythrina caffra|10–500 m|Erythrina caffra|海岸林高大落葉喬木，冬末無葉時滿樹熾紅蝶形花簇|Kuskoraalboom · umSintsi|科薩族稱 umSintsi，傳統視作神聖敬畏之樹，其綻放標誌春季耕作伊始。",
+        "東開普帝王花|Protea repens|50–950 m|Protea repens|分佈最廣之蜜糖帝王花，花蜜豐沛，傳統開普糖漿原料|Suikerbos · Real Sugarbush|開普荷蘭先民與原住民收集花冠豐沛花蜜熬煮成糖漿潤喉止咳；南非著名民謠〈Suikerbossie〉即以之命名。",
+        "亞熱帶帝王花|Protea roupelliae|400–1,050 m|Protea roupelliae|耐夏雨之高大喬木狀帝王花，銀葉配深紅苞片|Silwersuikerbos · Silver Sugarbush|",
+        "東緣銀葉樹|Leucadendron salignum|50–950 m|Leucadendron salignum|具強韌木質塊莖，火後萌蘗並於冬春呈紅黃多彩苞葉|Geelbos · Common Sunshine Conebush|",
+        "祖爾貝格石楠|Erica demissa|300–950 m|Erica demissa|東開普砂岩山脊特有石楠，純白小花簇生枝端|Zuurberg Heath|",
+        "粉紅星石楠|Erica chamissonis|150–850 m|Erica chamissonis|凡斯塔登斯至格雷厄姆斯敦高地特有，粉紅鐘花繁密|Grahamstown Heath|",
+        "柱狀大戟樹|Euphorbia triangularis|50–600 m|Euphorbia triangularis|高達十餘公尺之三稜柱狀多肉喬木，構成厚灌叢天際線|Riviernaboom · umHlonhlo|",
+        "布紋球|Euphorbia obesa|400–850 m|Euphorbia obesa|東開普大卡魯邊緣珍稀球形無刺大戟，灰綠帶紫褐橫紋|Boesmanskool · Baseball Plant|",
+        "扇形蘆薈|Aloe pluridens|50–500 m|Aloe pluridens|多分枝樹狀蘆薈，彎曲淡綠葉緣具白齒，冬季開橘紅花|Fransaalwyn · French Aloe|",
+        "群生燭台石蒜|Brunsvigia gregaria|100–800 m|Brunsvigia gregaria|秋雨後自東開普草坡集體抽出鮮紅繖形巨球花序|Kandelaarblom · Candelabra Flower|",
+        "紅火球石蒜|Scadoxus puniceus|10–800 m|Scadoxus puniceus|海岸林下陰處原生，鮮紅花絲如火球綻放於紫斑苞片間|Rooikwas · Paintbrush Lily|",
+        "粉穗迪薩蘭|Disa lugens|50–850 m|Disa lugens|砂岩草坡原生迪薩蘭，淡綠配粉紫流蘇唇瓣極具特色|Bearded Disa|",
+        "草原美冠蘭|Eulophia speciosa|10–800 m|Eulophia speciosa|高大修長花莖綻放鮮黃蝶狀花群，適應沙丘與過渡草原|Geel-orgidee · Yellow Eulophia|",
+        "盾葉天竺葵|Pelargonium peltatum|10–700 m|Pelargonium peltatum|肉質盾狀常春藤葉攀援灌叢，為現代蔓性天竺葵親本|Kolsuring · Ivy-leaved Pelargonium|葉芽微酸可食，民間以揉碎葉汁外敷輕微割傷與蟲咬。",
+        "粉紅凌霄|Podranea ricasoliana|10–500 m|Podranea ricasoliana|東開普河岸原生木質藤本，盛開柔美粉紅帶深紋喇叭花|Port St Johns Creeper|",
+        "開普紅鬃藺|Rhodocoma capensis|150–950 m|Rhodocoma capensis|高大優雅之東部苔藺，紅褐花序隨風搖曳如馬鬃|Cape Restio|",
+        "樹蘆薈|Aloidendron barberae|10–600 m|Aloidendron barberae|全球最高大之喬木狀蘆薈，屹立於東開普亞熱帶河谷林間|Boomaalwyn · Tree Aloe|"
+      ]
+    }
+  };
+  </script>
+
+  <script id="atlas-engine">
+  (function () {
+    "use strict";
+    const DATA = window.ATLAS_DATA;
+    const state = {
+      theme: "dark",
+      mapLayer: "topo",
+      koppen: "ALL",
+      activeReg: null,
+      showMapLabels: true,
+      activeFeatIdx: null,
+      starTime: 0,
+      maskTime: 0,
+      dirty: true
+    };
+    const itemsMap = new Map();
+    const poolsMap = new Map();
+    const activeRails = [];
+    const fetchQueue = [];
+    let activeFetches = 0;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("is-show");
+      clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(() => t.classList.remove("is-show"), 1500);
+    }
+
+    /* 0. Brand Logo Palette Veil Mask */
+    try {
+      const logoImg = document.querySelector(".brand-logo-img");
+      const logoVeil = document.querySelector(".brand-logo-veil");
+      if (logoImg && logoVeil && logoImg.src) {
+        const maskUrl = `url("${logoImg.src}")`;
+        logoVeil.style.webkitMaskImage = maskUrl;
+        logoVeil.style.maskImage = maskUrl;
+      }
+    } catch (e) {}
+
+    /* 1. Theme Toggle */
+    try {
+      const saved = localStorage.getItem("cape_atlas_theme");
+      if (saved === "light" || saved === "dark") state.theme = saved;
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", state.theme);
+        state.dirty = true;
+        try { localStorage.setItem("cape_atlas_theme", state.theme); } catch (e) {}
+      });
+    } catch (e) { console.error(e); }
+
+    /* 2. High-Precision Cape Coastline & Interactive Map */
+    function proj(lon, lat) {
+      return [
+        20 + ((lon - 17.3) / 11.1) * 880,
+        15 + ((-30.4 - lat) / 5.0) * 430
+      ];
+    }
+
+    // Centripetal Catmull-Rom (alpha = 0.5) to SVG Cubic Bezier path
+    function toSmoothPath(pts, closed) {
+      if (!pts || pts.length < 2) return "";
+      const n = pts.length;
+      const p = i => closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+      const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+      let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+      const segs = closed ? n : n - 1;
+      for (let i = 0; i < segs; i++) {
+        const p0 = p(i - 1), p1 = p(i), p2 = p(i + 1), p3 = p(i + 2);
+        const d1 = Math.max(1e-3, Math.pow(dist(p0, p1), 0.5));
+        const d2 = Math.max(1e-3, Math.pow(dist(p1, p2), 0.5));
+        const d3 = Math.max(1e-3, Math.pow(dist(p2, p3), 0.5));
+        const b1x = (d1 * d1 * p2[0] - d2 * d2 * p0[0] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * p1[0]) / (3 * d1 * (d1 + d2));
+        const b1y = (d1 * d1 * p2[1] - d2 * d2 * p0[1] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * p1[1]) / (3 * d1 * (d1 + d2));
+        const b2x = (d3 * d3 * p1[0] - d2 * d2 * p3[0] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * p2[0]) / (3 * d3 * (d3 + d2));
+        const b2y = (d3 * d3 * p1[1] - d2 * d2 * p3[1] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * p2[1]) / (3 * d3 * (d3 + d2));
+        d += ` C${b1x.toFixed(1)},${b1y.toFixed(1)} ${b2x.toFixed(1)},${b2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+      }
+      return closed ? d + " Z" : d;
+    }
+
+    function parseLonLat(str) {
+      return str.trim().split(/\s+/).map(pair => {
+        const [lo, la] = pair.split(",").map(Number);
+        return proj(lo, la);
+      });
+    }
+
+    // Authentic ~135-point Cape coastline (17.5E–28.2E, 30.5S–35.3S)
+    const CAPE_COAST_STR =
+      "17.50,-30.50 17.62,-30.72 17.75,-30.98 17.88,-31.22 18.02,-31.46 18.18,-31.70 " +
+      "18.23,-31.88 18.30,-32.09 18.32,-32.21 18.33,-32.31 18.31,-32.45 18.26,-32.60 " +
+      "18.14,-32.72 18.03,-32.75 17.92,-32.76 17.85,-32.83 17.88,-32.94 17.95,-33.03 " +
+      "18.04,-33.08 18.06,-33.18 17.98,-33.15 18.06,-33.24 18.15,-33.35 18.25,-33.50 " +
+      "18.35,-33.66 18.45,-33.80 18.48,-33.88 18.43,-33.90 18.38,-33.92 18.36,-33.98 " +
+      "18.35,-34.05 18.36,-34.09 18.32,-34.14 18.36,-34.23 18.41,-34.31 18.47,-34.36 " +
+      "18.50,-34.36 18.47,-34.26 18.44,-34.19 18.45,-34.14 18.47,-34.11 18.62,-34.08 " +
+      "18.78,-34.11 18.86,-34.16 18.82,-34.27 18.83,-34.39 18.96,-34.36 19.12,-34.39 " +
+      "19.24,-34.42 19.35,-34.48 19.34,-34.57 19.30,-34.63 19.44,-34.69 19.62,-34.76 " +
+      "19.82,-34.81 20.00,-34.83 20.06,-34.80 20.22,-34.68 20.42,-34.54 20.64,-34.47 " +
+      "20.85,-34.41 21.08,-34.40 21.28,-34.38 21.42,-34.37 21.64,-34.35 21.86,-34.28 " +
+      "22.05,-34.22 22.15,-34.18 22.12,-34.12 22.28,-34.05 22.46,-34.02 22.58,-34.00 " +
+      "22.78,-34.03 22.96,-34.07 23.05,-34.08 23.16,-34.07 23.34,-34.08 23.39,-34.10 " +
+      "23.42,-34.03 23.58,-33.98 23.75,-33.99 23.90,-34.02 24.12,-34.05 24.34,-34.09 " +
+      "24.58,-34.15 24.76,-34.20 24.84,-34.21 24.88,-34.14 24.93,-34.05 25.06,-33.98 " +
+      "25.24,-33.99 25.44,-34.03 25.64,-34.05 25.70,-34.03 25.62,-33.96 25.64,-33.84 " +
+      "25.82,-33.74 26.06,-33.72 26.32,-33.74 26.58,-33.71 26.76,-33.65 26.89,-33.60 " +
+      "27.02,-33.54 27.14,-33.49 27.32,-33.40 27.52,-33.28 27.72,-33.15 27.91,-33.02 " +
+      "28.12,-32.86 28.32,-32.68 28.35,-30.35 17.42,-30.35";
+
+    const CAPE_LAND_PATH = toSmoothPath(parseLonLat(CAPE_COAST_STR), true);
+    const BATHY_100 = toSmoothPath(parseLonLat("17.4,-32.0 17.6,-33.2 18.1,-34.4 19.3,-35.1 21.0,-35.25 23.0,-34.95 25.0,-34.6 26.8,-34.0 28.3,-33.1"), false);
+    const BATHY_200 = toSmoothPath(parseLonLat("17.3,-32.6 17.5,-33.9 18.3,-34.95 20.2,-35.35 22.4,-35.25 24.6,-34.85 26.7,-34.25 28.3,-33.35"), false);
+
+    // Multi-tier organic topographic elevation contours (500m, 1000m, 1500m, 2000m+)
+    const CONTOURS = [
+      { elev: 500, op: 0.14, sw: 0.9, rings: [
+        "18.5,-31.4 19.3,-31.5 19.7,-32.4 19.8,-33.3 20.8,-33.2 22.5,-33.1 24.5,-33.3 26.2,-33.0 27.2,-32.5 26.5,-33.4 24.6,-33.9 22.6,-33.9 20.5,-34.1 19.2,-34.2 18.6,-33.6 18.5,-32.5"
+      ]},
+      { elev: 1000, op: 0.24, sw: 1.0, rings: [
+        "18.9,-31.8 19.4,-32.0 19.6,-32.8 19.4,-33.4 18.9,-33.2 18.8,-32.4",
+        "19.0,-33.5 19.7,-33.4 20.1,-33.8 19.5,-34.1 18.9,-34.0",
+        "20.2,-33.6 21.5,-33.7 23.2,-33.7 23.6,-33.9 21.8,-34.0 20.3,-33.9",
+        "20.8,-33.2 22.4,-33.1 23.8,-33.2 23.7,-33.5 22.2,-33.5 20.8,-33.4",
+        "23.6,-33.4 25.0,-33.5 25.3,-33.8 24.0,-33.9 23.5,-33.7",
+        "25.4,-33.1 26.6,-32.8 27.0,-33.1 25.8,-33.4"
+      ]},
+      { elev: 1500, op: 0.36, sw: 1.1, rings: [
+        "19.0,-32.1 19.35,-32.3 19.3,-32.9 19.05,-32.8",
+        "19.2,-33.3 19.75,-33.35 19.7,-33.65 19.25,-33.6",
+        "21.2,-33.25 22.6,-33.2 23.2,-33.35 22.4,-33.45 21.3,-33.4",
+        "24.2,-33.55 24.9,-33.62 24.8,-33.78 24.25,-33.75"
+      ]},
+      { elev: 2000, op: 0.52, sw: 1.2, rings: [
+        "19.12,-32.98 19.28,-33.02 19.24,-33.15 19.08,-33.12",
+        "19.52,-33.35 19.72,-33.38 19.68,-33.48 19.50,-33.45",
+        "21.30,-33.36 21.52,-33.35 21.50,-33.43 21.32,-33.44"
+      ]}
+    ].map(c => ({ ...c, paths: c.rings.map(r => toSmoothPath(parseLonLat(r), true)) }));
+
+    // Major Cape rivers (smooth Bezier strokes)
+    const RIVERS = [
+      "19.25,-33.05 19.02,-32.55 18.88,-32.15 18.56,-31.88 18.18,-31.70", // Olifants
+      "19.12,-33.88 18.96,-33.65 18.90,-33.25 18.55,-32.92 18.14,-32.77", // Berg
+      "19.32,-33.38 19.55,-33.68 19.95,-33.88 20.42,-34.12 20.85,-34.41", // Breede
+      "21.65,-33.15 21.68,-33.55 21.72,-33.92 21.88,-34.34",              // Gourits
+      "23.85,-33.48 24.35,-33.62 24.75,-33.75 25.04,-33.97",              // Gamtoos
+      "24.85,-32.85 25.35,-33.25 25.62,-33.55 25.85,-33.72",              // Sundays
+      "26.15,-32.65 26.65,-33.05 26.92,-33.32 27.14,-33.49"               // Great Fish
+    ].map(r => toSmoothPath(parseLonLat(r), false));
+
+    // Geological strata belts (shown in 'geo' layer)
+    const GEO_BELTS = [
+      { col: "#d2a86e", name: "桌山群石英砂岩", d: toSmoothPath(parseLonLat("18.7,-31.6 19.4,-31.9 19.6,-33.3 21.8,-33.8 24.8,-33.9 25.6,-33.7 24.6,-33.5 21.6,-33.5 19.2,-33.1 18.9,-32.1"), true) },
+      { col: "#6d8c78", name: "頁岩走廊", d: toSmoothPath(parseLonLat("18.2,-33.0 19.1,-33.1 19.3,-33.8 21.0,-34.0 20.6,-34.3 18.8,-34.0 18.4,-33.5"), true) },
+      { col: "#c47462", name: "開普花崗岩", d: toSmoothPath(parseLonLat("18.3,-33.9 18.8,-33.8 18.9,-34.2 18.4,-34.3"), true) },
+      { col: "#dfd2a6", name: "海岸石灰岩", d: toSmoothPath(parseLonLat("19.3,-34.5 20.2,-34.5 21.2,-34.3 20.6,-34.6 19.9,-34.9 19.3,-34.7"), true) }
+    ];
+
+    // Organic 12-15 point [lon, lat] phytogeographic region boundaries (clipped to landmass)
+    const REGION_GEO = {
+      NW: {
+        ring: "17.70,-30.85 18.45,-31.05 19.25,-31.45 19.68,-32.15 19.72,-32.85 19.52,-33.32 19.05,-33.42 18.62,-33.35 18.18,-33.25 17.80,-32.82 18.18,-32.25 18.02,-31.55",
+        label: [18.95, -32.25],
+        box: [17.75, -31.15, 20.05, -33.55],
+        marks: [[19.18,-32.35,"塞德伯格"],[19.20,-33.08,"大冬角 2,077 m"],[18.68,-31.95,"奧利芬茨河谷"],[18.30,-32.09,"蘭伯特灣"]]
+      },
+      SW: {
+        ring: "18.18,-33.25 18.75,-33.35 19.22,-33.35 19.82,-33.38 19.92,-33.75 19.65,-34.12 19.28,-34.38 18.85,-34.50 18.42,-34.48 18.22,-34.05 18.22,-33.55",
+        label: [19.08, -33.86],
+        box: [18.15, -33.18, 20.08, -34.52],
+        marks: [[18.42,-33.96,"桌山 1,086 m"],[18.49,-34.36,"好望角"],[18.96,-34.25,"科格爾貝格"],[19.66,-33.38,"馬特羅斯貝格 2,249 m"]]
+      },
+      AP: {
+        ring: "19.18,-34.28 19.68,-34.16 20.38,-34.18 20.98,-34.28 21.15,-34.52 20.62,-34.72 20.00,-34.92 19.38,-34.78 19.12,-34.52",
+        label: [20.05, -34.52],
+        box: [19.05, -34.02, 21.25, -34.98],
+        marks: [[20.00,-34.83,"厄加勒斯角"],[20.42,-34.45,"德胡普"],[20.04,-34.53,"布雷達斯多普"],[19.24,-34.42,"沃克灣"]]
+      },
+      LB: {
+        ring: "19.72,-33.72 20.55,-33.68 21.55,-33.72 22.55,-33.74 23.38,-33.78 23.48,-34.18 22.45,-34.26 21.35,-34.45 20.65,-34.32 19.88,-34.15",
+        label: [21.55, -34.00],
+        box: [19.65, -33.55, 23.58, -34.52],
+        marks: [[20.78,-33.92,"朗厄貝格 1,710 m"],[23.05,-34.04,"克尼斯納古林"],[22.45,-33.88,"奧特尼誇"],[22.15,-34.18,"莫塞爾灣"]]
+      },
+      KM: {
+        ring: "19.68,-33.22 20.65,-33.05 21.85,-32.98 23.15,-33.08 23.95,-33.22 23.85,-33.68 22.65,-33.72 21.45,-33.70 20.35,-33.68 19.72,-33.62",
+        label: [21.82, -33.38],
+        box: [19.60, -32.88, 24.08, -33.85],
+        marks: [[21.37,-33.40,"塞韋威克斯峰 2,325 m"],[22.05,-33.35,"斯瓦特貝格"],[22.20,-33.59,"奧茨胡恩"],[22.55,-33.41,"梅林斯波特"]]
+      },
+      SE: {
+        ring: "23.38,-33.32 24.25,-33.30 25.15,-33.42 25.68,-33.72 25.62,-34.15 24.75,-34.28 23.85,-34.12 23.35,-34.12 23.30,-33.72",
+        label: [24.48, -33.78],
+        box: [22.35, -33.35, 25.55, -34.30],
+        marks: [[24.78,-33.57,"雞冠峰 1,757 m"],[24.18,-33.64,"巴維安斯裂谷"],[23.90,-34.02,"斯托姆河口"],[23.39,-34.10,"羅伯格"]]
+      },
+      ECR: {
+        ring: "25.15,-33.38 25.85,-32.98 26.85,-32.78 27.68,-32.88 27.95,-33.25 27.15,-33.65 26.25,-33.85 25.55,-33.98 25.35,-33.65",
+        label: [26.42, -33.35],
+        box: [25.05, -32.60, 27.55, -34.12],
+        marks: [[25.65,-33.32,"祖爾貝格"],[25.75,-33.48,"阿多厚灌叢"],[27.14,-33.49,"大魚河口"],[26.53,-33.31,"馬坎達"]]
+      }
+    };
+    Object.values(REGION_GEO).forEach(g => { g.path = toSmoothPath(parseLonLat(g.ring), true); });
+
+    function renderRegionalFeatures(code, inv, clipId) {
+      const list = DATA.landGeo && DATA.landGeo[code];
+      if (!list) return { clipped: "", unclipped: "" };
+      const sw = v => (v * inv).toFixed(2);
+      const fs = v => (v * inv).toFixed(1);
+      const sel = state.activeFeatIdx;
+      const showLbl = state.showMapLabels;
+      let clipped = "", unclipped = "";
+
+      list.forEach((f, idx) => {
+        const isSel = sel === idx;
+        const dimOp = sel === null ? 1 : (isSel ? 1 : 0.36);
+        const num = idx + 1;
+        let anchor = [0, 0];
+        let geom = "";
+
+        if (f.t === "pt") {
+          anchor = proj(f.c[0], f.c[1]);
+          const [x, y] = anchor;
+          const r = 3.2 * inv;
+          geom = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 2.1).toFixed(1)}" fill="var(--accent)" fill-opacity="${isSel ? 0.32 : 0.16}" stroke="var(--accent)" stroke-width="${sw(isSel ? 1.4 : 0.8)}"/>` +
+                 `<polygon points="${x.toFixed(1)},${(y - r).toFixed(1)} ${(x + r).toFixed(1)},${y.toFixed(1)} ${x.toFixed(1)},${(y + r).toFixed(1)} ${(x - r).toFixed(1)},${y.toFixed(1)}" fill="var(--accent)" stroke="var(--bg)" stroke-width="${sw(0.8)}"/>`;
+        } else if (f.t === "line") {
+          const pts = f.c.map(p => proj(p[0], p[1]));
+          const d = toSmoothPath(pts, false);
+          anchor = pts[Math.floor(pts.length / 2)];
+          const col = f.k === "hydro" ? "#63b4c4" : "#e0b86b";
+          geom = `<path d="${d}" fill="none" stroke="var(--map-halo)" stroke-width="${sw(isSel ? 4.4 : 3.2)}" stroke-linecap="round" stroke-linejoin="round"/>` +
+                 `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw(isSel ? 2.4 : 1.5)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        } else if (f.t === "area") {
+          const pts = f.c.map(p => proj(p[0], p[1]));
+          const d = toSmoothPath(pts, true);
+          anchor = [
+            pts.reduce((s, p) => s + p[0], 0) / pts.length,
+            pts.reduce((s, p) => s + p[1], 0) / pts.length
+          ];
+          const col = f.clip === false ? "#63b4c4" : "var(--accent)";
+          const dash = `${(3.5 * inv).toFixed(1)} ${(2.5 * inv).toFixed(1)}`;
+          const poly = `<path d="${d}" fill="${col}" fill-opacity="${isSel ? 0.36 : 0.16}" stroke="${col}" stroke-width="${sw(isSel ? 1.8 : 1.0)}" stroke-dasharray="${dash}" stroke-linejoin="round"/>`;
+          if (f.clip === false) {
+            geom = poly;
+          } else {
+            clipped += `<g class="map-feat" data-fidx="${idx}" opacity="${dimOp}">${poly}</g>`;
+          }
+        }
+
+        const [ax, ay] = anchor;
+        const br = 5.4 * inv;
+        const pulse = isSel ? `<circle class="feat-pulse-ring" cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${(br * 1.5).toFixed(1)}" fill="none" stroke="var(--accent)" stroke-width="${sw(1.5)}"/>` : "";
+        const badge = `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${br.toFixed(1)}" fill="${isSel ? "var(--accent)" : "var(--bg)"}" stroke="${isSel ? "var(--bg)" : "var(--accent)"}" stroke-width="${sw(1.1)}"/>` +
+                      `<text x="${ax.toFixed(1)}" y="${(ay + 2.6 * inv).toFixed(1)}" text-anchor="middle" fill="${isSel ? "var(--bg)" : "var(--text)"}" font-size="${fs(7.6)}" font-weight="700" pointer-events="none">${num}</text>`;
+        const lbl = showLbl ? `<text class="map-feat-label" x="${(ax + (f.dx || 0) * inv).toFixed(1)}" y="${(ay + (f.dy || -8) * inv).toFixed(1)}" text-anchor="${f.a || "middle"}" fill="var(--text)" font-size="${fs(8.6)}" font-weight="600" stroke-width="${sw(2.6)}">${f.s}</text>` : "";
+
+        unclipped += `<g class="map-feat" data-fidx="${idx}" opacity="${dimOp}">${geom}${pulse}${badge}${lbl}</g>`;
+      });
+      return { clipped, unclipped };
+    }
+
+    function buildMapInner(layer, koppenFilter, opts) {
+      const o = opts || {};
+      const clipId = o.clipId || "cape-land-clip-main";
+      const k = o.zoomScale || 1;
+      const inv = 1 / Math.sqrt(k);
+      const sw = v => (v * inv).toFixed(2);
+      const fs = v => (v * inv).toFixed(1);
+
+      const defs = `<defs><clipPath id="${clipId}"><path d="${CAPE_LAND_PATH}"/></clipPath></defs>`;
+      const bath = `<path d="${BATHY_200}" fill="none" stroke="var(--map-bath)" stroke-width="${sw(18)}" stroke-linecap="round"/><path d="${BATHY_100}" fill="none" stroke="var(--map-bath)" stroke-width="${sw(10)}" stroke-linecap="round"/>`;
+      const land = `<path d="${CAPE_LAND_PATH}" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width="${sw(1.35)}" stroke-linejoin="round"/>`;
+      const [rx, ry] = proj(18.37, -33.81);
+      const islands = `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="${sw(2.2)}" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width="${sw(0.8)}"/>`;
+
+      let clipped = "";
+      if (layer === "topo") {
+        clipped += CONTOURS.map(c => c.paths.map(d => `<path d="${d}" fill="rgba(200,168,107,${(c.op * 0.45).toFixed(2)})" stroke="rgba(200,168,107,${c.op})" stroke-width="${sw(c.sw)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("")).join("");
+      } else if (layer === "geo") {
+        clipped += GEO_BELTS.map(g => `<path d="${g.d}" fill="${g.col}" fill-opacity="0.28" stroke="${g.col}" stroke-width="${sw(1.1)}" stroke-linejoin="round"/>`).join("");
+      }
+
+      clipped += RIVERS.map(d => `<path d="${d}" fill="none" stroke="rgba(120,178,205,0.50)" stroke-width="${sw(1.15)}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+
+      clipped += DATA.regions.map(r => {
+        const g = REGION_GEO[r.code];
+        const match = koppenFilter === "ALL" || r.koppen.includes(koppenFilter);
+        const active = (o.focusCode || state.activeReg) === r.code;
+        const fillOp = o.focusCode ? (active ? 0.36 : 0.08) : (active ? 0.48 : (match ? 0.26 : 0.05));
+        const strokeW = active ? sw(2.1) : sw(1.15);
+        return `<g class="map-region-shape" data-code="${r.code}" opacity="${match ? 1 : 0.32}">
+          <path d="${g.path}" fill="${r.color}" fill-opacity="${fillOp}" stroke="${r.color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>`;
+      }).join("");
+
+      const labels = DATA.regions.map(r => {
+        const g = REGION_GEO[r.code];
+        if (o.focusCode && o.focusCode !== r.code) return "";
+        const [lx, ly] = proj(g.label[0], g.label[1]);
+        const match = koppenFilter === "ALL" || r.koppen.includes(koppenFilter);
+        return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="var(--text)" opacity="${match ? 0.95 : 0.3}" font-size="${fs(o.focusCode ? 13 : 11.5)}" font-weight="700" pointer-events="none">${r.code}</text>`;
+      }).join("");
+
+      let marks = "";
+      let featClipped = "";
+      if (o.focusCode && DATA.landGeo && DATA.landGeo[o.focusCode]) {
+        const rf = renderRegionalFeatures(o.focusCode, inv, clipId);
+        featClipped = rf.clipped;
+        marks = rf.unclipped;
+      }
+
+      let ocean = "";
+      if (layer === "ocean" && !o.focusCode) {
+        const bCurve = toSmoothPath(parseLonLat("17.9,-34.7 17.5,-33.4 17.4,-32.0 17.45,-30.8"), false);
+        const aCurve = toSmoothPath(parseLonLat("28.1,-33.3 26.2,-34.3 23.4,-34.95 20.5,-35.15"), false);
+        ocean = `<path d="${bCurve}" fill="none" stroke="#62b4d8" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/><text x="26" y="210" fill="#62b4d8" font-size="11" font-weight="700">本吉拉寒流 ↑</text><path d="${aCurve}" fill="none" stroke="#e08456" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/><text x="540" y="432" fill="#e08456" font-size="11" font-weight="700">← 厄加勒斯暖流</text>`;
+      }
+
+      return `${defs}${bath}${land}${islands}<g clip-path="url(#${clipId})">${clipped}${featClipped}</g>${ocean}${labels}${marks}`;
+    }
+
+    function getRegionSubBox(code) {
+      const b = REGION_GEO[code].box;
+      const [x1, y1] = proj(b[0], b[1]);
+      const [x2, y2] = proj(b[2], b[3]);
+      const w = x2 - x1, h = y2 - y1;
+      return { vb: `${x1.toFixed(1)} ${y1.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`, k: 920 / Math.max(120, w) };
+    }
+
+    function renderMainMap() {
+      const svg = document.getElementById("main-map");
+      if (!svg) return;
+      svg.innerHTML = buildMapInner(state.mapLayer, state.koppen, { clipId: "cape-land-clip-main", zoomScale: 1 });
+    }
+
+    try {
+      renderMainMap();
+      document.getElementById("map-layer-tabs").addEventListener("click", e => {
+        const btn = e.target.closest("[data-layer]");
+        if (!btn) return;
+        state.mapLayer = btn.dataset.layer;
+        document.querySelectorAll("#map-layer-tabs .pill-btn").forEach(b => b.classList.toggle("is-on", b === btn));
+        renderMainMap();
+      });
+      document.getElementById("main-map").addEventListener("click", e => {
+        const g = e.target.closest(".map-region-shape[data-code]");
+        if (!g) return;
+        selectRegion(g.dataset.code, true);
+      });
+    } catch (e) { console.error(e); }
+
+    /* 3. Köppen Climate Legend */
+    try {
+      const strip = document.getElementById("koppen-strip");
+      const box = document.getElementById("koppen-box");
+      strip.innerHTML = DATA.koppen.map(k => `<button type="button" class="pill-btn ${k.code === "ALL" ? "is-on" : ""}" data-k="${k.code}">${k.name}</button>`).join("");
+      const updateKoppen = code => {
+        state.koppen = code;
+        const k = DATA.koppen.find(x => x.code === code) || DATA.koppen[0];
+        box.innerHTML = `<strong>${k.name}：</strong>${k.desc}`;
+        strip.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("is-on", b.dataset.k === code));
+        renderMainMap();
+      };
+      updateKoppen("ALL");
+      strip.addEventListener("click", e => {
+        const b = e.target.closest("[data-k]");
+        if (b) updateKoppen(b.dataset.k);
+      });
+    } catch (e) { console.error(e); }
+
+    /* 4. Offline Mineral SVG Fallback & Photo Pool Builder */
+    function makeSvgFallback(cols3, variant) {
+      const cA = `rgb(${cols3[0].map(v => Math.round(v * 255)).join(",")})`;
+      const cB = `rgb(${cols3[1].map(v => Math.round(v * 255)).join(",")})`;
+      const cC = `rgb(${cols3[2].map(v => Math.round(v * 255)).join(",")})`;
+      const gX = variant ? 72 : 30;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 258" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g" cx="${gX}%" cy="28%" r="86%"><stop offset="0%" stop-color="${cA}" stop-opacity="0.72"/><stop offset="52%" stop-color="${cB}" stop-opacity="0.42"/><stop offset="100%" stop-color="${cC}" stop-opacity="0.18"/></radialGradient></defs><rect width="310" height="258" fill="#151815"/><rect width="310" height="258" fill="url(#g)"/><path d="M155 210 C155 150 120 110 85 88 C115 125 135 150 155 162 C175 150 195 125 225 88 C190 110 155 150 155 210 Z" fill="${cB}" fill-opacity="0.22" stroke="${cA}" stroke-opacity="0.42"/></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    try {
+      DATA.regions.forEach(reg => {
+        const parse = (arr, kind) => arr.map((line, i) => {
+          const [zh, sub, alt, query, note, localName = "", ethno = ""] = line.split("|");
+          const id = `${kind[0].toUpperCase()}-${reg.code}-${i}`;
+          itemsMap.set(id, { id, kind, regCode: reg.code, regName: reg.nameZh, zh, sub, alt, query: query || sub, note, localName, ethno, cols3: reg.cols3 });
+          poolsMap.set(id, { idx: 0, seq: 0, fetched: false, urls: [makeSvgFallback(reg.cols3, 0), makeSvgFallback(reg.cols3, 1)], broken: new Set() });
+          return id;
+        });
+        reg._landIds = parse(DATA.landscapes[reg.code], "land");
+        reg._plantIds = parse(DATA.plants[reg.code], "plant");
+      });
+    } catch (e) { console.error(e); }
+
+    /* 5. Single Shared WebGL 1 v14.5 Mineral Star-Mist Engine */
+    const VS_SRC = `attribute vec2 a_pos; void main(){ gl_Position = vec4(a_pos,0.0,1.0); }`;
+    const FS_SRC = `
+      precision highp float;
+      uniform vec2 u_res, u_cssSize, u_pulseOrigin;
+      uniform float u_worldX, u_starTime, u_maskTime, u_scroll, u_starAlpha, u_pulseAge;
+      uniform vec3 u_bgColor, u_c0, u_c1, u_c2;
+      float ss(float e0, float e1, float x){ float t=clamp((x-e0)/(e1-e0),0.0,1.0); return t*t*t*(t*(t*6.0-15.0)+10.0); }
+      float sdStar(vec2 p, float r, float pe){ vec2 a=max(abs(p),vec2(1e-5)); return pow(pow(a.x,pe)+pow(a.y,pe),1.0/pe)-r; }
+      vec3 sample3(float u){
+        float s=fract(u)*3.0;
+        if(s<1.0) return mix(u_c0,u_c1,ss(0.0,1.0,s));
+        if(s<2.0) return mix(u_c1,u_c2,ss(0.0,1.0,s-1.0));
+        return mix(u_c2,u_c0,ss(0.0,1.0,s-2.0));
+      }
+      void main(){
+        vec2 px = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y) * (u_cssSize / u_res);
+        vec2 uv = px / max(u_cssSize, vec2(1.0));
+        float gx = u_worldX + px.x;
+        float curveY = u_cssSize.y * 0.60 + sin(gx*0.0108 + u_starTime*0.34 + u_scroll*0.0022)*(u_cssSize.y*0.056) + sin(gx*0.0056 - u_starTime*0.22)*(u_cssSize.y*0.028);
+        float veilA = max(ss(curveY-24.0, curveY+34.0, px.y), smoothstep(224.0, 250.0, px.y));
+
+        vec2 amb = vec2(sin(px.y*0.015+u_starTime*0.62)*2.4+cos(gx*0.0062-u_starTime*0.36)*1.5, cos(gx*0.0082-u_starTime*0.48)*2.6+sin(px.y*0.012+u_starTime*0.38)*1.4);
+        vec2 aspect = vec2(u_cssSize.x/max(u_cssSize.y,1.0), 1.0);
+        vec2 delta = (uv - u_pulseOrigin)*aspect;
+        float dist = length(delta)+1e-4;
+        vec2 rad = delta/dist, tanD = vec2(-rad.y, rad.x);
+        float pAct = step(0.0, u_pulseAge)*step(u_pulseAge, 3.4);
+        float wf = dist - u_pulseAge*0.58;
+        float env = exp(-wf*wf*18.0);
+        float dec = exp(-u_pulseAge*1.9);
+        vec2 pWarp = (-rad*env*sin(wf*11.0)*dec*0.018*u_cssSize.y + tanD*env*cos(wf*9.0)*dec*0.005*u_cssSize.y)*pAct;
+        float pRing = env*dec*pAct;
+
+        vec2 wPx = px + amb + pWarp;
+        float c = 0.70710678;
+        vec2 grid = (mat2(c,-c,c,c)*wPx) / 4.5;
+        vec2 cell = mat2(c,c,-c,c)*(fract(grid)-0.5);
+
+        float topF = ss(curveY-26.0, curveY+26.0, px.y);
+        float botF = mix(1.0, 0.32, ss(curveY+36.0, u_cssSize.y, px.y));
+        float rim = exp(-pow((px.y-(curveY+12.0))/54.0, 2.0));
+        float f1 = sin(gx*0.0046+px.y*0.0034-u_starTime*0.58);
+        float f2 = sin(gx*0.0074-px.y*0.0052+u_starTime*0.40)*0.55;
+        float f3 = cos(gx*0.0038+px.y*0.0068-u_starTime*0.28)*0.32;
+        float wE = clamp(((f1+f2+f3)/1.87)*0.5+0.5, 0.0, 1.0);
+        float en = clamp(wE*0.85 + rim*0.22 + pRing*0.18, 0.0, 1.0);
+
+        float wb = sin(gx*0.0024-px.y*0.0032+u_maskTime*0.34)*1.15 + cos(gx*0.0016+px.y*0.0040-u_maskTime*0.26)*0.72;
+        float sw1 = 0.5+0.5*sin(gx*0.0052+px.y*0.0038-u_maskTime*0.92+wb);
+        float cl2 = 0.5+0.5*(sin(gx*0.0034-px.y*0.0048+u_maskTime*0.58)*0.62 + cos(gx*0.0062+px.y*0.0022+u_maskTime*0.42)*0.38);
+        float br = 0.5+0.5*sin(u_maskTime*0.52+gx*0.0008);
+        float vOpen = max(ss(0.22, 0.80, sw1*0.56+cl2*0.30+br*0.14), clamp(pRing*0.55,0.0,1.0));
+        float vFac = mix(1.0, mix(0.04, 1.0, vOpen), 0.94);
+
+        float bR = clamp(mix(0.14, 0.48, smoothstep(0.06,0.92,en)) + pRing*0.085, 0.14, 0.58) * mix(0.58,1.0,topF) * mix(0.66,1.04,vFac);
+        float d = sdStar(cell, bR, mix(0.94, 0.64, clamp(en*0.92+pRing*0.25,0.0,1.0)));
+        float sMask = 1.0 - smoothstep(-0.28, 0.28, d);
+
+        vec3 sCol = sample3(gx*0.0011 + px.y*0.0015 + u_starTime*0.065 + wE*0.24);
+        float luma = dot(sCol, vec3(0.2126,0.7152,0.0722));
+        sCol = mix(mix(vec3(luma), sCol, 0.95), vec3(0.96,0.95,0.92), clamp(pRing*0.12,0.0,0.12));
+
+        float sA = clamp(sMask * topF * botF * (u_starAlpha + pRing*0.16) * mix(0.52,1.0,clamp(en+rim*0.32,0.0,1.0)) * vFac, 0.0, 1.0);
+        float vA = clamp(veilA, 0.0, 1.0);
+        float outA = sA + vA*(1.0-sA);
+        vec3 outRGB = (sCol*sA + u_bgColor*vA*(1.0-sA)) / max(outA, 0.0001);
+        gl_FragColor = vec4(outRGB*outA, outA);
+      }
+    `;
+
+    const glEng = { cv: document.createElement("canvas"), gl: null, u: {}, ready: false };
+    function initGL() {
+      try {
+        const gl = glEng.cv.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true, depth: false, stencil: false });
+        if (!gl) return;
+        const comp = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; };
+        const vs = comp(gl.VERTEX_SHADER, VS_SRC), fs = comp(gl.FRAGMENT_SHADER, FS_SRC);
+        if (!vs || !fs) return;
+        const pr = gl.createProgram();
+        gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+        gl.useProgram(pr);
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(pr, "a_pos");
+        gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.clearColor(0,0,0,0);
+        ["u_res","u_cssSize","u_worldX","u_starTime","u_maskTime","u_scroll","u_starAlpha","u_pulseOrigin","u_pulseAge","u_bgColor","u_c0","u_c1","u_c2"].forEach(n => { glEng.u[n] = gl.getUniformLocation(pr, n); });
+        glEng.gl = gl; glEng.ready = true;
+      } catch (e) { console.error(e); }
+    }
+    glEng.cv.addEventListener("webglcontextlost", e => { e.preventDefault(); glEng.ready = false; });
+    glEng.cv.addEventListener("webglcontextrestored", () => { initGL(); state.dirty = true; });
+    initGL();
+
+    function drawFallback2D(entry, worldX, cols3, bgHex, alpha) {
+      const { ctx, w, h, dpr } = entry;
+      if (!ctx) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = bgHex;
+      ctx.beginPath(); ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 12) ctx.lineTo(x, h * 0.60 + Math.sin((worldX + x) * 0.011 + state.starTime * 0.34) * 18);
+      ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = `rgba(${cols3[0].map(v => Math.round(v*255)).join(",")},${(alpha*0.55).toFixed(2)})`;
+      ctx.beginPath();
+      for (let y = h * 0.56, r = 0; y <= h; y += 4.5, r++) {
+        for (let x = (r & 1) ? 2.25 : 0; x <= w; x += 4.5) {
+          const s = 1.1; ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); ctx.closePath();
+        }
+      }
+      ctx.fill();
+    }
+
+    /* 6. Lazy Photo Fetcher (Concurrency Cap 4) & 2x Clone Swap Sync */
+    function runQueue() {
+      while (activeFetches < 4 && fetchQueue.length) {
+        const id = fetchQueue.shift();
+        const it = itemsMap.get(id), pool = poolsMap.get(id);
+        if (!it || !pool || pool.fetched) continue;
+        pool.fetched = true;
+        activeFetches++;
+        fetchItemPhotos(it, pool).finally(() => { activeFetches--; runQueue(); });
+      }
+    }
+    async function fetchItemPhotos(it, pool) {
+      const urls = [];
+      try {
+        if (it.kind === "plant") {
+          const q = encodeURIComponent(it.query);
+          const r1 = await fetch(`https://api.inaturalist.org/v1/observations?taxon_name=${q}&quality_grade=research&term_id=12&term_value_id=13&photos=true&per_page=8&order_by=votes`);
+          if (r1.ok) {
+            const j = await r1.json();
+            ((j && j.results) || []).forEach(o => { const u = o.photos && o.photos[0] && o.photos[0].url; if (u) urls.push(u.replace(/\/(square|medium|small)\./, "/large.")); });
+          }
+          if (urls.length < 2) {
+            const r2 = await fetch(`https://api.inaturalist.org/v1/observations?taxon_name=${q}&quality_grade=research&photos=true&per_page=6&order_by=votes`);
+            if (r2.ok) {
+              const j = await r2.json();
+              ((j && j.results) || []).forEach(o => { const u = o.photos && o.photos[0] && o.photos[0].url; if (u) urls.push(u.replace(/\/(square|medium|small)\./, "/large.")); });
+            }
+          }
+        }
+        const wp = await fetch(`https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(it.query)}&prop=pageimages&pithumbsize=1200&redirects=1&format=json&origin=*`);
+        if (wp.ok) {
+          const j = await wp.json();
+          Object.values((j && j.query && j.query.pages) || {}).forEach(p => { if (p.thumbnail && p.thumbnail.source) urls.push(p.thumbnail.source); });
+        }
+        if (urls.length < 3) {
+          const cm = await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(it.query)}&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*`);
+          if (cm.ok) {
+            const j = await cm.json();
+            Object.values((j && j.query && j.query.pages) || {}).forEach(p => { const info = p.imageinfo && p.imageinfo[0]; const u = info && (info.thumburl || info.url); if (u && !/\.svg(\?|$)/i.test(u)) urls.push(u); });
+          }
+        }
+      } catch (e) {}
+      const clean = urls.filter(u => /^https?:\/\//.test(u) && !pool.urls.includes(u) && !pool.broken.has(u));
+      if (clean.length) {
+        const svgIdx = pool.urls.findIndex(u => u.startsWith("data:"));
+        pool.urls.splice(svgIdx >= 0 ? svgIdx : pool.urls.length, 0, ...clean);
+        const cur = pool.urls.filter(u => !pool.broken.has(u))[pool.idx];
+        if (!cur || cur.startsWith("data:")) { pool.idx = 0; syncCardPhoto(it.id, false); }
+        else updateSwapLabel(it.id);
+      }
+    }
+    function updateSwapLabel(id) {
+      const pool = poolsMap.get(id); if (!pool) return;
+      const valid = pool.urls.filter(u => !pool.broken.has(u));
+      const lbl = `換照 ${pool.idx + 1}/${valid.length}`;
+      document.querySelectorAll(`.card[data-id="${id}"] .btn-swap`).forEach(b => { b.textContent = lbl; });
+    }
+    function syncCardPhoto(id, announce) {
+      const it = itemsMap.get(id), pool = poolsMap.get(id);
+      if (!it || !pool) return;
+      const valid = pool.urls.filter(u => !pool.broken.has(u));
+      if (!valid.length) return;
+      pool.idx = ((pool.idx % valid.length) + valid.length) % valid.length;
+      const target = valid[pool.idx], seq = ++pool.seq;
+      updateSwapLabel(id);
+      let failedOnce = false;
+      document.querySelectorAll(`.card[data-id="${id}"] img.card-photo`).forEach(img => {
+        img.dataset.seq = String(seq);
+        img.classList.remove("is-loaded");
+        img.onload = () => { if (img.dataset.seq === String(seq)) img.classList.add("is-loaded"); };
+        img.onerror = () => {
+          if (img.dataset.seq !== String(seq) || target.startsWith("data:") || failedOnce) return;
+          failedOnce = true; pool.broken.add(target); syncCardPhoto(id, false);
+        };
+        img.src = target;
+      });
+      if (announce) showToast(`已切換 ${it.zh}・第 ${pool.idx + 1}/${valid.length} 張`);
+    }
+
+    /* 7. Simulated Elevation Profile & Climate Chart Builders */
+    function buildClimateSVG(reg) {
+      const maxR = Math.max(...reg.rain, 100);
+      const bars = reg.rain.map((r, i) => {
+        const x = 28 + i * 38, h = (r / maxR) * 74, y = 96 - h;
+        return `<rect x="${x}" y="${y.toFixed(1)}" width="22" height="${h.toFixed(1)}" rx="4" fill="var(--accent)" fill-opacity="0.55"/><text x="${x + 11}" y="112" text-anchor="middle" fill="var(--subtle)" font-size="10">${i + 1}</text>`;
+      }).join("");
+      const tPts = reg.temp.map((t, i) => `${28 + i * 38 + 11},${(96 - ((t - 5) / 22) * 70).toFixed(1)}`).join(" ");
+      return `<svg class="climate-svg" viewBox="0 0 490 120"><polyline points="${tPts}" fill="none" stroke="var(--sage)" stroke-width="2"/>${bars}</svg>`;
+    }
+
+    function calcHyps(reg, elev) {
+      let act = reg.hyps[0], cum = 0;
+      for (const h of reg.hyps) {
+        if (elev >= h.lo && elev <= h.hi) act = h;
+        if (elev >= h.hi) cum += h.p;
+        else if (elev > h.lo) cum += Math.round(h.p * ((elev - h.lo) / Math.max(1, h.hi - h.lo)));
+      }
+      return { act, cum: Math.min(100, Math.max(0, cum)) };
+    }
+
+    function renderProfileSVG(reg, elev) {
+      const W = 430, H = 152, topP = 18;
+      const toY = e => topP + (1 - (e - reg.minE) / Math.max(1, reg.maxE - reg.minE)) * (H - topP);
+      const poly = reg.pts.map(p => `${(12 + p[0] * (W - 24)).toFixed(1)},${toY(p[1]).toFixed(1)}`).join(" ");
+      const area = `12,${H} ${poly} ${W - 12},${H}`;
+      const scanY = toY(elev);
+      const labels = reg.pts.filter(p => p[2]).map(p => {
+        const x = 12 + p[0] * (W - 24), y = toY(p[1]) - 6;
+        return `<text x="${x.toFixed(1)}" y="${Math.max(12, y).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="10">${p[2]}</text>`;
+      }).join("");
+      const cloud = reg.cloud ? `<ellipse cx="112" cy="${(toY(1086) - 8).toFixed(1)}" rx="46" ry="7" fill="var(--text)" fill-opacity="0.22"/><text x="112" y="${(toY(1086) - 18).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-size="9.5">桌布雲</text>` : "";
+      const hy = calcHyps(reg, elev);
+      const bars = reg.hyps.map(h => {
+        const y1 = toY(h.hi), y2 = toY(h.lo), bh = Math.max(6, y2 - y1 - 3), bw = (h.p / 80) * 110;
+        const isAct = h === hy.act;
+        return `<rect x="448" y="${(y1 + 1.5).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${isAct ? "var(--accent)" : "var(--subtle)"}" fill-opacity="${isAct ? 0.9 : 0.35}"/><text x="${(452 + bw).toFixed(1)}" y="${((y1 + y2) / 2 + 3.5).toFixed(1)}" fill="${isAct ? "var(--accent)" : "var(--subtle)"}" font-size="10">${h.p}%</text>`;
+      }).join("");
+      return `
+        <polygon points="${area}" fill="${reg.color}" fill-opacity="0.26"/>
+        <polyline points="${poly}" fill="none" stroke="${reg.color}" stroke-width="2"/>
+        ${cloud}${labels}
+        <line x1="10" y1="${scanY.toFixed(1)}" x2="${W - 8}" y2="${scanY.toFixed(1)}" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <line x1="442" y1="14" x2="442" y2="${H}" stroke="var(--border)" stroke-width="1"/>
+        <text x="448" y="12" fill="var(--subtle)" font-size="10">海拔面積佔比</text>
+        ${bars}
+      `;
+    }
+
+    /* 8. On-Demand Single-Region Mount & Teardown */
+    function teardownRails() {
+      while (activeRails.length) {
+        const r = activeRails.pop();
+        r.canvases.forEach(c => { c.cv.width = 1; c.cv.height = 1; });
+      }
+    }
+
+    function buildRail(vpId, trId, ids, dir, speed) {
+      const vp = document.getElementById(vpId), tr = document.getElementById(trId);
+      if (!vp || !tr) return;
+      let html = "";
+      for (let c = 0; c < 2; c++) {
+        ids.forEach(id => {
+          const it = itemsMap.get(id), pool = poolsMap.get(id);
+          const sub = it.kind === "plant" ? `<em class="taxon">${it.sub}</em>` : `<span class="num">${it.sub}</span>`;
+          html += `<article class="card" data-id="${id}">
+            <div class="card-backdrop"><img class="card-photo" alt="${it.zh}" decoding="async"/></div>
+            <canvas class="dot-canvas"></canvas>
+            <div class="card-pills">
+              <span class="pill-tag num">${it.alt}</span>
+              <button type="button" class="btn-swap" data-id="${id}" aria-label="切換 ${it.zh} 實照">換照 1/${pool.urls.length}</button>
+            </div>
+            <div class="card-body">
+              <div class="card-title">${it.zh}</div>
+              <div class="card-sub">${sub}</div>
+              <div class="card-footer"><span>${it.localName ? it.localName.split("·")[0].trim() : it.regCode}</span><span class="num">${it.regCode}</span></div>
+            </div>
+          </article>`;
+        });
+      }
+      tr.innerHTML = html;
+
+      const ctrl = { vp, tr, dir, speed, offset: 0, vel: 0, setW: ids.length * 296, drag: false, paused: false, idleUntil: 0, canvases: [] };
+      const measure = () => {
+        const cards = tr.querySelectorAll(".card");
+        if (cards.length >= ids.length * 2) {
+          const w = cards[ids.length].offsetLeft - cards[0].offsetLeft;
+          if (w > 100) ctrl.setW = w;
+        }
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        ctrl.canvases = Array.from(cards).map(cardEl => {
+          const cv = cardEl.querySelector(".dot-canvas");
+          const w = cardEl.clientWidth || 282, h = cardEl.clientHeight || 360;
+          return { cardEl, cv, ctx: cv.getContext("2d"), id: cardEl.dataset.id, w, h, dpr, pStart: -10, pOrigin: [0.5, 0.7] };
+        });
+        state.dirty = true;
+      };
+      measure();
+
+      ids.forEach(id => {
+        syncCardPhoto(id, false);
+        if (!poolsMap.get(id).fetched) fetchQueue.push(id);
+      });
+      runQueue();
+
+      let sx = 0, sy = 0, lx = 0, axis = null, dist = 0;
+      vp.addEventListener("pointerdown", e => {
+        if (e.target.closest(".btn-swap, button")) return;
+        ctrl.drag = true; ctrl.vel = 0; sx = lx = e.clientX; sy = e.clientY; axis = null; dist = 0;
+      });
+      vp.addEventListener("pointermove", e => {
+        if (!ctrl.drag) return;
+        const adx = Math.abs(e.clientX - sx), ady = Math.abs(e.clientY - sy);
+        dist = Math.max(dist, Math.hypot(adx, ady));
+        if (!axis && (adx > 6 || ady > 6)) axis = adx >= ady ? "x" : "y";
+        if (axis === "y") { ctrl.drag = false; return; }
+        if (axis === "x") { const dx = e.clientX - lx; ctrl.offset -= dx; ctrl.vel = -dx; lx = e.clientX; }
+      });
+      const endDrag = () => { if (ctrl.drag) ctrl.idleUntil = performance.now() + 2000; ctrl.drag = false; axis = null; };
+      vp.addEventListener("pointerup", endDrag);
+      vp.addEventListener("pointercancel", endDrag);
+      vp.addEventListener("pointerenter", () => { ctrl.paused = true; });
+      vp.addEventListener("pointerleave", () => { ctrl.paused = false; endDrag(); });
+
+      vp.addEventListener("click", e => {
+        const swap = e.target.closest(".btn-swap");
+        if (swap) {
+          e.preventDefault(); e.stopPropagation();
+          const id = swap.dataset.id, pool = poolsMap.get(id);
+          if (!pool) return;
+          ctrl.idleUntil = performance.now() + 2500; ctrl.vel = 0;
+          pool.idx++;
+          syncCardPhoto(id, true);
+          return;
+        }
+        if (dist > 5) return;
+        const cardEl = e.target.closest(".card");
+        if (!cardEl) return;
+        const entry = ctrl.canvases.find(c => c.cardEl === cardEl);
+        if (entry) {
+          const r = cardEl.getBoundingClientRect();
+          entry.pOrigin = [Math.max(0.05, Math.min(0.95, (e.clientX - r.left) / r.width)), Math.max(0.05, Math.min(0.95, (e.clientY - r.top) / r.height))];
+          entry.pStart = performance.now() * 0.001;
+          state.dirty = true;
+        }
+        openModal(cardEl.dataset.id);
+      });
+
+      activeRails.push(ctrl);
+    }
+
+    function selectRegion(code, scroll) {
+      const stage = document.getElementById("region-stage");
+      if (state.activeReg === code) {
+        state.activeReg = null;
+        teardownRails();
+        stage.innerHTML = `<div class="container"><div class="stage-empty"><strong>請點選上方任一分區按鈕或地圖輪廓</strong>系統將即時展開該區之地形剖面、海拔面積佔比、氣候對比、地域人文及三十張實照卡片。</div></div>`;
+        updateDeckUI(); renderMainMap();
+        return;
+      }
+      const idx = DATA.regions.findIndex(r => r.code === code);
+      if (idx < 0) return;
+      state.activeReg = code;
+      state.activeFeatIdx = null;
+      teardownRails();
+      const reg = DATA.regions[idx];
+      const prev = DATA.regions[(idx + DATA.regions.length - 1) % DATA.regions.length];
+      const next = DATA.regions[(idx + 1) % DATA.regions.length];
+      const initE = Math.round((reg.minE + reg.maxE) * 0.48);
+      const hy = calcHyps(reg, initE);
+      const band = reg.bands.find(b => initE >= b.lo && initE <= b.hi) || reg.bands[0];
+      const kBadges = reg.koppen.map(c => {
+        const k = DATA.koppen.find(x => x.code === c);
+        return `<span class="k-badge">${k ? k.name : c}</span>`;
+      }).join("");
+      const subMap = getRegionSubBox(reg.code);
+      const geoList = (DATA.landGeo && DATA.landGeo[reg.code]) || [];
+      const chipsHtml = reg._landIds.map((lid, i) => {
+        const it = itemsMap.get(lid);
+        const f = geoList[i] || { t: "pt", s: it.zh };
+        const ico = f.t === "pt" ? "◆" : (f.t === "line" ? "〰" : "⬚");
+        return `<button type="button" class="loc-chip" data-fidx="${i}"><span class="num">${i + 1}</span><span class="g-ico">${ico}</span><span>${f.s}</span></button>`;
+      }).join("");
+
+      stage.innerHTML = `<section class="region-chapter">
+        <div class="container">
+          <header class="chapter-head-row">
+            <div>
+              <div class="chapter-code">${reg.idx} · ${reg.code} · 最高海拔 <span class="num">${reg.maxE.toLocaleString()} m</span> · ${reg.area} · ${reg.endemics}</div>
+              <h2 class="chapter-title">${reg.nameZh}</h2>
+              <div class="chapter-sub">${reg.nameEn} · ${reg.tag}</div>
+              <div class="chapter-badges">${kBadges}</div>
+            </div>
+            <button type="button" class="btn-collapse" id="btn-collapse-reg">收合此區 ×</button>
+          </header>
+
+          <div class="chapter-grid">
+            <div class="geo-col">
+              <div class="panel">
+                <div class="submap-wrap">
+                  <svg class="submap-svg" id="submap-svg" viewBox="${subMap.vb}">${buildMapInner("topo", "ALL", { clipId: "cape-land-clip-sub", zoomScale: subMap.k, focusCode: reg.code })}</svg>
+                  <div class="submap-overlay-top">
+                    <span class="submap-legend">◆ 點位 &nbsp;〰 河谷山脊 &nbsp;⬚ 地理範圍</span>
+                    <button type="button" class="submap-toggle ${state.showMapLabels ? "is-on" : ""}" id="btn-map-labels">地名標註</button>
+                  </div>
+                  <div class="submap-callout" id="submap-callout">
+                    <div class="submap-callout-info" id="submap-callout-info"></div>
+                    <button type="button" class="submap-callout-btn" id="btn-callout-modal">查看筆記</button>
+                  </div>
+                </div>
+                <div class="locator-strip" id="locator-strip">${chipsHtml}</div>
+                <div class="submap-meta"><span>主導基岩：${reg.rockSum}</span><span class="num">${reg.koppen.join(" · ")}</span></div>
+              </div>
+              <div class="panel panel-pad">
+                <div class="panel-label"><span>月均降雨與氣溫節律</span><span class="meta num">年雨量約 ${reg.rain.reduce((a, b) => a + b, 0)} mm</span></div>
+                ${buildClimateSVG(reg)}
+                <div class="climate-contrast"><strong>鄰區氣候對比：</strong>${reg.contrast}</div>
+              </div>
+            </div>
+
+            <div class="geo-col">
+              <div class="panel panel-pad">
+                <div class="panel-label"><span>互動海拔剖面檢索</span><span class="meta num">${reg.minE} – ${reg.maxE.toLocaleString()} m</span></div>
+                <svg class="profile-svg" id="psvg" viewBox="0 0 600 165">${renderProfileSVG(reg, initE)}</svg>
+                <div class="profile-metrics" id="pmet">
+                  <span>此海拔帶佔全區約 <strong class="num">${(hy.act.p / 10).toFixed(1)} 成（${hy.act.p}%）</strong></span>
+                  <span>全區約 <strong class="num">${(hy.cum / 10).toFixed(1)} 成（${hy.cum}%）</strong> 位於此海拔以下</span>
+                </div>
+                <div class="transect-slider-wrap">
+                  <input type="range" class="transect-slider" id="pslider" min="${reg.minE}" max="${reg.maxE}" value="${initE}" aria-label="海拔高度滑桿"/>
+                  <div class="transect-readout num" id="pread">${initE.toLocaleString()} m</div>
+                </div>
+                <div class="transect-grid" id="pgrid">
+                  <div><span class="t-key">海拔帶</span><span class="t-val">${band.b}</span></div>
+                  <div><span class="t-key">基岩與土壤</span><span class="t-val">${band.r}</span></div>
+                  <div><span class="t-key">年降水量</span><span class="t-val num">${band.rn}</span></div>
+                  <div><span class="t-key">植被群系</span><span class="t-val">${band.v}</span></div>
+                  <div style="grid-column:1/-1;"><span class="t-key">指標類群</span><span class="t-val">${band.t}</span></div>
+                </div>
+                <div class="profile-disclaimer">地形剖面與面積佔比為地貌模擬估計</div>
+              </div>
+              <article class="panel panel-pad monograph-prose">
+                <h3>地理氣候與植物相特色</h3>
+                ${reg.prose.map(p => `<p>${p}</p>`).join("")}
+              </article>
+              <article class="panel panel-pad monograph-prose">
+                <h3>地域人文與歷史脈絡</h3>
+                <p>${reg.culture}</p>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="rail-block">
+          <div class="rail-band-head">
+            <h3 class="rail-band-title">山川、水文與微氣候</h3>
+            <div class="rail-arrows">
+              <button type="button" class="arrow-btn" data-ri="0" data-st="-1" aria-label="向左">‹</button>
+              <button type="button" class="arrow-btn" data-ri="0" data-st="1" aria-label="向右">›</button>
+            </div>
+          </div>
+          <div class="rail-viewport" id="vp-L"><div class="rail-track" id="tr-L"></div></div>
+        </div>
+
+        <div class="rail-block">
+          <div class="rail-band-head">
+            <h3 class="rail-band-title">代表植物</h3>
+            <div class="rail-arrows">
+              <button type="button" class="arrow-btn" data-ri="1" data-st="-1" aria-label="向左">‹</button>
+              <button type="button" class="arrow-btn" data-ri="1" data-st="1" aria-label="向右">›</button>
+            </div>
+          </div>
+          <div class="rail-viewport" id="vp-P"><div class="rail-track" id="tr-P"></div></div>
+        </div>
+
+        <div class="container">
+          <div class="chapter-nav-bar">
+            <button type="button" class="chapter-nav-btn" data-nav="${prev.code}">← 上一分區：${prev.code} ${prev.shortZh}</button>
+            <button type="button" class="chapter-nav-btn" id="btn-back-deck">回到分區選單</button>
+            <button type="button" class="chapter-nav-btn" data-nav="${next.code}">下一分區：${next.code} ${next.shortZh} →</button>
+          </div>
+        </div>
+      </section>`;
+
+      updateDeckUI(); renderMainMap();
+
+      const updateElev = val => {
+        const eVal = Math.max(reg.minE, Math.min(reg.maxE, Math.round(val)));
+        document.getElementById("pslider").value = eVal;
+        document.getElementById("pread").textContent = `${eVal.toLocaleString()} m`;
+        document.getElementById("psvg").innerHTML = renderProfileSVG(reg, eVal);
+        const h2 = calcHyps(reg, eVal);
+        document.getElementById("pmet").innerHTML = `<span>此海拔帶佔全區約 <strong class="num">${(h2.act.p / 10).toFixed(1)} 成（${h2.act.p}%）</strong></span><span>全區約 <strong class="num">${(h2.cum / 10).toFixed(1)} 成（${h2.cum}%）</strong> 位於此海拔以下</span>`;
+        const b2 = reg.bands.find(b => eVal >= b.lo && eVal <= b.hi) || reg.bands[0];
+        document.getElementById("pgrid").innerHTML = `<div><span class="t-key">海拔帶</span><span class="t-val">${b2.b}</span></div><div><span class="t-key">基岩與土壤</span><span class="t-val">${b2.r}</span></div><div><span class="t-key">年降水量</span><span class="t-val num">${b2.rn}</span></div><div><span class="t-key">植被群系</span><span class="t-val">${b2.v}</span></div><div style="grid-column:1/-1;"><span class="t-key">指標類群</span><span class="t-val">${b2.t}</span></div>`;
+      };
+      document.getElementById("pslider").addEventListener("input", e => updateElev(Number(e.target.value)));
+      const psvg = document.getElementById("psvg");
+      let pDrag = false;
+      const pickY = e => {
+        const r = psvg.getBoundingClientRect();
+        const frac = 1 - Math.max(0, Math.min(1, (e.clientY - r.top - r.height * 0.1) / (r.height * 0.82)));
+        updateElev(reg.minE + frac * (reg.maxE - reg.minE));
+      };
+      psvg.addEventListener("pointerdown", e => { pDrag = true; pickY(e); });
+      psvg.addEventListener("pointermove", e => { if (pDrag) pickY(e); });
+      window.addEventListener("pointerup", () => { pDrag = false; });
+
+      document.getElementById("btn-collapse-reg").addEventListener("click", () => selectRegion(reg.code, false));
+      document.getElementById("btn-back-deck").addEventListener("click", () => document.getElementById("selector-section").scrollIntoView({ behavior: "smooth" }));
+
+      const refreshSubMap = () => {
+        const s = document.getElementById("submap-svg");
+        if (s) s.innerHTML = buildMapInner("topo", "ALL", { clipId: "cape-land-clip-sub", zoomScale: subMap.k, focusCode: reg.code });
+        document.querySelectorAll("#locator-strip .loc-chip").forEach(ch => {
+          ch.classList.toggle("is-on", Number(ch.dataset.fidx) === state.activeFeatIdx);
+        });
+        const co = document.getElementById("submap-callout");
+        const coInfo = document.getElementById("submap-callout-info");
+        if (state.activeFeatIdx !== null && reg._landIds[state.activeFeatIdx]) {
+          const it = itemsMap.get(reg._landIds[state.activeFeatIdx]);
+          coInfo.innerHTML = `<strong class="num">${state.activeFeatIdx + 1}.</strong> <strong>${it.zh}</strong>${it.localName ? ` · ${it.localName.split("·")[0].trim()}` : ""} · <span class="num">${it.alt}</span>`;
+          co.classList.add("is-open");
+        } else if (co) {
+          co.classList.remove("is-open");
+        }
+      };
+      const selectFeat = fIdx => {
+        state.activeFeatIdx = state.activeFeatIdx === fIdx ? null : fIdx;
+        refreshSubMap();
+      };
+      document.getElementById("submap-svg").addEventListener("click", e => {
+        const g = e.target.closest(".map-feat[data-fidx]");
+        if (g) selectFeat(Number(g.dataset.fidx));
+      });
+      document.getElementById("locator-strip").addEventListener("click", e => {
+        const ch = e.target.closest(".loc-chip[data-fidx]");
+        if (ch) selectFeat(Number(ch.dataset.fidx));
+      });
+      document.getElementById("btn-map-labels").addEventListener("click", function () {
+        state.showMapLabels = !state.showMapLabels;
+        this.classList.toggle("is-on", state.showMapLabels);
+        refreshSubMap();
+      });
+      document.getElementById("btn-callout-modal").addEventListener("click", () => {
+        if (state.activeFeatIdx !== null && reg._landIds[state.activeFeatIdx]) {
+          openModal(reg._landIds[state.activeFeatIdx]);
+        }
+      });
+
+      stage.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => selectRegion(b.dataset.nav, true)));
+      stage.querySelectorAll(".arrow-btn").forEach(b => b.addEventListener("click", () => {
+        const r = activeRails[Number(b.dataset.ri)];
+        if (r) { r.vel += Number(b.dataset.st) * 28; r.idleUntil = performance.now() + 2000; }
+      }));
+
+      buildRail("vp-L", "tr-L", reg._landIds, 1, 16);
+      buildRail("vp-P", "tr-P", reg._plantIds, -1, 17);
+
+      if (scroll) stage.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    /* 9. Tactile 7-Region Selector Deck & Comparison Table */
+    function updateDeckUI() {
+      document.querySelectorAll("#region-deck .region-btn").forEach(btn => {
+        const on = btn.dataset.code === state.activeReg;
+        btn.classList.toggle("is-active", on);
+        btn.querySelector(".region-btn-hint").textContent = on ? "檢視中・再點收合" : "點選展開詳圖";
+      });
+    }
+
+    try {
+      const deck = document.getElementById("region-deck");
+      deck.innerHTML = DATA.regions.map(r => `
+        <button type="button" class="region-btn" data-code="${r.code}" style="--rc:${r.color};">
+          <div class="region-btn-main">
+            <div class="region-btn-meta num">${r.idx} · ${r.code} · ${r.maxE.toLocaleString()} m</div>
+            <div class="region-btn-name">${r.nameZh}</div>
+            <div class="region-btn-hint">點選展開詳圖</div>
+          </div>
+          <span class="region-btn-chev" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </button>
+      `).join("");
+      deck.addEventListener("click", e => {
+        const b = e.target.closest(".region-btn[data-code]");
+        if (b) selectRegion(b.dataset.code, true);
+      });
+
+      const tbody = document.getElementById("cmp-tbody");
+      tbody.innerHTML = DATA.regions.map(r => `
+        <tr data-code="${r.code}">
+          <td><strong>${r.code} ${r.nameZh}</strong></td>
+          <td class="num">${r.maxE.toLocaleString()} m</td>
+          <td>${r.koppen.join(" / ")}</td>
+          <td>${r.rockSum}</td>
+          <td>${r.rep}</td>
+        </tr>
+      `).join("");
+      tbody.addEventListener("click", e => {
+        const tr = e.target.closest("tr[data-code]");
+        if (tr) selectRegion(tr.dataset.code, true);
+      });
+    } catch (e) { console.error(e); }
+
+    /* 10. Card Detail Modal (No Image Source Credit Inside) */
+    const modal = document.getElementById("field-modal");
+    function openModal(id) {
+      const it = itemsMap.get(id); if (!it || !modal) return;
+      document.getElementById("modal-title").textContent = it.zh;
+      document.getElementById("modal-latin").innerHTML = it.kind === "plant" ? `<em class="taxon">${it.sub}</em>` : `<span class="num">${it.sub}</span>`;
+      document.getElementById("modal-region").textContent = `${it.regName} · ${it.kind === "plant" ? "代表植物" : "山川、水文與微氣候"}`;
+      let dl = "";
+      if (it.localName && it.localName.trim()) {
+        dl += `<div><dt>${it.kind === "plant" ? "本地名稱" : "本地稱謂"}</dt><dd>${it.localName}</dd></div>`;
+      }
+      dl += `<div><dt>海拔分佈</dt><dd class="num">${it.alt}</dd></div>`;
+      dl += `<div><dt>${it.kind === "plant" ? "生態筆記" : "地理與水文筆記"}</dt><dd>${it.note}</dd></div>`;
+      if (it.ethno && it.ethno.trim()) {
+        dl += `<div><dt>人文與民俗脈絡</dt><dd>${it.ethno}</dd></div>`;
+      }
+      document.getElementById("modal-dl").innerHTML = dl;
+      modal.classList.add("is-open");
+    }
+    try {
+      document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("is-open"));
+      modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("is-open"); });
+      window.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("is-open"); });
+    } catch (e) { console.error(e); }
+
+    /* 11. Master 60FPS Animation Loop with Viewport Culling & Offscreen 1x1 Release */
+    let lastT = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastT) * 0.001));
+      lastT = now;
+      state.starTime += dt * 1.75;
+      state.maskTime += dt * 2.1;
+
+      const realT = now * 0.001;
+      const vw = window.innerWidth || 390, vh = window.innerHeight || 844;
+      const isDark = state.theme === "dark";
+      const bgVec = isDark ? [21 / 255, 24 / 255, 21 / 255] : [1, 1, 1];
+      const bgHex = isDark ? "#151815" : "#ffffff";
+      const sAlpha = isDark ? 0.68 : 0.54;
+      const scrollY = window.scrollY || 0;
+
+      for (const r of activeRails) {
+        if (!r.drag) {
+          if (Math.abs(r.vel) > 0.12) { r.offset += r.vel; r.vel *= 0.93; }
+          else if (!r.paused && now > r.idleUntil) { r.offset += -r.dir * r.speed * dt; }
+        }
+        const wrapped = ((r.offset % r.setW) + r.setW) % r.setW;
+        r.tr.style.transform = `translate3d(${-wrapped.toFixed(2)}px,0,0)`;
+
+        for (const c of r.canvases) {
+          const rect = c.cardEl.getBoundingClientRect();
+          const vis = rect.right > -20 && rect.left < vw + 20 && rect.bottom > -20 && rect.top < vh + 20;
+          if (!vis) {
+            if (c.cv.width !== 1) { c.cv.width = 1; c.cv.height = 1; }
+            continue;
+          }
+          const tw = Math.round(c.w * c.dpr), th = Math.round(c.h * c.dpr);
+          if (c.cv.width !== tw || c.cv.height !== th) { c.cv.width = tw; c.cv.height = th; }
+          const it = itemsMap.get(c.id);
+          const pAge = realT - c.pStart;
+          if (glEng.ready) {
+            const gl = glEng.gl, u = glEng.u;
+            if (glEng.cv.width < tw || glEng.cv.height < th) {
+              glEng.cv.width = Math.max(glEng.cv.width, tw);
+              glEng.cv.height = Math.max(glEng.cv.height, th);
+            }
+            gl.viewport(0, 0, tw, th);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.uniform2f(u.u_res, tw, th);
+            gl.uniform2f(u.u_cssSize, c.w, c.h);
+            gl.uniform1f(u.u_worldX, rect.left);
+            gl.uniform1f(u.u_starTime, state.starTime);
+            gl.uniform1f(u.u_maskTime, state.maskTime);
+            gl.uniform1f(u.u_scroll, scrollY);
+            gl.uniform1f(u.u_starAlpha, sAlpha);
+            gl.uniform2f(u.u_pulseOrigin, c.pOrigin[0], c.pOrigin[1]);
+            gl.uniform1f(u.u_pulseAge, pAge >= 0 && pAge < 3.4 ? pAge : -1.0);
+            gl.uniform3fv(u.u_bgColor, bgVec);
+            gl.uniform3fv(u.u_c0, it.cols3[0]);
+            gl.uniform3fv(u.u_c1, it.cols3[1]);
+            gl.uniform3fv(u.u_c2, it.cols3[2]);
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            c.ctx.setTransform(1, 0, 0, 1, 0, 0);
+            c.ctx.clearRect(0, 0, tw, th);
+            c.ctx.drawImage(glEng.cv, 0, glEng.cv.height - th, tw, th, 0, 0, tw, th);
+          } else {
+            drawFallback2D(c, rect.left, it.cols3, bgHex, sAlpha);
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>
