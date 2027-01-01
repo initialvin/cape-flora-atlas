@@ -242,10 +242,50 @@
       .brand-mark { height: 22px; max-width: 96px; }
       .brand-title { font-size: 14.5px; padding-left: 8px; }
     }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      cursor: pointer;
+      height: 40px;
+      min-width: 50px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--accent);
+      font-family: var(--font-palatino);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, color 0.2s;
+    }
+    html[lang="en-GB"] .lang-btn {
+      font-family: var(--font-sans);
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+    .lang-btn:active { transform: scale(1.06); }
+    .lang-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    html[lang="en-GB"] {
+      --font-display: "Palatino Linotype", Palatino, "Book Antiqua", "EB Garamond", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    html[lang="en-GB"] .card-title { font-size: 18px; line-height: 1.22; }
     .theme-btn {
       cursor: pointer;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface-elev);
@@ -1290,14 +1330,17 @@
         <span class="brand-mark"><img class="brand-logo-img" src="data:image/png;base64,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" alt="春及殿 Primavera" width="347" height="84" decoding="async" /><span class="brand-logo-veil" aria-hidden="true"></span></span>
         <span class="brand-title">開普植物區系誌</span>
       </div>
-      <button type="button" class="theme-btn" id="btn-theme" aria-label="切換深淺外觀">
-        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
+      <div class="topbar-actions">
+        <button type="button" class="lang-btn" id="btn-lang" aria-label="Switch to British English">Eng</button>
+        <button type="button" class="theme-btn" id="btn-theme" aria-label="切換深淺外觀">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1389,7 +1432,7 @@
     </section>
 
     <!-- High-Precision Interactive Cape Map & Köppen Climate Strip -->
-    <section class="section-block">
+    <section class="section-block" id="map-section">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">大開普植物界地形、地質與洋流總圖</h2>
@@ -1441,7 +1484,7 @@
     </section>
 
     <!-- 7-Region Comparison Table & Subtle Footer -->
-    <section class="section-block">
+    <section class="section-block" id="cmp-section">
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">七大分區縱橫對照表</h2>
@@ -2035,22 +2078,117 @@
       ]
     }
   };
+  window.I18N_EN = {"docTitle":"Cape Floristic Region: Geology, Elevation & Seven Centres","brandTitle":"Cape Floristic Region","eyebrow":"CAPE FLORISTIC REGION · GEOLOGY, ELEVATION & SEVEN CENTRES","heroH1":"The Cape Floristic Region","heroLead":"Poised on the south-western extremity of Africa, covering fewer than 90,000 km², this botanical kingdom harbours more than 9,000 vascular plant species, nearly seven in ten found nowhere else on Earth. Ordovician quartzitic sandstone, the confluence of two contrasting oceans, and a winter-rainfall fire regime have sculpted the world's most compact yet exuberant flora.","quartet":[{"h3":"Proteaceae","sub":"Proteaceae · Canopy Framework","p":"Sugarbushes, conebushes and pincushions form the overstorey of fynbos scrub, pollinated by birds and small mammals and regenerated through serotinous cones."},{"h3":"Cape Heaths","sub":"<em class=\"taxon\">Erica</em> · Microphyll Radiation","p":"Over 690 heath species radiate across the region, pairing needle-like revolute leaves with corollas finely attuned to sunbirds, long-proboscid flies and bees."},{"h3":"Cape Reeds","sub":"Restionaceae · Grass Substitutes","p":"Replacing true grasses on leached acidic sandstone, evergreen photosynthetic culms weave a wind-firm, moisture-holding understorey that defines true fynbos."},{"h3":"Geophytes","sub":"Geophytes · Post-Fire Bulbs","p":"Enduring summer drought as subterranean corms, tubers and bulbs, more than 2,000 species (over 80% endemic) across Iridaceae, Amaryllidaceae and Orchidaceae burst into bloom after fire."}],"fynbos":{"title":"What Is Fynbos?","sub":"From early Cape Dutch <em class=\"taxon\">fijn bosch</em> ('fine-leaved bush'), referring specifically to sclerophyllous, fire-driven shrublands anchored on oligotrophic quartzitic sandstone and coastal calcareous soils—the ecological heart of the Cape Floristic Region.","triad":[{"h4":"Fynbos Proper","meta":"Fynbos <em class=\"taxon\">sensu stricto</em> · Acidic Low-Phosphorus Sandstone (<span class=\"num\">0.4–3.7 μg P g⁻¹</span>)","p":"Defined by the triad of Proteaceae, ericoid shrubs and Restionaceae, without a single native ectomycorrhizal tree; cluster roots, fine roots and smoke-borne karrikins allow it to prevail on impoverished ridges."},{"h4":"Renosterveld","meta":"Renosterveld · Fertile Bokkeveld & Malmesbury Shales","p":"Part of the broader Fynbos Biome yet devoid of proteas and restios, dominated instead by grey-green renosterbos, grasses and an unrivalled wealth of bulbs; over 85% of lowland stands have been ploughed for grain and vines."},{"h4":"Afromontane Forest","meta":"Afromontane Forest · Fire-Sheltered Ravines & Perennial Streams","p":"Centuries-old yellowwoods and stinkwoods form cool, closed canopies tucked within Table Mountain gorges and Knysna ravines, meeting fire-prone fynbos along razor-sharp fire boundaries."}],"railTitle":"Eight Facets of Fynbos"},"map":{"title":"Topography, Geology & Ocean Currents of the Greater Cape","sub":"Toggle thematic layers and Köppen climate zones, or select any region on the map to explore its profile.","tabs":{"topo":"Topography","geo":"Geological Substrate","ocean":"Oceans & Climate"},"oceanLabels":{"benguela":"Benguela Current ↑","agulhas":"← Agulhas Current"},"geoNames":["Table Mountain Quartzite","Shale Corridor","Cape Granite","Coastal Limestone"],"marks":{"NW":["Cederberg","Groot Winterhoek 2,077 m","Olifants Valley","Lambert's Bay"],"SW":["Table Mountain 1,086 m","Cape Point","Kogelberg","Matroosberg 2,249 m"],"AP":["Cape Agulhas","De Hoop","Bredasdorp","Walker Bay"],"LB":["Langeberg 1,710 m","Knysna Forests","Outeniqua","Mossel Bay"],"KM":["Seweweekspoortpiek 2,325 m","Swartberg","Oudtshoorn","Meiringspoort"],"SE":["Cockscomb 1,757 m","Baviaanskloof","Storms River Mouth","Robberg"],"ECR":["Zuurberg","Addo Thicket","Great Fish Mouth","Makhanda"]}},"layerBriefs":{"topo":"\n      <div class=\"layer-brief-head\">\n        <div class=\"layer-brief-title\">Topography &amp; the Cape Syntaxis</div>\n        <span class=\"layer-brief-badge\">Cape Syntaxis · 0–2,325 m · Orthogonal Fold Convergence</span>\n      </div>\n      <div class=\"layer-swatches\">\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:rgba(200,168,107,0.40)\"></span>500 m Foothills</span>\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:rgba(200,168,107,0.65)\"></span>1,000 m Tablelands &amp; Ridges</span>\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:rgba(200,168,107,0.88)\"></span>1,500–2,000 m Alpine Crests</span>\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:#78b2cd\"></span>Major Rivers</span>\n      </div>\n      The north–south Cederberg branch meets the east–west Swartberg–Langeberg ranges orthogonally around Worcester and the Hex River Mountains, creating the uplifted Cape Syntaxis. Windward slopes intercept over <span class=\"num\">2,000–3,000 mm</span> of annual rain, yet within a few dozen kilometres across the divide precipitation plunges below <span class=\"num\">200 mm</span> in the Karoo rain shadow.\n    ","geo":"\n      <div class=\"layer-brief-head\">\n        <div class=\"layer-brief-title\">Geological Substrates &amp; a 500-Million-Year Rock Code</div>\n        <span class=\"layer-brief-badge\">7 km Cape Supergroup Column · Edaphic Turnover</span>\n      </div>\n      <div class=\"layer-swatches\">\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:#d2a86e\"></span><span>Table Mountain Quartzite<small class=\"swatch-note\">Acidic &amp; low-P · Fynbos</small></span></span>\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:#6d8c78\"></span><span>Malmesbury &amp; Bokkeveld Shales<small class=\"swatch-note\">Fertile loams</small></span></span>\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:#c47462\"></span><span>Cape Granite Suite<small class=\"swatch-note\">Coarse sandy loam · Silver trees</small></span></span>\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:#dfd2a6\"></span><span>Bredasdorp Limestone<small class=\"swatch-note\">Alkaline calcareous · Calcicolous flora</small></span></span>\n      </div>\n      Sub-region tints are muted here to highlight the four parent rock suites: quartzitic sandstone holds just <strong class=\"num\">0.4–3.7 μg P g⁻¹</strong> of available phosphorus (with zero native ectomycorrhizal trees), an order of magnitude poorer than Bokkeveld shales; along the south coast, alkaline limestone and acidic sands interleave over tens of metres, driving rapid speciation within shared genera.\n      <div class=\"strata-strip\">\n        <div class=\"strata-card\" style=\"--sc:#c47462;\"><div class=\"strata-age num\">560–510 Ma</div><div class=\"strata-name\">Basement Shales &amp; Cape Granite</div><div class=\"strata-desc\">Malmesbury metashales and Cambrian granite plutons weather into fertile footslopes and silver-tree loams.</div></div>\n        <div class=\"strata-card\" style=\"--sc:#d2a86e;\"><div class=\"strata-age num\">500–450 Ma</div><div class=\"strata-name\">Peninsula Formation Quartzite</div><div class=\"strata-desc\">Up to <span class=\"num\">2,000–2,700 m</span> of pure quartzitic sandstone forming Table Mountain and Kogelberg cliffs—fynbos's nutrient-poor bedrock.</div></div>\n        <div class=\"strata-card\" style=\"--sc:#6d8c78;\"><div class=\"strata-age num\">c. 445 Ma</div><div class=\"strata-name\">Pakhuis Tillite &amp; Cedarberg Shale</div><div class=\"strata-desc\">Post-glacial Ordovician marine shales weather into a moisture-retaining 'green corridor' mid-way up sheer quartzite walls.</div></div>\n        <div class=\"strata-card\" style=\"--sc:#7a9e7e;\"><div class=\"strata-age num\">400–350 Ma</div><div class=\"strata-name\">Bokkeveld Shales &amp; Witteberg</div><div class=\"strata-desc\">Trilobite-bearing marine shales form fertile valleys (renosterveld and orchards); Witteberg quartzites grade north into the Karoo.</div></div>\n        <div class=\"strata-card\" style=\"--sc:#b58c5a;\"><div class=\"strata-age num\">280–80 Ma</div><div class=\"strata-name\">Cape Orogeny &amp; Relief Inversion</div><div class=\"strata-desc\">Gondwanan compression folded the ranges; post-breakup erosion planed anticlines away, leaving dense synclines perched as Table Mountain.</div></div>\n        <div class=\"strata-card\" style=\"--sc:#dfd2a6;\"><div class=\"strata-age num\">5–3 Ma</div><div class=\"strata-name\">Bredasdorp Coastal Limestone</div><div class=\"strata-desc\">Pliocene marine regressions exposed calcareous aeolianites and ferricretes, sparking a calcicolous radiation accounting for 40% of Cape coastal flora.</div></div>\n      </div>\n    ","ocean":"\n      <div class=\"layer-brief-head\">\n        <div class=\"layer-brief-title\">Confluence of Two Oceans &amp; Five Weather Regimes</div>\n        <span class=\"layer-brief-badge\">WRZ → Year-Round YRZ → Summer-Rain SRZ</span>\n      </div>\n      <div class=\"layer-swatches\">\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:#62b4d8\"></span><span>Atlantic Benguela Current<small class=\"swatch-note\">Cold upwelling · West-coast drought</small></span></span>\n        <span class=\"swatch-item\"><span class=\"swatch-dot\" style=\"background:#e08456\"></span><span>Indian Ocean Agulhas Current<small class=\"swatch-note\">Warm vapour · South-coast forests</small></span></span>\n      </div>\n      Beyond winter frontal depressions and summer's south-easterly 'Cape Doctor' (which condenses occult moisture as Table Mountain's famous 'tablecloth' cloud), lingering spring and autumn <strong>cut-off lows</strong> can unleash hundreds of millimetres of rain in a single day; conversely, subsiding autumn–winter <strong>berg winds</strong> drive temperatures past <span class=\"num\">35–40°C</span> and relative humidity below <span class=\"num\">15%</span> within hours, providing the fiercest natural ignition window for fynbos wildfires.\n    "},"koppen":{"ALL":["All Climates","Spans the winter-rainfall Mediterranean west, the year-round humid temperate south coast, and the semi-arid to cool-desert rain shadows of the interior—an extraordinary hydro-thermal gradient."],"Csb":["Csb Warm-Summer Mediterranean","Abundant winter frontal rain paired with dry summers moderated by Atlantic upwelling and montane mist; dominant across the Southwestern Centre (SW) and Agulhas Plain (AP)."],"Csa":["Csa Hot-Summer Mediterranean","Concentrated winter rain followed by prolonged, scorching summers that favour drought-hardened shrubs and relict conifers across the lower and middle slopes of the Northwestern Centre (NW)."],"Cfb":["Cfb Temperate Oceanic (Year-Round)","Nourished by the warm Agulhas Current with rain in every season and no marked summer drought, sustaining afromontane forests and wet mountain fynbos along the Langeberg (LB) and Southeastern Centre (SE)."],"BSk":["BSk Cool Semi-Arid Steppe","Rain-shadow basins behind the fold ranges with sparse rainfall and sharp diurnal swings, grading into Succulent Karoo and arid shrubland across the Karoo Mountains (KM) and inland Eastern Cape."],"BWk":["BWk Cool Desert","Severe rain shadow of the Tankwa Karoo east of the Cederberg, where annual rainfall often falls below 100 mm, marking the arid northern frontier of the Cape Floristic Region."],"BSh":["BSh Hot Semi-Arid","Frost-free valleys of the Eastern Cape Transition (ECR) and Algoa Bay hinterland with rising summer rainfall, supporting dense, fire-free Albany subtropical thicket."]},"sections":{"regionsTitle":"Seven Floristic Centres","regionsSub":"Loads one centre at a time with its zoomed relief map, interactive elevation profile, ten landscapes and twenty representative plants.","stageEmptyStrong":"Select any centre above or directly on the map","stageEmptyBody":"Displays its elevation transect, hypsometric share, climate contrast, human geography and thirty curated field cards.","topicsTitle":"Evolutionary Themes & Monograph Essays","topicsSub":"Select any theme to explore its evolutionary, genomic and ecological narrative alongside curated species photography.","cmpTitle":"Comparative Matrix of the Seven Centres","cmpSub":"Select any row to switch directly to that floristic centre.","cmpHeaders":["Centre","Max Elev.","Köppen","Dominant Bedrock","Signature Taxa"],"refSummary":"Academic References & Empirical Boundaries (Geology, Fynbos & Six Themes)","footerCredit":"Primavera · Cape Floristic Region | Photography: Wikimedia Commons & iNaturalist Research-Grade Open Archive"},"ui":{"expand":"Tap to expand","expanded":"Expanded","swap":"Swap","closeAria":"Close","themeAria":"Toggle light or dark theme","langBtn":"中","langAria":"切換為繁體中文","maxElev":"Peak","mapLegend":"◆ Point &nbsp;〰 Valley / Ridge &nbsp;⬚ Area","mapLabels":"Labels","details":"Details","bedrock":"Dominant Bedrock: ","climateTitle":"Monthly Rainfall & Temperature","annualRain":"Annual rain c. ","climateContrast":"Regional Contrast: ","profileTitle":"Interactive Elevation Profile","hypsBand":"This elevation band covers c. ","hypsBelow":"Approx. ","hypsBelowEnd":" of the centre lies below this elevation","hypsShareTitle":"Hypsometric Share","tablecloth":"Tablecloth Cloud","bandKey":"Elevation Band","rockKey":"Bedrock & Soil","rainKey":"Annual Rainfall","vegKey":"Vegetation","taxaKey":"Indicator Taxa","profileDisclaimer":"Topographic profile and hypsometric shares are modelled estimates","proseTitle":"Geography, Climate & Flora","cultureTitle":"Human Geography & Cultural Heritage","railLand":"Landscapes & Microclimate","railPlant":"Representative Flora","topicRailTitle":"Representative Species","prevCentre":"← Previous: ","nextCentre":"Next: ","backDeck":"Back to Centres","modalLocalPlant":"Vernacular Name","modalLocalLand":"Local Name","modalAlt":"Elevation","modalEco":"Ecology","modalGeo":"Geography & Hydrology","modalEthno":"Culture & Ethnobotany","modalKindPlant":"Representative Flora","modalKindLand":"Landscapes & Microclimate","toastSwapped":"Switched "},"fynbosCards":{"F-0":{"zh":"Sandstone Fynbos","alt":"0–2,325 m","regName":"Fynbos Monograph","localName":"Table Mountain & Nardouw Quartzite","note":"The most extensive core fynbos subtype, rooted in ultra-pure Ordovician–Devonian quartzitic sandstone where available soil phosphorus averages merely 0.4–3.7 μg P g⁻¹ under strong acidity; woven from proteoid overstorey, ericoid midstorey and restioid ground cover.","ethno":"The word fynbos derives from early Cape Dutch <em class=\"taxon\">fijn bosch</em> ('fine-leaved bush'), denoting this oligotrophic sclerophyllous scrub rather than all vegetation across the Cape."},"F-1":{"zh":"Fire & Smoke Germination","alt":"10–20 yr fire cycle","regName":"Fynbos Monograph","localName":"First Smoke-Cued Shrub · Bruniaceae","note":"Far from resisting fire, fynbos shrubs actively court combustion through high surface-to-volume fine twigs and volatile oils, clearing senescent canopies into phosphorus-rich ash. False heath (<em class=\"taxon\">Audouinia capitata</em>) was the first South African shrub experimentally shown to germinate directly in response to smoke-borne karrikins (de Lange &amp; Boucher, 1990).","ethno":"Mature clumps resprout from woody lignotubers, whereas obligate-seeding heaths and proteas trade adult survival for rapid generational turnover."},"F-2":{"zh":"Ericoid Microphylly & Heat Convection","alt":"Boundary-layer cooling","regName":"Fynbos Monograph","localName":"Ericoid Microphyll","note":"A striking convergence across more than a dozen unrelated families—Ericaceae, Bruniaceae, Rhamnaceae, Rutaceae, Polygalaceae and Asteraceae: narrow revolute needle-leaves thin the still boundary air layer to a minimum, shedding summer heat by gentle convection while stomata stay shut, yet boosting winter transpiration to draw scarce minerals.","ethno":"Rolled margins enclose a pubescent stomatal groove that shelters a humid micro-pocket against desiccating summer winds."},"F-3":{"zh":"Limestone & Ferricrete Fynbos","alt":"Alkaline calcareous rock","regName":"Fynbos Monograph","localName":"Bredasdorp Limestone","note":"Pliocene–Pleistocene marine regressions exposed calcareous aeolianites across the Agulhas Plain alongside Elim ferricrete hills. Abrupt transitions between alkaline limestone and adjacent acidic quartz sands over tens of metres sparked a calcicolous radiation within 3–5 million years that accounts for roughly 40% of Cape coastal flora.","ethno":"Limestone sugarbush (<em class=\"taxon\">Protea obtusifolia</em>) and Agulhas conebush are strictly confined to these alkaline outcrops."},"F-4":{"zh":"Cedarberg Shale Band Corridor","alt":"950–1,400 m","regName":"Fynbos Monograph","localName":"Green Belt Mid-Cliff","note":"Dark marine shales of the Cedarberg Formation—laid down as Ordovician Pakhuis glaciers melted—sit sandwiched between massive quartzite cliffs. Weathering faster into gentle, clay-enriched concave ledges, they carve a continuous herbaceous and fertile-shrub corridor across otherwise barren sandstone walls.","ethno":"Its basal Soom Shale preserves exceptional Ordovician soft-tissue and brachiopod fossils."},"F-5":{"zh":"Renosterveld","alt":"Fertile shale clay","regName":"Fynbos Monograph","localName":"Renosterveld · Distinct from Fynbos","note":"Included within the broader Fynbos Biome yet ecologically distinct from fynbos proper: anchored on fertile Bokkeveld and Malmesbury shale clays, devoid of proteas and restios, and ruled instead by grey-green renosterbos (<em class=\"taxon\">Elytropappus rhinocerotis</em>), grasses and the richest bulb assemblages in the Cape.","ethno":"Because its fertile soils proved prime agricultural land, over 85–90% of lowland Western Cape renosterveld has been converted to wheat and vineyards, making it the region's most imperilled vegetation type."},"F-6":{"zh":"Fire-Sheltered Afromontane Forest","alt":"Fire-free ravines","regName":"Fynbos Monograph","localName":"Afromontane Evergreen Forest","note":"The fire-avoiding counterpoint to flammable fynbos: tall yellowwoods (<em class=\"taxon\">Afrocarpus falcatus</em>, <em class=\"taxon\">Podocarpus latifolius</em>) and stinkwoods retreat into shaded leeward gorges (such as Skeleton Gorge), Grootvadersbosch and Knysna valleys, excluding flames through cool humidity and closed canopies.","ethno":"Forests abut fynbos along knife-sharp fire lines; when extreme crown fires breach these refugia, ancient trees suffer far graver losses than surrounding scrub."},"F-7":{"zh":"Phosphorus Partitioning & Hydraulic Lift","alt":"Zero ectomycorrhizae","regName":"Fynbos Monograph","localName":"Cluster Roots · Nocturnal Lift","note":"Only 72% of Cape flora forms mycorrhizae (62% AM, 8% ERM, 2% ORM), with zero native ectomycorrhizal trees. Proteaceae deploy non-mycorrhizal cluster roots secreting citrate to mobilise mineral phosphorus, while deep-rooted <em class=\"taxon\">Protea repens</em> lifts deep groundwater into upper sand at night ('hydraulic redistribution'), sustaining shallow-rooted neighbours (Hawkins et al., 2009).","ethno":"Underground nutrient partitioning and nocturnal water sharing allow impoverished quartz sands to harbour over a hundred co-occurring species."}},"topics":{"T1":{"tag":"Counter-Intuitive Fire Pact","title":"Fire-Embracers: Why Fynbos Courts Wildfire Rather Than Resisting It","shortTitle":"Fire-Embracers","lead":"Visitors often presume fire-prone heaths must wear fireproof armour. Reality is the exact inverse: fine-leaved fynbos ranks among the most flammable shrublands on Earth, bound to periodic wildfire in a fierce pact of immolation and renewal.","prose":["Cross-biome combustion trials across five South African biomes (Burger &amp; Bond, 2015) demonstrate that fynbos ignites so readily because of its high surface-to-volume ratio of delicate twigs, deliberate retention of fine dead wood within the canopy, and abundant volatile monoterpenes and sesquiterpenes in buchus (<em class=\"taxon\">Agathosma</em>) and heaths (<em class=\"taxon\">Erica</em>).","Under Keeley &amp; Pausas's (2022) evolutionary fire framework, obligate-seeding 'fire-embracers' never gamble on adult survival: flames sweep away shading senescent canopies, mineralise litter into soluble-phosphorus ash, and wash smoke-derived karrikins down with the first winter rains to awaken dormant soil and ant-cached seedbanks in unison."],"highlights":[{"k":"Fire-Embracers","v":"<em class=\"taxon\">Erica</em>, <em class=\"taxon\">Agathosma</em>, <em class=\"taxon\">Metalasia</em> and <em class=\"taxon\">Passerina</em>. Thin-barked and oil-rich, sacrificing adults so smoke cues trigger mass recruitment."},{"k":"Resprouters","v":"False heath (<em class=\"taxon\">Audouinia capitata</em>), Cape edelweiss (<em class=\"taxon\">Lanaria lanata</em>), bulbs and rhizomatous restios. Above-ground shoots burn freely while underground lignotubers or charred rhizomes resprout within weeks."},{"k":"Fire-Avoiders","v":"Ravine afromontane forests (yellowwoods, stinkwood). Broad moist leaves and leeward gorges exclude flames; hot, dry autumn–winter berg winds (>35–40°C) serve as the primary natural ignition catalyst."}],"cards":{"T1-0":{"zh":"False Heath","alt":"First smoke-cued shrub","localName":"Palaeoendemic Bruniaceae","note":"Demonstrated by de Lange &amp; Boucher (1990) as the first South African shrub whose seeds germinate directly in response to plant-derived smoke; also resprouts from a woody lignotuber to bear scarlet bird-pollinated heads."},"T1-1":{"zh":"Gonna Bush","alt":"Smoke catalyst","localName":"Fire-embracing Thymelaeaceae","note":"A quintessential flammable ericoid shrub with dense filamentous twigs; Brown (1993) proved that aqueous smoke extracts from its burning foliage trigger germination across numerous co-occurring post-fire herbs."},"T1-2":{"zh":"Round-Leaf Buchu","alt":"Essential-oil fuel","localName":"Boegoe · Rutaceae","note":"Leaves are studded with oil glands rich in volatile monoterpenes that deter herbivores whilst elevating canopy flammability; revered for generations as a Khoisan medicinal herb."},"T1-3":{"zh":"Blombos","alt":"Dead-twig flammability","localName":"Blombos · Asteraceae","note":"Retains abundant dry fine twigs and papery involucres throughout its crown—a classic obligate-seeding fire-embracer that rapidly colonises burnt slopes via wind-borne achenes."},"T1-4":{"zh":"Fire Heath","alt":"Post-fire pioneer","localName":"Rooihaartjie · Ericaceae","note":"One of the few Cape heaths equipped with a tough woody lignotuber, sending up blazing scarlet sticky-haired tubular flowers mere months after fire to sustain orange-breasted sunbirds."},"T1-5":{"zh":"Real Yellowwood","alt":"Fire-avoider flagship","localName":"Real Yellowwood · National Tree","note":"Fleshy evergreen foliage and shaded, humid crowns typify strict fire-avoidance within steep gorges and perennial streams; rare crown fires that breach these refugia inflict far heavier damage than in fynbos."}}},"T2":{"tag":"Genomics & Evolutionary Reversal","title":"Pre-Orchid WGD Relict & the Pseudobulb-Free Sand Orchids","shortTitle":"Lanaria & Sand Orchids","lead":"Behind an unassuming white-woolly herb and inconspicuous ground orchids lie genomic revelations that reframe monocot evolution—from a living witness to the dawn of orchids to epiphytic lineages that abandoned trees to store water in sand.","prose":["Cape edelweiss (<em class=\"taxon\">Lanaria lanata</em>) is the sole member of the monotypic family Lanariaceae in Asparagales, occupying one of the deepest nodes diverging after Orchidaceae. Integrating 455 Asparagales transcriptomes in <em>Nature Communications</em> (2024), Wang et al. confirmed that it does not share the orchid-specific whole-genome duplication (Orchidaceae-WGD), retaining six free stamens and endospermous seeds—a living glimpse of Asparagales before orchids evolved the labellum and column. Remarkably, the common ancestor of Asteliaceae–Hypoxidaceae–Lanariaceae inherited c. 33% of its genome through ancient hybridisation with an extinct lineage. Nor is its snow-white dendritic wool a fire-starter: the plant survives flames via a charred woody rhizome, sending up flowering scapes across unshaded ash where the white fleece reflects fierce ultraviolet radiation.","An equally arresting reversal unfolds in the Cape <em class=\"taxon\">Acrolophia</em> clade (seven species nested within broadly defined <em class=\"taxon\">Eulophia</em>, including <em class=\"taxon\">Eulophia tristis</em>, formerly <em class=\"taxon\">A.&nbsp;capensis</em>, and <em class=\"taxon\">A.&nbsp;cochlearis</em>): descended from famously epiphytic epidendroid stock, they returned to leached acidic fynbos sands, jettisoning pseudobulbs and tubers altogether while repurposing the spongy epiphytic root velamen underground to harvest dew and store moisture."],"highlights":[{"k":"Lanaria: Pre-Orchid WGD","v":"Actinomorphic six-parted flowers, six free stamens and rich endosperm preserve the pre-orchid blueprint; post-fire white wool shields buds against UV rather than fuelling flames (Wang et al., 2024)."},{"k":"Acrolophia: From Canopy to Sand","v":"Seven <em class=\"taxon\">Acrolophia</em> species (now within <em class=\"taxon\">Eulophia</em>) discarded pseudobulbs and tubers, relying on ancestral spongy root velamen to store moisture in oligotrophic fynbos sand."},{"k":"Contemporaneous Palaeoendemics","v":"Flycatcher bush (<em class=\"taxon\">Roridula gorgonias</em>) digests prey via mutualistic bugs; <em class=\"taxon\">Geissoloma marginatum</em> hyperaccumulates aluminium; <em class=\"taxon\">Witsenia maura</em> develops true secondary woody stems."}],"cards":{"T2-0":{"zh":"Cape Edelweiss","alt":"Pre-orchid WGD relative","localName":"Kapokblom · Monotypic Lanariaceae","note":"Deep-branching palaeoendemic family in Asparagales lacking the orchid WGD; 2024 reticulate transcriptomics indicate c. 33% ancient hybrid ancestry. Survives fire via a black rhizome before unfurling UV-reflective woolly blooms."},"T2-1":{"zh":"Dark Sand Orchid","alt":"Pseudobulb-free reversal","localName":"Formerly <em class=\"taxon\">Acrolophia capensis</em>","note":"Flagship of the Cape sand-orchid clade confined to impoverished fynbos sands; retains the thick spongy velamen of epiphytic epidendroid ancestors whilst abandoning pseudobulbs and tubers to store water underground."},"T2-2":{"zh":"Spoon-Lip Sand Orchid","alt":"Subterranean velamen","localName":"Broad <em class=\"taxon\">Eulophia</em> clade","note":"Native to south-western and southern Cape sandy fynbos and post-fire clearings; slender inflorescences carry maroon-brown sepals framing a crisp white spoon-shaped lip."},"T2-3":{"zh":"Dewstick","alt":"Digestive mutualism","localName":"Roridulaceae · 1 genus, 2 spp.","note":"Traps insects on insoluble resin droplets yet secretes no digestive enzymes; specialised assassin bugs (<em class=\"taxon\">Pameridea roridulae</em>) patrol the sticky leaves unharmed, feeding on prey and excreting nutrients absorbed through cuticular gaps."},"T2-4":{"zh":"Geissoloma","alt":"Aluminium hyperaccumulator","localName":"Geissolomataceae · 1 genus, 1 sp.","note":"Strictly monotypic palaeoendemic of Crossosomatales confined for tens of millions of years to misty southern Langeberg sandstones, exhibiting rare aluminium hyperaccumulation."},"T2-5":{"zh":"Bokmakierie's Tail","alt":"Woody monocot iris","localName":"Bokmakieriestert · Monotypic","note":"Belonging to the Cape-endemic woody-iris subfamily Nivenioideae, one of the rare monocot shrubs with true secondary wood; inhabits peat seeps, offering yellow-and-black tubular flowers to sugarbirds."}}},"T3":{"tag":"Transoceanic Biogeography","title":"'Out of the Cape': Botanical Voyages from Africa's South-Western Tip","shortTitle":"Out of the Cape","lead":"The Cape is no evolutionary cul-de-sac. Molecular phylogenies show that over nine in ten major dispersal nodes radiated outwards—northwards along African sky islands and eastwards across entire oceans to Amsterdam Island, New Zealand and the Andes.","prose":["The grandest 'ancestors-at-home, descendants-abroad' saga belongs to the bellflower subfamily Lobelioideae: arising in southern Africa and the Cape during the mid-Eocene (c. 40.7–43.9 Ma), where deep basal genera such as <em class=\"taxon\">Monopsis</em> and <em class=\"taxon\">Wimmerella</em> (~75 species) persist today, lineages fanned across the globe—vaulting the Indian Ocean into Australia and New Zealand, leaping via East Asian tetraploid hubs into Hawaii (126 island endemics), and exploding across Andean cloud forests into over 550 species.","Overland, Galley et al. (2007) established that 94% of dispersal nodes across <em class=\"taxon\">Disa</em>, Irideae, <em class=\"taxon\">Pentaschistis</em> and Restionaceae moved northwards from the Cape along the Drakensberg and East African Rift mountains to Ethiopia, while <em class=\"taxon\">Protea</em> evolved thick corky bark to enter tropical savannas. Across the Southern Ocean, <em class=\"taxon\">Phylica arborea</em> rode the westerlies 8,000 km via Tristan da Cunha to become the sole native tree on remote Amsterdam Island, while <em class=\"taxon\">Bulbinella</em> (17 Cape species) crossed to New Zealand and the sub-Antarctic to evolve into metre-tall megaherbs. That nearly 70% of Cape species remain homebound reflects three barriers beyond its borders: summer-rainfall reversal, C4 grass competition on fertile soils, and ant-mediated dispersal over mere metres."],"highlights":[{"k":"Lobelioideae: Global Diaspora","v":"Eocene Cape origins (<em class=\"taxon\">Monopsis</em> et al. still resident) gave rise to sweeping radiations across Australasia, Hawaii (126 spp.) and the Andes (>550 spp.)."},{"k":"8,000 km Ocean Crossing","v":"<em class=\"taxon\">Phylica arborea</em> island-hopped via Tristan da Cunha to form the sole native woodland on Amsterdam Island; <em class=\"taxon\">Bulbinella</em> reached New Zealand and the sub-Antarctic."},{"k":"Why Seven in Ten Stay Home","v":"Reversed summer rainfall breeds pathogens, slow-growing oligotrophs lose to C4 grasses on rich soils, and short-range myrmecochory enforces 'island-like' confinement."}],"cards":{"T3-0":{"zh":"Yellow Monopsis","alt":"Basal Lobelioideae","localName":"Cape relict · Campanulaceae","note":"A deep-branching basal genus of Lobelioideae lingering on damp Cape sands and seepages; alongside <em class=\"taxon\">Wimmerella</em>, it marks the southern African launchpad of a 40-million-year global radiation."},"T3-1":{"zh":"Wild Lobelia","alt":"Cape core lineage","localName":"Wild Lobelia · Campanulaceae","note":"Widespread fynbos lobelia bearing electric violet-blue bilabiate blossoms; its sister lineages span Australasia, Hawaii and the Andes in a global clade exceeding a thousand species."},"T3-2":{"zh":"Island Cape Myrtle","alt":"8,000 km ocean voyage","localName":"Oceanic Rhamnaceae colonist","note":"From Cape ericoid stock, carried by southern westerlies and seabirds to Tristan da Cunha and Gough Island, then 8,000 km east to stand as Amsterdam Island's sole native tree (Richardson et al., 2003)."},"T3-3":{"zh":"Cat's Tail","alt":"17 Cape species","localName":"Katstert · Asphodelaceae","note":"Seventeen of the genus's 23 species remain anchored in the winter-rainfall Cape, wrapped in fire-resistant fibrous sheaths and lighting damp foothills with golden racemes in late winter."},"T3-4":{"zh":"Ross Lily","alt":"Sub-Antarctic megaherb","localName":"Ross Lily · Auckland Islands","note":"Following a Miocene transoceanic crossing from the Cape to New Zealand, this lineage jumped south to the sub-Antarctic Auckland and Campbell Islands, expanding into a dramatic metre-tall megaherb."},"T3-5":{"zh":"African White Sugarbush","alt":"Savanna pioneer","localName":"African White Sugarbush","note":"A vanguard of <em class=\"taxon\">Protea</em> that broke beyond winter-rainfall fynbos into summer-rainfall tropical savannas, evolving thick corky fire-resistant bark all the way to East Africa and Ethiopia (Valente et al., 2010)."}}},"T4":{"tag":"700-Species Single-Genus Radiation","title":"The 700-Species Enigma of <em class=\"taxon\">Erica</em>: Sticky Corollas, Mice &amp; Ghost Introgression","shortTitle":"700 Species of Erica","lead":"Nearly 700 of the world's 851 heaths crowd into the Cape, yet their ancestral homeland lies in Europe. Without polyploidy—holding steadfastly to diploid 2<em class=\"taxon\">n</em> = 24—five pollination guilds sculpted temperate botany's most astonishing single-genus gallery in barely 15 million years.","prose":["Molecular trees confirm <em class=\"taxon\">Erica</em> as a classic 'descendants-without-ancestors' radiation: the deepest lineages linger among just 23 European and Afroalpine species, whilst the Cape's ~700 species stem from a single southward arrival no earlier than 15 Ma (Pirie et al., 2016, 2024). Remarkably, nearly every species remains diploid (2<em class=\"taxon\">n</em> = 24), yet diversifies wildly across bee, orange-breasted sunbird, long-proboscid fly, wind, moth and even striped-mouse ('rodent') pollination (as in <em class=\"taxon\">E.&nbsp;hanekomii</em>), policed by UV reflectance, floral scents and poricidal anther rings.","Numerous tubular species (such as <em class=\"taxon\">E.&nbsp;viscaria</em> and <em class=\"taxon\">E.&nbsp;blenna</em>) gleam with viscous resin that traps ants and gnats—not carnivory, but a physical defence against nectar robbers biting holes through corolla bases (McCarren et al., 2021). In 2024, genomic sequencing in <em>Molecular Ecology</em> uncovered cross-guild hybridisation and 'ghost introgression' from extinct lineages among four Table Mountain subspecies of <em class=\"taxon\">E.&nbsp;abietina</em>; in conservation, <em class=\"taxon\">E.&nbsp;verticillata</em> staged a celebrated return from extinction in the wild via botanic-garden cuttings."],"highlights":[{"k":"Sticky-Corolla Defence","v":"External floral resin blocks base-chewing ants and bees, reserving nectar exclusively for hovering long-proboscid flies and sunbirds (McCarren et al., 2021)."},{"k":"Ghost Introgression","v":"Genomic data from four Table Mountain subspecies of <em class=\"taxon\">E.&nbsp;abietina</em> revealed natural hybridisation and ancient gene flow from extinct relatives supplying adaptive variation (Musker et al., 2024)."},{"k":"Resurrection &amp; Escape","v":"<em class=\"taxon\">E.&nbsp;verticillata</em> was restored to nature from historic garden cuttings; conversely, small-flowered Cape species such as <em class=\"taxon\">E.&nbsp;baccans</em> have naturalised invasively on acidic Australasian soils."}],"cards":{"T4-0":{"zh":"Red Heath","alt":"Ghost introgression study","localName":"Cape Peninsula 4-subspecies complex","note":"Iconic Cape Peninsula complex spanning bird- and insect-pollinated forms; Musker et al. (2024) documented both occasional inter-subspecific hybridisation and 'ghost introgression' from extinct lineages."},"T4-1":{"zh":"Lantern Heath","alt":"Viscous lantern corolla","localName":"Riversdalheide · Langeberg","note":"Its epithet <em class=\"taxon\">blenna</em> derives from the Greek for 'mucus': glowing tangerine urns rimmed in emerald green wear a glossy viscous coat deterring nectar robbers across misty Langeberg slopes."},"T4-2":{"zh":"Royal Heath","alt":"Tricolour enamel tubes","localName":"Elimheide · Critically Endangered","note":"Each waxy tube blends crimson, porcelain white and vivid green like cloisonné enamel; narrowly confined to Elim ferricrete flats and pollinated by orange-breasted sunbirds."},"T4-3":{"zh":"Whorled Heath","alt":"Restored from extinction","localName":"Botanic-garden rescue","note":"Driven extinct in the wild by Cape Flats urbanisation and flower picking, then miraculously propagated from surviving cuttings in European and South African gardens and re-established in nature reserves (Hitchcock &amp; Rebelo, 2017)."},"T4-4":{"zh":"Sticky Heath","alt":"Resin nectar shield","localName":"Sticky Heath · Anti-robbery","note":"Corolla exteriors are lacquered in thick resinous adhesive—wild blossoms frequently bear trapped ants, illustrating the fine mechanical arms race against nectar theft."},"T4-5":{"zh":"Wax Heath","alt":"18th-century 'Erica mania'","localName":"Wax Heath · Kew heritage","note":"Inflated porcelain-pink urns prized in Georgian glasshouses; introduced to Kew in the late eighteenth century by plant hunter Francis Masson, igniting Europe's celebrated 'Cape heath mania'."}}},"T5":{"tag":"Subterranean Kingdom & Coexistence","title":"The World's Richest Bulb Kingdom & Five Mechanisms of Coexistence","shortTitle":"Bulb Kingdom & Coexistence","lead":"The winter-rainfall Greater Cape hosts 2,098 geophyte species (84% endemic)—unmatched among Mediterranean biomes. Yet on a single ten-metre hillside, how do over a hundred species avoid competitive exclusion by a lone dominant?","prose":["According to Procheș et al. (2006), the Cape's subterranean kingdom comprises corms (41%), tubers (32%), bulbs (17%) and rhizomes (10%): Iridaceae (<em class=\"taxon\">Moraea</em>, <em class=\"taxon\">Gladiolus</em>, <em class=\"taxon\">Babiana</em>; 767 spp.), Scilloideae (285 spp.), terrestrial Orchidaceae (230 spp.), dicotyledonous <em class=\"taxon\">Oxalis</em> (181 spp., the region's largest bulb genus) and Amaryllidaceae (147 spp.) display astonishing reproductive ingenuity—from the wind-tumbled infructescences of candelabra lilies (<em class=\"taxon\">Brunsvigia</em>) and the dedicated sunbird 'perch' of rat's-tail babiana (<em class=\"taxon\">Babiana ringens</em>) to post-fire oil-secreting <em class=\"taxon\">Ceratandra atrata</em> pollinated by oil-collecting bees.","Where close relatives do meet, competition is genuinely keen (Slingsby &amp; Verboom, 2006 showed fine-scale mutual exclusion among congeneric <em class=\"taxon\">Tetraria</em> sedges). Five interlocking mechanisms forestall monopoly: (1) steep spatial turnover keeps most congeners apart; (2) vertical root stratification paired with nocturnal hydraulic lift from deep-rooted proteas; (3) distinct phosphorus-foraging strategies via cluster, capillaroid, dauciform and mycorrhizal roots; (4) periodic wildfires every 10–20 years resetting the competitive slate; and (5) oligotrophic sands slowing growth so fire always returns before any single dominant can eliminate its neighbours."],"highlights":[{"k":"2,098 Geophyte Species","v":"84% endemic; Asparagales accounts for 79% (Iridaceae, Scilloideae, Orchidaceae, Amaryllidaceae), complemented by 181 bulbous <em class=\"taxon\">Oxalis</em> species."},{"k":"Ingenuity in Pollination &amp; Dispersal","v":"Tumbleweed infructescences (<em class=\"taxon\">Brunsvigia</em>), yeasty rodent nectar (<em class=\"taxon\">Massonia depressa</em>), evolved bird perches (<em class=\"taxon\">Babiana ringens</em>) and floral oils (<em class=\"taxon\">Ceratandra atrata</em>)."},{"k":"Five-Fold Coexistence","v":"Spatial turnover + hydraulic redistribution + partitioned phosphorus uptake + periodic fire reset + oligotrophic slow growth curb monopolisation."}],"cards":{"T5-0":{"zh":"Candelabra Lily","alt":"Tumbleweed seed dispersal","localName":"Kandelaarblom · Amaryllidaceae","note":"Hysteranthous ('flower-before-leaf') giant bulb sending up crimson spherical umbels at drought's end; once fruited, the dried globe detaches and tumbles across the veld in south-easterly gales, scattering fleshy water-filled seeds."},"T5-1":{"zh":"Hedgehog Lily","alt":"Yeasty nocturnal rodent pollination","localName":"Hedgehog Lily · Scilloideae","note":"Two broad fleshy leaves lie flat upon the sand whilst ground-hugging winter flowers secrete viscous, yeast-scented jelly nectar that lures nocturnal gerbils and spiny mice."},"T5-2":{"zh":"Rat's-Tail Babiana","alt":"Evolved bird perch","localName":"Rotstert · Iridaceae","note":"A sterile vertical axis rises above the ground-level crimson blooms expressly as a gripping perch for malachite sunbirds to lean down and sip nectar—one of botany's most precise ornithophilous architectures."},"T5-3":{"zh":"Black-Hooded Orchid","alt":"Post-fire floral oil","localName":"Coryciinae · Orchidaceae","note":"Blooms en masse strictly in the first spring after fire, dispensing liquid floral oils rather than nectar to attract long-legged oil-collecting bees (<em class=\"taxon\">Rediviva</em>) that carry off its pollinia."},"T5-4":{"zh":"Peacock Star","alt":"Iridescent beetle decoy","localName":"Peacock Star · Hypoxidaceae","note":"White, yellow or rose petals frame metallic blue-green iridescent eyespots mimicking monkey beetles, drawing beetles to congregate and mate whilst effecting pollination."},"T5-5":{"zh":"Purple Wood-Sorrel","alt":"Largest Cape bulb genus","localName":"Suring · 181 Cape spp.","note":"Winter-growing dicotyledonous bulb; <em class=\"taxon\">Oxalis</em> alone has radiated into 181 Cape species—the region's single largest geophyte genus—carpeting autumn and winter foothills in jewel-like bloom."}}},"T6":{"tag":"500 Million Years of Deep Time","title":"Mountain or Flower First? A 500-Million-Year Scaffold & Four Generations","shortTitle":"Mountain or Flower First?","lead":"Table Mountain's sandstone predates the earliest flowering plant by hundreds of millions of years. Rather than erupting in a single burst, the Cape's 9,000 species assembled in four successive waves over 60 million years, uniting a low-extinction 'museum' with an unconstrained 'cradle'.","prose":["Geological chronology settles the question cleanly: Malmesbury metashales and Cape granites formed 560 Ma → pure marine quartzitic sandstones of the Table Mountain Group accumulated 500 Ma → the Cape Orogeny folded the ranges 280–230 Ma → Gondwanan breakup triggered 'relief inversion' (180–80 Ma), stripping softer anticlines away and leaving dense synclines perched high as Table Mountain → finally, Late Miocene–Pliocene cooling and marine retreat (c. 3 Ma) exposed Bredasdorp coastal limestones.","Molecular clocks reveal four staggered floral generations (Verboom et al., 2009; Bytebier et al., 2011): Palaeogene pioneers (65–40 Ma: Restionaceae, Proteaceae and six palaeoendemic families) → Late Oligocene–Early Miocene transitions (26–18 Ma: <em class=\"taxon\">Disa</em>, <em class=\"taxon\">Moraea</em>) → Mid–Late Miocene radiations (15–8 Ma: <em class=\"taxon\">Erica</em>, <em class=\"taxon\">Metalasia</em> clade) → Pliocene bursts (8.7–3 Ma: >1,600 succulent Aizoaceae and calcicolous newcomers). Spared Pleistocene continental ice sheets, ancient lineages endured alongside rapid young radiations, producing four contrasting phylogenetic shapes: enduring 'multi-generational' clades, 'descendants-without-ancestors', 'ancestors-without-descendants', and 'out-of-Cape' exporters."],"highlights":[{"k":"An Ancient Edaphic Island","v":"Table Mountain's quartzitic syncline stood ready long before angiosperms arrived; successive waves colonised this nutrient-poor refuge over 60 million years."},{"k":"Four Waves &amp; Four Tree Shapes","v":"Multi-generational (Restionaceae / Bruniaceae), descendants-only (<em class=\"taxon\">Erica</em>), relict-only (<em class=\"taxon\">Geissoloma</em> / <em class=\"taxon\">Lanaria</em>), and global exporters (Lobelioideae)."},{"k":"Museum × Cradle Twin Engine","v":"Absence of continental glaciation kept extinction low, whilst parallel shifts across sandstone, limestone and aridity—accelerated by post-fire seeding—fuelled relentless fine-scale speciation."}],"cards":{"T6-0":{"zh":"Table Mountain Synclinal Cliffs","alt":"Deposited 500 Ma","localName":"Relief-inversion massif","note":"Immense Ordovician shallow-marine quartzitic sandstone folded in the Permian–Triassic, then left standing as flat-topped synclinal ramparts after Jurassic–Cretaceous relief inversion stripped away adjacent anticlines."},"T6-1":{"zh":"Palmiet","alt":"First-wave relict","localName":"Palmiet · Monotypic Prioniaceae","note":"An 'ancestors-without-descendants' Palaeogene living fossil anchoring acidic blackwater mountain torrents with stout woody stems, stabilising Cape sandstone wetlands for tens of millions of years."},"T6-2":{"zh":"Rosemary-Leaved Grubbia","alt":"Strict palaeoendemic family","localName":"Grubbiaceae · 1 genus, 3 spp.","note":"An isolated Cornales family established on leached sandstone long before modern winter rainfall matured; its revolute ericoid leaves and tiny axillary cone-like flowers embody the 'museum effect'."},"T6-3":{"zh":"Heath's Gibbaeum","alt":"Pliocene quartz-field burst","localName":"Quartz-pebble Aizoaceae mimic","note":"Part of the explosive Ruschioideae radiation triggered 8.7–3.8 Ma as Benguela upwelling intensified, evolving uncanny camouflage among white quartz pebbles of the Little Karoo."},"T6-4":{"zh":"Button Mesemb","alt":"83.9% Greater Cape endemic","localName":"Knoopvygie · Succulent newcomer","note":"Characteristic dwarf succulent of the Extra Cape and Little Karoo, aestivating beneath papery dry sheaths through summer before opening scented flowers in winter rains—hallmark of the fastest temperate radiation on record."}}}},"refsHtml":"\n    <div class=\"ref-group\">\n      <h4>I. Floristic Boundaries, Vegetation Classification &amp; Soil Chemistry</h4>\n      <ul class=\"ref-list\">\n        <li>Manning, J. &amp; Goldblatt, P. (2012). <em>Plants of the Greater Cape Floristic Region 1: The Core Cape Flora</em>. Strelitzia 29, SANBI, Pretoria. (Core Cape c. 90,760 km², 9,383 spp., &gt;68% endemic; Northwestern Centre 4,259 spp., 25.7% local endemism.)</li>\n        <li>Snijman, D. A. (2013). <em>Plants of the Greater Cape Floristic Region 2: The Extra Cape Flora</em>. Strelitzia 30, SANBI. (Extra Cape 98,900 km², 3,715 spp.; Greater Cape c. 11,423 spp.)</li>\n        <li>Mucina, L. &amp; Rutherford, M. C. (Eds.) (2006) &amp; Rebelo et al. (2006). <em>The Vegetation of South Africa, Lesotho and Swaziland</em>. Strelitzia 19. (Three major vegetation types, nine bioregions and ten substrate subtypes of the Fynbos Biome.)</li>\n        <li>Compton, J. S. (2004). <em>The Rocks and Mountains of Cape Town</em>; Scharf et al. (2013). (Cape Supergroup stratigraphy, the Cape Syntaxis and relief inversion.)</li>\n        <li>Cramer, M. D. et al. (2014). <em>Fynbos: Ecology, Evolution, and Conservation of a Megadiverse Region</em>, Oxford Univ. Press; Witkowski &amp; Mitchell (1987). (Sandstone available P 0.4–3.7 μg P g⁻¹, 72% mycorrhizal incidence, zero native ectomycorrhizal trees and cluster-root mobilisation.)</li>\n        <li>Grobler, B. A. &amp; Cowling, R. M. (2021). Coastal flora endemism across the GCFR &amp; Bredasdorp limestone radiation.</li>\n      </ul>\n    </div>\n    <div class=\"ref-group\">\n      <h4>II. Fire Ecology, Coexistence Mechanisms &amp; Subterranean Geophytes</h4>\n      <ul class=\"ref-list\">\n        <li>Burger, N. &amp; Bond, W. J. (2015). Flammability traits of Cape fynbos shrubs across South African biomes; Keeley, J. E. &amp; Pausas, J. G. (2022). Evolutionary ecology of fire.</li>\n        <li>de Lange, J. H. &amp; Boucher, C. (1990). Autecological studies on <em class=\"taxon\">Audouinia capitata</em>: plant-derived smoke as a seed germination cue. <em>South African Journal of Botany</em>; Brown, N. A. C. (1993) (<em class=\"taxon\">Passerina vulgaris</em> aqueous smoke trials).</li>\n        <li>Procheș, Ș. et al. (2006). Geophyte diversity in the Greater Cape Floristic Region (2,098 spp., 84% endemism).</li>\n        <li>Slingsby, J. A. &amp; Verboom, G. A. (2006). Phylogenetic relatedness limits co-occurrence at fine spatial scales (<em class=\"taxon\">Tetraria</em>). <em>The American Naturalist</em>.</li>\n        <li>Hawkins, H.-J. et al. (2009). Hydraulic redistribution in <em class=\"taxon\">Protea repens</em> via ²H₂O tracing; Skelton et al. (2015, 2023) &amp; Yates et al. (2010) (ericoid leaf thermodynamics and hydraulic vulnerability).</li>\n      </ul>\n    </div>\n    <div class=\"ref-group\">\n      <h4>III. Lanaria, Out-of-Cape Dispersal, Erica &amp; Evolutionary Chronology</h4>\n      <ul class=\"ref-list\">\n        <li>Wang, Y. et al. (2024). Reticulate evolution and transcriptome phylogenomics of Asparagales (455 species). <em>Nature Communications</em> 15(1): 9663 (DOI: 10.1038/s41467-024-53943-6). (Confirms <em class=\"taxon\">Lanaria lanata</em> lacks the orchid WGD and reveals c. 33% ancient hybrid ancestry in the hypoxidoid ancestor.)</li>\n        <li>Galley, C. et al. (2007). The Cape element in the Afrotemperate flora: from Cape to Cairo? <em>Proc. R. Soc. B</em>. (94% northward dispersal across four core clades.)</li>\n        <li>Richardson, J. E. et al. (2003). Rapid diversification and 8,000 km transoceanic dispersal in <em class=\"taxon\">Phylica</em> (Rhamnaceae); Valente et al. (2010) (<em class=\"taxon\">Protea</em> expansion into tropical savannas).</li>\n        <li>Pirie, M. D. et al. (2016, 2024); Elliott et al. (2024); Oliver, E. G. H. (2000) (851 <em class=\"taxon\">Erica</em> spp., synonymisation of 22 minor genera, EDGE conservation assessment and diploid 2<em class=\"taxon\">n</em> = 24 dominance).</li>\n        <li>Musker, S. D., Pirie, M. D. &amp; Nürk, N. M. (2024). <em>Molecular Ecology</em> (<em class=\"taxon\">Erica abietina</em> hybridisation and ghost introgression); McCarren et al. (2021, 2024) (viscous-corolla defence and long-proboscid fly pollination); Hitchcock &amp; Rebelo (2017) (<em class=\"taxon\">Erica verticillata</em> reintroduction).</li>\n        <li>Verboom, G. A. et al. (2009); Linder, H. P. (2003, 2014); Bytebier et al. (2011); Hoffmann et al. (2015); Born et al. (2007) (33 Cape clades, staggered colonisation and museum/cradle dynamics).</li>\n      </ul>\n    </div>\n    <div class=\"ref-note\">\n      <strong>Empirical Boundaries:</strong> No chromosome-level reference genome has yet been published for <em class=\"taxon\">Lanaria lanata</em>, so post-speciation transposable-element expansion and methylation dynamics await whole-genome sequencing; similarly, exact genus-wide proportions of polyploidy and hybrid speciation across all ~700 Cape <em class=\"taxon\">Erica</em> species remain unexhausted. All field photographs are sourced from iNaturalist research-grade open archives and Wikimedia Commons.\n    </div>\n  ","regions":{"NW":{"name":"Northwestern Centre","short":"Northwestern","tag":"Cederberg & Olifants River Valley","endemics":"c. 480 endemics","rockSum":"Table Mountain Quartzite · Cedarberg Shale Band","rep":"Clanwilliam Cedar, Rooibos, Snow Protea","contrast":"Hotter and drier in summer (Csa) than the Southwestern Centre to the south and lacking tablecloth-cloud moisture; eastwards across the divide rainfall drops precipitously into the Tankwa Karoo cool desert (BWk).","pts":["West Sandplain","Olifants Valley","Cedarberg Shale","Groot Winterhoek 2,077 m","Tankwa Karoo"],"bands":[{"b":"West Sandplain & Valley","r":"Alluvial sand · Coastal fog","v":"Sand Fynbos & Strandveld","t":"Bachmann's Restio, Strawberry Spiderhead"},{"b":"Lower–Mid Sandstone","r":"Leached acidic quartzite","v":"Arid Mountain Fynbos","t":"Rooibos, Round-Leaf Buchu"},{"b":"Cedarberg Shale Bench","r":"Nardouw Sandstone / Shale Band","v":"Shale Corridor & High Fynbos","t":"Pakhuis Conebush, Flycatcher Bush"},{"b":"Alpine Snow Crests","r":"Frost-shattered quartzite","v":"Dwarf Alpine Fynbos & Cedars","t":"Clanwilliam Cedar, Snow Protea"}],"prose":["Anchored by the Cederberg and Groot Winterhoek ranges, the Northwestern Centre forms the arid northern frontier where the Cape flora meets the Succulent Karoo. Winter fronts bring generous rain and snow to high quartzitic summits, followed by five rainless, sun-baked summer months.","Sandwiched between massive sandstone cliffs, the moisture-retaining Cedarberg Shale Band weaves a fertile herbaceous corridor along the spine, whilst high alpine crevices shelter the relict conifer Clanwilliam cedar."],"culture":"Cederberg rock shelters preserve more than two thousand San red-ochre paintings (including Stadsaal and Sevilla). Generational Khoisan ethnobotanical mastery of wild rooibos and buchu—alongside nineteenth-century logging of aromatic Clanwilliam cedar for farmhouses and telegraph poles—lies deeply etched into these valleys."},"SW":{"name":"Southwestern Centre","short":"Southwestern","tag":"Table Mountain, Cape Peninsula & Kogelberg","endemics":"c. 1,100 endemics","rockSum":"Ordovician Table Mountain Quartzite · Cape Granite","rep":"King Protea, Red Disa, Cape Edelweiss","contrast":"Centred on cool-summer Mediterranean climate (Csb), receiving the Western Cape's heaviest winter frontal rain and summer occult fog via Table Mountain's 'tablecloth' cloud; cooler and moister than NW, yet retaining a clear summer drought unlike LB.","pts":["Atlantic Coast","Table Mtn 1,086 m","Cape Flats","Kogelberg","Hex River 2,249 m"],"bands":[{"b":"Coastal Sands & Granite Footslopes","r":"Acidic sandflats · Cape Granite","v":"Lowland Sand Fynbos & Silver Trees","t":"Silver Tree, Mealie Heath"},{"b":"Peninsula & Mountain Sandstone","r":"Table Mountain Quartzite","v":"Mountain Fynbos & Blackwater Seeps","t":"King Protea, Marsh Rose, Palmiet"},{"b":"Tabletop & Cloud Belt","r":"Flat-bedded quartzite · Acid peat","v":"Mist-Belt Fynbos & Cliff Seeps","t":"Red Disa, Cape Edelweiss"},{"b":"Hex River Snow Peaks","r":"Periglacial weathered quartzite","v":"Alpine Dwarf & Cushion Fynbos","t":"Blue Disa, Cluster Disa"}],"prose":["The Southwestern Centre beats as the floristic heart of the Cape: the Cape Peninsula and Kogelberg alone boast vascular plant densities unmatched anywhere in the temperate world. Steep mountain walls intercept maritime moisture from two oceans, sustaining peat-loving relicts atop Table Mountain even in midsummer.","Pollinator co-evolution reaches extraordinary heights here: nectarless red disa deceives the Table Mountain pride butterfly with scarlet blooms, while proteas and silver trees maintain intricate alliances with Cape sugarbirds and seed-burying ants."],"culture":"Revered by the Khoekhoe as Huriǂoaxa ('Mountain Rising from the Sea'), Table Bay saw the Dutch East India Company establish a refreshment garden and van Riebeeck's wild-almond hedge in 1652, sparking Europe's fascination with Cape flora. Cape Malay kitchens treasure waterblommetjie bredie, and Kirstenbosch—founded in 1913—became the world's first national botanic garden devoted to indigenous plants."},"AP":{"name":"Agulhas Plain Centre","short":"Agulhas Plain","tag":"Ocean Confluence & Limestone Coast","endemics":"c. 110 endemics","rockSum":"Bredasdorp Alkaline Limestone · Acidic Quartz Sand","rep":"Limestone Sugarbush, Royal Heath, Thatching Reed","contrast":"Though still warm-summer Mediterranean (Csb), its low relief and proximity to the warm Agulhas Current bring slightly higher summer rain than the Southwestern Centre, leaving fierce maritime gales and alkaline limestone as dominant ecological filters.","pts":["Agulhas Reefs","Limestone Terraces & Vlei","Bredasdorp Hills","Elim Hills 677 m"],"bands":[{"b":"Coastal Dunes, Lagoons & Flats","r":"Calcareous white sand · Brackish vleis","v":"Dune Thicket & Acid Sand Fynbos","t":"Thatching Reed, Royal Heath"},{"b":"Bredasdorp Limestone Ridges","r":"Pliocene marine shell limestone","v":"Calcicolous Limestone Fynbos","t":"Limestone Sugarbush, Agulhas Conebush"},{"b":"Inland Shales & Ferricrete Hills","r":"Bokkeveld Shale · Ferricrete","v":"Lowland Fynbos & Renosterveld","t":"Walker's Heath, Cape Everlasting"},{"b":"Elim & Bredasdorp High Points","r":"Residual quartzitic sandstone caps","v":"Windward Low-Mountain Fynbos","t":"Silver-Edge Pincushion, Golden Orchid"}],"prose":["Stretching to Africa's southernmost cape, over three-quarters of the Agulhas Plain lies below 150 m. Pleistocene sea-level oscillations left an intricate acid–alkaline mosaic where shell-rich limestone ridges interleave with leached quartz sands, driving sharp edaphic divergence over tens of metres.","Low depressions hold seasonal brackish lagoons and wetlands that serve as the last ark for narrow limestone proteas, royal heaths and coastal restios."],"culture":"Intertidal stone fish traps (vywers) built millennia ago by Khoisan fishers still line Stilbaai and De Hoop. Cape Agulhas's treacherous reefs prompted the construction of Africa's second-oldest working lighthouse in the nineteenth century, whilst local thatching reed (dekriet) has long crowned traditional Cape Dutch cottages."},"LB":{"name":"Langeberg Centre","short":"Langeberg","tag":"Misty Crest & Southern Afromontane Forests","endemics":"c. 300 endemics","rockSum":"Table Mountain Quartzite · Deep Ravine Humus","rep":"Lantern Heath, Geissoloma, Real Yellowwood","contrast":"Transitions into year-round humid temperate oceanic climate (Cfb), bathed in Agulhas Current cloud vapour without marked summer drought—far more evenly moist than SW to the west and receiving over triple the rain of KM to the north.","pts":["South Lagoon","Knysna Forest","Windward Slopes","Langeberg Crest 1,710 m","North Rain Shadow"],"bands":[{"b":"South Lagoons & Breede Valley","r":"Coastal alluvium · Shale hills","v":"Renosterveld & Coastal Forest","t":"Gum-Leaved Conebush, Outeniqua Yellowwood"},{"b":"Fire-Free Gorges & Ancient Forest","r":"Deep humus · Sandstone ravines","v":"Afromontane Evergreen Forest","t":"Real Yellowwood, Bush Lily"},{"b":"Windward Mist-Belt Fynbos","r":"Perhumid acidic quartzite","v":"Wet Cloud-Belt Heath Fynbos","t":"Lantern Heath, Geissoloma"},{"b":"Langeberg High Crest","r":"Exposed weathered quartzite","v":"Alpine Dwarf Fynbos","t":"Red Sugarbush, Wax Heath"}],"prose":["Standing as an east–west barrier, the Langeberg and Outeniqua ranges intercept moist Agulhas air year-round, shrouding southern crests in mist that nurtures lantern heaths and the living fossil Geissoloma whilst sheltering ancient evergreen forests in Grootvadersbosch and Knysna ravines.","To the south, fertile Breede River valleys and shale hills support rich renosterveld, forming a dramatic three-tiered gradient alongside barren sandstone fynbos and fire-free forest."],"culture":"Historically pastoral homeland of the Hessequa and Outeniqua ('Land of Honey' in Khoekhoe), whose foothill communities still harvest and roast wild honeybush tea. Nearby Pinnacle Point caves at Mossel Bay preserve 160,000-year-old archaeological evidence of early modern humans harvesting shellfish, ochre and fire-roasted bulbs."},"KM":{"name":"Karoo Mountain Centre","short":"Karoo Mountains","tag":"Swartberg Ridges & Little Karoo Basin","endemics":"c. 410 endemics","rockSum":"Folded Quartzite Ridges · Arid Little Karoo Gravels","rep":"Cascade Sugarbush, Bitter Aloe, Horse's Teeth","contrast":"Cast in the fierce rain shadow north of the Langeberg, the basin is cool semi-arid (BSk, <300 mm/yr); yet towering Swartberg peaks intercept winter snowstorms aloft, creating a stark 'arid basin, snowy ridge' duality.","pts":["South Ridge","Little Karoo Basin","Seweweekspoortpiek 2,325 m","Great Karoo"],"bands":[{"b":"Arid Little Karoo Basin","r":"White quartz pebbles · Red sandstone","v":"Succulent Karoo & Quartz Fields","t":"Horse's Teeth, Living Stone, Bitter Aloe"},{"b":"Rain-Shadow Foothill Scrub","r":"Bokkeveld Shale · Conglomerate","v":"Arid Renosterveld & Spekboom","t":"Spekboom, Sweet Thorn"},{"b":"Swartberg Mid-Slopes","r":"Steeply folded quartzitic sandstone","v":"Arid Inland Mountain Fynbos","t":"Strap-Leaf Sugarbush, Black-Eyed Heath"},{"b":"Seweweekspoort Alpine Snow Crest","r":"Frost-riven alpine quartzite","v":"Sky-Island Alpine Fynbos","t":"Cascade Sugarbush, Arrow Disa"}],"prose":["The Karoo Mountain Centre crowns the Cape Floristic Region at 2,325 m atop Seweweekspoortpiek. Its parched Little Karoo floor is a realm of quartz-mimicking stone plants, cone plants and windowed haworthias, whereas towering Swartberg ridges rise like misty sky islands catching winter snow.","Intense topographic isolation has enabled alpine proteas and cliff-dwelling disas to diverge independently from peak to peak."],"culture":"San rock art and traditions of foraging subterranean tubers endure across the Swartberg and Little Karoo. In the nineteenth century engineer Thomas Bain engineered the dry-stone Swartberg Pass, whilst Oudtshoorn sustains a century-old craft of hand-tapping bitter aloe sap into medicinal Cape aloes."},"SE":{"name":"Southeastern Centre","short":"Southeastern","tag":"Tsitsikamma Sea Cliffs & Baviaanskloof","endemics":"c. 270 endemics","rockSum":"Kouga Quartzitic Sandstone · Blackwater Gorges","rep":"Black Stinkwood, Porcelain Heath, White Wild Banana","contrast":"Bathed by the warm Agulhas Current along a year-round oceanic coast (Cfb) with a rising share of summer and autumn rain; inland, the Baviaanskloof mega-gorge flips rapidly to cool semi-arid (BSk).","pts":["Indian Ocean Gorge","Tsitsikamma Plateau","Cockscomb 1,757 m","Baviaanskloof"],"bands":[{"b":"Tsitsikamma Cliffs & Forest","r":"Wave-cut quartzite plateau · Blackwater","v":"Coastal Afromontane Forest","t":"Black Stinkwood, White Wild Banana, Arum Lily"},{"b":"Baviaanskloof Valley & Slopes","r":"Shale · Alluvial sandstone valley","v":"Multi-Biome Ecotone","t":"Cape Leadwort, Willowmore Cedar"},{"b":"Kouga Mountain Fynbos","r":"Folded quartzitic slopes","v":"Year-Round Humid Fynbos","t":"Porcelain Heath, Outeniqua Pincushion"},{"b":"Cockscomb High Quartzite Crest","r":"Exposed alpine quartzite","v":"Montane Cloud Fynbos","t":"Broad-Leaf Sugarbush, Two-Spurred Disa"}],"prose":["Steeped in warm Indian Ocean moisture, the Southeastern Centre weaves Tsitsikamma's coastal forests together with tannin-dark Storms River gorges; inland, the 100 km Baviaanskloof mega-gorge uniquely unites fynbos, subtropical thicket, Karoo and grassland within a single valley.","Evenly distributed rain and deeply incised canyons provide fire-free sanctuaries for ancient evergreen timber trees, arborescent wild bananas and shade-loving bulbs."],"culture":"Tsitsikamma translates from Khoekhoe as 'Place of Abundant Sparkling Water'. Eighteenth- and nineteenth-century woodcutters felled yellowwood and stinkwood here for ships and Cape Dutch cabinetry, inspiring both South Africa's earliest forest conservation laws and the enduring legend of the Knysna forest elephants."},"ECR":{"name":"Eastern Cape Transition","short":"Eastern Cape","tag":"Zuurberg to Great Fish River · Albany Thicket","endemics":"c. 185 endemics","rockSum":"Enon Conglomerate · Shales · Eastern Quartzite Ridges","rep":"Crane Flower, Albany Cycad, Real Sugarbush","contrast":"Summer rainfall climbs steeply into warm semi-arid (BSh) and mild oceanic coast (Cfb) with minimal winter frost, opening the ecological gateway from Cape fynbos into Albany subtropical thicket and summer-rainfall grasslands.","pts":["Algoa Dunes","Addo Thicket","Eastern Heights 1,490 m","Great Fish Valley"],"bands":[{"b":"Algoa Dunes & Coastal Valleys","r":"Coastal dunes · Enon conglomerate","v":"Coastal Forest & Albany Thicket","t":"Crane Flower, Coast Coral Tree, Tree Euphorbia"},{"b":"Sundays & Great Fish Valleys","r":"Fertile shales · Red conglomerate","v":"Fire-Free Succulent Thicket","t":"Albany Cycad, Tree Aloe, Baseball Plant"},{"b":"Zuurberg Sandstone Ridges","r":"Easternmost quartzite outliers","v":"Eastern Fynbos & Grassland","t":"Suurberg Cycad, Zuurberg Heath"},{"b":"Eastern Highland Grasslands","r":"Highland sandstone & basalt","v":"Montane Grassland & Savanna Proteas","t":"Silver Sugarbush, Bearded Disa"}],"prose":["The Eastern Cape Transition marks the eastern threshold of the Cape Floristic Region. As nutrient-poor quartzites dip beneath younger sediments east of Algoa Bay, richer shales and Enon conglomerates give rise to dense, fire-free Albany subtropical thicket of towering tree euphorbias, ancient cycads and crane flowers.","Yet atop the Zuurberg and Makhanda sandstone ridges, eastern outposts of fynbos persist tenaciously, interlocking with thicket and summer grassland in a tri-biome tapestry."],"culture":"A historic cultural frontier uniting amaXhosa and Khoisan traditions, where traditional healers (amagqirha) weave aloes, medicinal roots and sacred incense herbs into healing and ancestral rites. Makhanda (Grahamstown) also stood as a nineteenth-century cornerstone of South African systematic botany."}},"land":{"L-NW-0":["Wolfberg Arch","Wind and frost sculpted this monumental arch in Ordovician sandstone, whose crevices shelter fire-free microhabitats."],"L-NW-1":["Maltese Cross","A freestanding sandstone pillar showcasing differential weathering along horizontal Table Mountain Group strata."],"L-NW-2":["Cedarberg Shale Band","A fertile, moisture-retaining marine shale corridor sandwiched between quartzite cliffs along the north–south crest."],"L-NW-3":["Olifants Valley","A winter-rainfall river threading the northwestern trough, juxtaposing fertile alluvium against barren sandstone slopes."],"L-NW-4":["Groot Winterhoek","Highest peak of the Northwestern Centre (2,077 m), where winter snowmelt nourishes alpine quartzitic fynbos."],"L-NW-5":["Sneeuberg Cliffs","Frost-riven alpine sandstone crags safeguarding relict stands of the Clanwilliam cedar."],"L-NW-6":["Lambert's Bay Fog","Atlantic rocky shore and arid sandplain bathed in advective sea fog driven by the cold Benguela Current."],"L-NW-7":["Bokkeveld Plateau","Cool northwestern escarpment renowned for the richest spring bulb displays in southern Africa."],"L-NW-8":["Piketberg Massif","An isolated sandstone outlier rising above the west-coast sandplain, harbouring insular endemic fynbos."],"L-NW-9":["Tankwa Rain Shadow","Severe rain shadow east of the Cederberg where annual precipitation falls below 100 mm."],"L-SW-0":["Table Mountain","Summer south-easterly gales lift over the cliff face to condense the 'tablecloth' cloud, supplying occult mist to summit peatlands."],"L-SW-1":["Cape Point","Sheer quartzitic sea cliffs at Africa's south-western prow, battered relentlessly by maritime wind and salt spray."],"L-SW-2":["Kogelberg Core","Widely regarded as the heartland seedbank of the Cape flora, pairing steep mountain-to-sea relief with minimal disturbance."],"L-SW-3":["Hex River Peaks","The Western Cape's snowiest alpine ramparts, sustaining frost-hardy cushion and dwarf fynbos."],"L-SW-4":["Bainskloof Gorge","Deeply incised quartzitic canyon and amber blackwater torrents linking western foothills with inland valleys."],"L-SW-5":["Jonkershoek Valley","A three-sided amphitheatre of sheer cliffs intercepting more than 2,000 mm of annual rainfall."],"L-SW-6":["False Bay","A sweeping embayment where cold Atlantic waters mingle with warm Agulhas eddies, tempering coastal microclimates."],"L-SW-7":["Paarl Rock","Rounded domes of Cape granite weathering into fertile reddish loams clothed in silver-leaved scrub."],"L-SW-8":["Cape Flats","Deep acidic lowland sands and seasonal winter wetlands supporting critically endangered heaths and bulbs."],"L-SW-9":["Hottentots Holland","Precipitous quartzitic barrier intercepting moisture from both oceans and harbouring dense narrow endemics."],"L-AP-0":["Cape Agulhas","Geographical southernmost point of Africa, marking the official division between the Atlantic and Indian Oceans."],"L-AP-1":["De Hoop Vlei","Dazzling white calcareous mobile dunes damming a coastal river to form a Ramsar brackish wetland."],"L-AP-2":["Agulhas Limestone","Pliocene shell-rich calcareous terraces supporting the world's most distinctive calcicolous fynbos."],"L-AP-3":["Klein River Lagoon","Seasonally breaching estuarine sandbar and coastal cliffs regulating fresh-to-marine salinity gradients."],"L-AP-4":["Soetendalsvlei","The Agulhas Plain's largest natural lake and seasonal saltmarsh, anchoring a network of lowland wetlands."],"L-AP-5":["Potberg Massif","An isolated quartzitic sandstone outlier rising above the coastal plain, overlooking De Hoop and the Southern Ocean."],"L-AP-6":["Bredasdorp Ridge","Low east–west shale and sandstone hills dividing interior valleys from the maritime plain."],"L-AP-7":["Walker Bay Cliffs","Calcareous and sandstone sea cliffs facing the Indian Ocean, whose sheltered waters host calving southern right whales in winter."],"L-AP-8":["Agulhas Bank","Broad shallow continental shelf carrying residual Agulhas warmth and moderating coastal seasonal extremes."],"L-AP-9":["Elim Ferricrete","Ironstone-capped acidic gravelly hills nurturing critically endangered stands of royal heath."],"L-LB-0":["Langeberg Crest","High east–west spine whose mist-wrapped southern slopes contrast dramatically with sunlit northern rain shadows."],"L-LB-1":["Marloth Peaks","Acidic mountain streams and cloud-hung cliffs beneath Clock Peaks, prime habitat for wet-belt heaths and disas."],"L-LB-2":["Grootvadersbosch","The Western Cape's best-preserved ancient afromontane forest, home to centuries-old yellowwoods."],"L-LB-3":["Lower Breede River","The Western Cape's most voluminous river system, winding across southern plains into the Indian Ocean."],"L-LB-4":["Gourits Gorge","A dramatic antecedent gorge slicing clean through Langeberg quartzites to link the Little Karoo with the sea."],"L-LB-5":["Swellendam Shales","Rolling hills of fertile Bokkeveld shale originally cloaked in species-rich renosterveld."],"L-LB-6":["Garcia's Pass","Historic mountain pass bisecting the central Langeberg, revealing the sharp shift from misty south to arid north."],"L-LB-7":["Robinson Pass","High saddle crossing the western Outeniquas amidst luxuriant mist-belt fynbos."],"L-LB-8":["Cape St Blaize","Sandstone headland brushed by warm Indian Ocean currents, adjoining Middle Stone Age coastal caves."],"L-LB-9":["Windward Slopes","South-facing foothills bathed year-round in humid Indian Ocean onshore breezes with no pronounced dry season."],"L-KM-0":["Swartberg Ridge","Towering red-and-grey vertically folded quartzitic ramparts forming the heart of a World Heritage Site."],"L-KM-1":["Seweweekspoortpiek","Apex of the Cape Floristic Region (2,325 m), flanked by a river gorge carved through colossal folded sandstone."],"L-KM-2":["Swartberg Pass","Nineteenth-century dry-stone alpine pass where winter snowmelt percolates deep into quartzitic fissures."],"L-KM-3":["Little Karoo Basin","Arid intermontane basin whose glistening white quartz pebble fields shelter camouflaged dwarf succulents."],"L-KM-4":["Meiringspoort Gorge","Twenty-five-kilometre canyon threaded by waterfalls and sheer folded cliffs connecting the Little and Great Karoo."],"L-KM-5":["Kammanassie Peaks","An isolated quartzitic sky island on the eastern Little Karoo rim preserving high-altitude endemic fynbos."],"L-KM-6":["Cango Caves","Precambrian Cango Group limestones sculpted into monumental subterranean karst chambers and dripstone halls."],"L-KM-7":["Anysberg Massif","Solitary mountain massif along the western Little Karoo where fynbos and Succulent Karoo meet abruptly."],"L-KM-8":["Rooiberg Inselberg","Red-sandstone inselberg rising mid-basin in the Little Karoo, crowned by an isolated island of mountain fynbos."],"L-KM-9":["Olifants–Gamka","Ephemeral arid-zone rivers draining seasonal Little Karoo flash floods along sweet-thorn woodland corridors."],"L-SE-0":["Outeniqua Crest","Intercepts moist Indian Ocean air throughout the year, keeping crests cloud-wrapped and evenly watered."],"L-SE-1":["Knysna Lagoon","Twin sandstone headlands guarding a tidal channel that opens into a vast estuarine lagoon and ancient forest."],"L-SE-2":["Storms River Mouth","Tannin-dark mountain torrent plunging through a sheer quartzitic gorge draped in coastal forest directly into Indian Ocean surf."],"L-SE-3":["Baviaanskloof","A 100-kilometre east–west mega-gorge uniquely uniting seven South African biomes within a single rift valley."],"L-SE-4":["Cockscomb Peak","Twin-summited apex (1,757 m) of the eastern Groot Winterhoek fold belt, crowned in misty alpine fynbos."],"L-SE-5":["Kouga & Langkloof","Elevated longitudinal valley and folded quartzite ridges nestled between the Tsitsikamma and Kouga ranges."],"L-SE-6":["Wilderness Lakes","Five interconnected natural coastal lagoons linked by winding channels and intact wetland communities."],"L-SE-7":["Robberg Peninsula","Slender quartzitic promontory jutting into Plettenberg Bay, dotted with prehistoric sea caves and climbing dunes."],"L-SE-8":["Bloukrans Gorge","A 200-metre-deep tea-coloured blackwater canyon marking the historic frontier between Western and Eastern Cape."],"L-SE-9":["St Francis & Van Stadens","Windswept coastal dune thicket grading inland into deeply cut, floristically rich sandstone kloofs."],"L-ECR-0":["Great Fish River","Traditional eastern boundary of the Cape Floristic Region, its valley clothed in dense succulent thicket."],"L-ECR-1":["Albany Thicket","Dense, fire-free subtropical succulent thicket whose structure is maintained by African elephants and black rhinos."],"L-ECR-2":["Zuurberg Heights","Easternmost fold-belt rampart preserving the final montane outposts of Cape fynbos."],"L-ECR-3":["Sundays River","Warm, virtually frost-free semi-arid valley winding through Albany thicket to Algoa Bay."],"L-ECR-4":["Makhanda & Rietberg","Highland ridge where fynbos, grassland, subtropical thicket and Karoo converge in dramatic proximity."],"L-ECR-5":["Bathurst Thicket","Warm humid coastal hills cloaked in evergreen thicket grading into subtropical coastal forest."],"L-ECR-6":["Cape Recife","Rocky headland anchoring Algoa Bay along the warm Agulhas Current, delivering summer–autumn moisture."],"L-ECR-7":["Bushmans Estuary","Tidal estuary reaching more than 30 km inland between wooded coastal-forest banks."],"L-ECR-8":["Bosberg Massif","Isolated northern mountain outlier bearing rare eastern montane fynbos and highland grassland."],"L-ECR-9":["Alexandria Dunes","One of the Southern Hemisphere's largest coastal mobile dunefields, backing directly onto ancient coastal forest."]},"plant":{"P-NW-0":["Clanwilliam Cedar","Relict cypress confined to high quartzitic rock crevices that shield it from frequent wildfire.","Heavily logged in the nineteenth century for its fragrant, rot-resistant timber used in Cape Dutch rafters and telegraph poles, prompting South Africa's earliest forestry protection."],"P-NW-1":["Rooibos","Needle-leaved legume native to deep acidic sands, equipped with nitrogen-fixing nodules and keen drought tolerance.","Harvested for generations by Khoisan peoples, who fermented and sun-dried its fine shoots into a caffeine-free infusion prized for soothing digestion."],"P-NW-2":["Snow Protea","Prostrate alpine sugarbush wrapped in dense snow-white wool to withstand Cederberg winter frosts."],"P-NW-3":["Pakhuis Conebush","Critically endangered dioecious shrub narrowly restricted to Pakhuis Pass sandstone slopes."],"P-NW-4":["Rocket Pincushion","Reflexed scarlet styles blaze like miniature rockets, exclusively pollinated by sunbirds."],"P-NW-5":["Cederberg Heath","High-altitude northwestern endemic bearing wind-hardy tubular corollas."],"P-NW-6":["Sticky Heath","Corolla exteriors coated in glandular resin that deters nectar-robbing ants."],"P-NW-7":["Dragon Disa","White terrestrial orchid armed with an extraordinarily long spur pollinated solely by long-proboscid flies."],"P-NW-8":["Rose Disa","Bursts into luminous rose-pink spikes across damp seeps during the first spring after wildfire."],"P-NW-9":["Bell Reed","Towering bamboo-like restio forming the architectural backbone of streamsides and mountain slopes."],"P-NW-10":["Bachmann's Thatching Reed","Drought-hardy restio of western sandplains and foothills displaying markedly dimorphic male and female panicles."],"P-NW-11":["Namaqua Kalkoentjie","Arid-slope cormous iris marked with vivid throat blotches that guide long-tongued flies."],"P-NW-12":["Peacock Moraea","Iridescent peacock-blue eyespots at the tepal bases mimic and attract pollinating monkey beetles."],"P-NW-13":["Bokkeveld Cabong","Long-tubed deep violet cormous iris flecked with white, endemic to the Bokkeveld Plateau."],"P-NW-14":["Round-Leaf Buchu","Aromatic rutaceous shrub studded with essential-oil glands, treasured in Khoisan herbal medicine.","A sacred Khoisan herb: powdered oiled leaves served as insect repellent, diuretic, antiseptic and rheumatism remedy; Dutch colonists later steeped it into buchu brandy."],"P-NW-15":["Flycatcher Bush","Captures insects on resinous hairs whilst mutualistic assassin bugs digest prey and supply nitrogen on barren sandstone.","Early Cape farmhouses routinely hung sticky branches indoors as natural flypaper."],"P-NW-16":["March Lily","Sends up huge blush-pink spherical umbels from giant subterranean bulbs just before autumn rains."],"P-NW-17":["Strawberry Spiderhead","Finely divided low proteaceous shrub of deep acidic lowland sand fynbos."],"P-NW-18":["Sederberg Sceptre","Heterophyllous proteaceous shrub combining finely dissected lower leaves with broad entire upper leaves."],"P-NW-19":["Namaqua Pelargonium","Tuberous arid-zone pelargonium erupting into vivid magenta clusters during winter rains."],"P-SW-0":["King Protea","South Africa's national flower; resprouts briskly from a woody lignotuber after fire and is pollinated by Cape sugarbirds.","South Africa's national floral emblem, gracing national sporting crests and coinage as a symbol of resilience and renewal."],"P-SW-1":["Red Disa","Nectarless scarlet orchid of misty waterfall cliffs that exclusively deceives the Table Mountain pride butterfly.","Provincial flower of the Western Cape and badge of the Mountain Club of South Africa, woven into colonial-era legends of the Hex River Valley."],"P-SW-2":["Blue Disa","Opens pure sky-blue spikes in late summer, mimicking blue-flowered legumes to deceive carpenter bees."],"P-SW-3":["Cluster Disa","Nectarless fiery-orange spikes finely mimicking nectar-bearing flowers to lure the Table Mountain pride butterfly."],"P-SW-4":["Cape Edelweiss","Monotypic palaeoendemic predating the orchid whole-genome duplication (2024 transcriptomics indicate c. 33% ancient hybrid ancestry); survives fire via a charred woody rhizome before sending up UV-shielding snow-white woolly heads."],"P-SW-5":["Silver Tree","Restricted to Table Mountain granite slopes; silky silver leaves shimmer in wind, while plumed seeds parachute away after fire.","A historic Cape Town landmark; in Victorian times visitors prized hand-painted Table Mountain miniatures brushed onto its velvety silver leaves as keepsake bookmarks."],"P-SW-6":["Peninsula Conebush","High-altitude Cape Peninsula endemic holding serotinous cones for years until wildfire heat releases the seed."],"P-SW-7":["Marsh Rose","Critically endangered protead of Kogelberg peat bogs, its translucent rose bracts hanging like nodding roses."],"P-SW-8":["Fire Heath","Equipped with a robust underground lignotuber, sending up scarlet tubular flowers mere months after wildfire."],"P-SW-9":["Tassel Heath","Pendulous tubular blossoms with protruding dark anthers specifically shaped for orange-breasted sunbirds."],"P-SW-10":["Scarlet Tassel Heath","Dense upright crimson flower spikes offering year-round nectar to sunbirds and sugarbirds."],"P-SW-11":["Mealie Heath","Lowland seasonal-wetland endemic packing golden-yellow tubular flowers into dense cob-like spikes."],"P-SW-12":["False Heath","Ancient monotypic genus of Bruniaceae bearing a woody lignotuber and crimson terminal heads."],"P-SW-13":["Blue Roella","Cape-endemic bellflower shrublet whose violet-blue bells carry a deep purple inner ring."],"P-SW-14":["Palmiet","Monotypic ancient reed anchoring rushing blackwater torrents—an indispensable ecosystem engineer of Cape riverbeds.","Early Cape settlers wove its tough leaf fibres into ropes, sun hats and brushes, and ate the tender stem pith."],"P-SW-15":["Horsetail Restio","Tall restio with whorled feathery side-shoots reminiscent of horsetails, anchored by fire-hardy rhizomes."],"P-SW-16":["Bush Iris","Rare woody shrub-iris exhibiting true secondary thickening and intense sapphire-blue starry clusters."],"P-SW-17":["Bokmakierie's Tail","Monotypic woody iris of sodden peat seeps offering yellow-and-black tubular blooms to sugarbirds."],"P-SW-18":["Cape Agapanthus","Evergreen leathery strap-leaves bursting into deep-blue umbels across sandstone slopes after fire.","Used across southern African traditions as a prenatal herbal infusion and planted near homesteads for protection."],"P-SW-19":["Granny Bonnet","Hooded terrestrial orchid with trailing sepal tails, dispensing floral oils to attract oil-collecting bees."],"P-AP-0":["Limestone Sugarbush","Obligate calcicole protea strictly confined to alkaline coastal Bredasdorp limestone ridges."],"P-AP-1":["Limestone Conebush","Silvery limestone-endemic shrub whose male bushes blaze with golden involucral leaves in winter."],"P-AP-2":["Silver-Edge Pincushion","One of the rare large orange-red pincushions specialised exclusively on alkaline coastal limestone."],"P-AP-3":["Limestone Pagoda","Narrowly endemic limestone protead with imbricate overlapping leaves stacked into pagoda spires."],"P-AP-4":["Gansbaai Heath","Profusely flowering heath restricted to limestone foothills between Walker Bay and Gansbaai."],"P-AP-5":["Limestone Heath","Obligate limestone-crevice heath bearing crisp white bells impervious to salt-laden gales."],"P-AP-6":["Royal Heath","Critically endangered Elim sand-flat jewel bearing glossy crimson-white-and-green waxy tubes."],"P-AP-7":["Walker's Heath","Rare cliff-dwelling heath with dense blush-pink spikes along the Southwestern–Agulhas transition."],"P-AP-8":["Albertinia Thatching Reed","Stately two-metre restio traditionally harvested for weatherproof Cape Dutch thatch roofs.","The premier reed for traditional Cape Dutch thatching along the south coast, sustaining a century-old harvesting craft centred on Albertinia."],"P-AP-9":["Cape Thatching Reed","Tufted restio tolerating salt winds and seasonal waterlogging, marked by contrasting dark-brown culm sheaths.","Traditionally woven alongside Albertinia thatching reed for cottage roofs and garden windbreaks."],"P-AP-10":["Coastal Freesia","Fragrant wild freesia of coastal limestones and dunes—an ancestor of modern florist freesias."],"P-AP-11":["Blue Afrikaner","Sweetly scented violet-blue gladiolus flecked with yellow, blooming across winter sandflats."],"P-AP-12":["Yellow Moraea","Luminous golden-to-amber iris sweeping across lowland fynbos in the wake of wildfire."],"P-AP-13":["Bush-Tick Berry","Salt- and wind-hardy coastal daisy shrub whose fleshy purple-black fruits are dispersed by birds.","Khoisan foragers ate the sweet ripe berries and used leaf infusions for traditional washes."],"P-AP-14":["Blombos","Fine-leaved composite shrub whose creamy papery involucres exhale a honeyed fragrance in autumn and winter.","Several southern African communities burn its aromatic twigs as cleansing incense to purify homesteads."],"P-AP-15":["Cape Everlasting","Clothed in dense silver wool and crowned with crisp white papery flowerheads that never fade.","Because the papery heads retain their brilliance for years when dried, they remain staples of south-coast dried bouquets."],"P-AP-16":["Limestone Buchu","Aromatic dwarf shrub of coastal limestone outcrops starred with dense white blossoms."],"P-AP-17":["Golden Orchid","Deep purple hood paired with bright yellow lateral sepals—one of few disas adapted to coastal dunes."],"P-AP-18":["Slender Disa","Miniature disa of seasonally flooded sandflats carpeting wet depressions in pale yellow late in winter."],"P-AP-19":["Chincherinchee","Pure white tepals centred on a dark chocolate ovary, famous for its extraordinary vase life.","Because cut stems keep blooming for weeks without water, nineteenth-century sailors routinely carried bundles home to Europe as keepsakes."],"P-LB-0":["Lantern Heath","Langeberg treasure: glowing tangerine urns rimmed in emerald green, lacquered in viscous resin against nectar thieves."],"P-LB-1":["Two-Tone Heath","Graduated crimson-to-yellow tubular bells epitomising bird-pollinated south-coast heaths."],"P-LB-2":["Wax Heath","Translucent porcelain-white waxy globes thriving on mist-swept windward Langeberg slopes."],"P-LB-3":["Water Heath","Streamside shrublet bearing curved orange-red tubes favoured by malachite and orange-breasted sunbirds."],"P-LB-4":["Geissoloma","Monotypic ancient living fossil of Geissolomataceae restricted solely to perhumid Langeberg sandstone slopes."],"P-LB-5":["Red Sugarbush","High-crest endemic framing coral-red bracts in dense snow-white bearded fringes."],"P-LB-6":["Ladismith Sugarbush","Unmistakable pine-needle blue-green foliage paired with sumptuous deep-crimson flowerheads."],"P-LB-7":["Gum-Leaved Conebush","Tall shrub to small tree illuminating southern slopes with bright golden bracts in winter and spring."],"P-LB-8":["Langeberg Pincushion","Langeberg endemic producing luminous yellow-to-orange pincushion heads on southern sandstone."],"P-LB-9":["Dewstick","Entire-leaved sticky-haired shrub of peat seeps relying on mutualistic bugs to digest insect prey."],"P-LB-10":["Veined Disa","Emerges in wet post-fire peat bogs with delicately rose-veined pink petals."],"P-LB-11":["Stream Disa","Clings to mossy boulders beside perennial mountain streams, dotting pale blush petals with rose flecks."],"P-LB-12":["Broom Reed","Finely tufted ground-layer restio that regenerates briskly after periodic fire."],"P-LB-13":["Real Yellowwood","South Africa's national tree, crowning the fire-sheltered ravine canopies of Grootvadersbosch.","South Africa's national tree; prized during the eighteenth and nineteenth centuries for Cape Dutch floorboards, beams and heirloom furniture, sparking the historic Knysna timber era."],"P-LB-14":["Outeniqua Yellowwood","Tallest giant of the Knysna forests, soaring past 40 m and living for a millennium.","Iconic giant of the Knysna forest reserves, historically felled for ship masts and structural beams."],"P-LB-15":["Bush Lily","Shade-tolerant forest-floor bulb bearing pendulous orange-red green-tipped trumpets in rich humus."],"P-LB-16":["George Lily","Celebrated fire lily sending up vivid scarlet trumpets after wildfire or summer mountain mist."],"P-LB-17":["Waterfall Gladiolus","Cascades from wet waterfall ledges with crimson white-diamond petals pollinated by the Table Mountain pride butterfly."],"P-LB-18":["Featherhead","Rhamnaceous shrub whose terminal bracts are plumed in silky golden-white feathers like miniature pompoms."],"P-LB-19":["Beatrice Watsonia","Stately evergreen sword-leaved corm sending up fiery-orange summer spikes for sunbirds."],"P-KM-0":["Cascade Sugarbush","Prostrate alpine protea trailing across snow-line ledges with frost-hardy blush-pink heads."],"P-KM-1":["Strap-Leaf Sugarbush","Drought-hardy protea of arid northern slopes bearing thick, sun-resistant strap-shaped leaves."],"P-KM-2":["Swartberg Conebush","High-altitude Swartberg endemic unfolding golden involucral bracts as winter snows melt."],"P-KM-3":["Wart-Stemmed Pincushion","Resprouts from a woody lignotuber after fire to bear golden-orange pincushion blooms."],"P-KM-4":["Black-Eyed Heath","Profuse pale lilac-pink bells accented by jet-black protruding anthers; drought-hardy and long-flowering."],"P-KM-5":["Showy Karoo Heath","Inland arid-sandstone endemic bearing tight snow-white to blush terminal clusters."],"P-KM-6":["Ribbed Heath","Dwarf crevice heath of cool alpine ridges distinguished by prominently ribbed leaf margins."],"P-KM-7":["Sieber's Restio","Frost-hardy montane restio weaving low grassy cushions just below the winter snowline."],"P-KM-8":["Shrubby Thatching Reed","Drought-adapted rocky-slope restio dangling silvery-bronze inflorescences in mountain winds."],"P-KM-9":["Spekboom","Succulent woody shrub capable of switching between C3 and CAM photosynthesis—a champion of arid carbon capture.","Its pleasantly tart young leaves are traditionally eaten to quench thirst and used by local pastoralists to soothe sore throats and nourish nursing mothers."],"P-KM-10":["Bitter Aloe","Single-stemmed arborescent aloe insulated by a skirt of dry dead leaves, raising tangerine candelabra spikes in midwinter.","Khoekhoe and amaXhosa tappers have long harvested its bitter leaf sap to boil into medicinal 'Cape aloes' for laxative, wound and joint remedies—an enduring Little Karoo craft."],"P-KM-11":["Partridge-Breasted Aloe","Crisp white tiger-barred leaves tucked beneath the protective shade of arid Karoo nurse shrubs."],"P-KM-12":["Horse's Teeth","Little Karoo endemic whose truncated translucent leaf windows sit flush with the soil for subterranean photosynthesis."],"P-KM-13":["Living Stone","Dwarf mesemb flawlessly mimicking white quartz pebbles before opening bright yellow daisy-like flowers after autumn rain."],"P-KM-14":["Button Mesemb","Rests through summer drought inside papery dry sheaths, opening delicately scented flowers with winter rains."],"P-KM-15":["Thick-Foot Pachypodium","Anchored by an immense subterranean caudex, tipping spiny branches with rose-pink starry flowers."],"P-KM-16":["Melon Spurge","Spineless, ribbed globose succulent patterned in pale and deep green bands; dioecious and fiercely drought-hardy."],"P-KM-17":["Square-Stemmed Pelargonium","Succulent four-angled scrambling stems bearing asymmetric four-petalled cream-and-rose flowers."],"P-KM-18":["Sweet Thorn","Deep-rooted riparian indicator tree tapping groundwater and bursting into fragrant golden pompom blooms in summer.","Yields sweet edible resin (historically 'Cape gum'), while its tannin-rich bark served for leather tanning and traditional remedies."],"P-KM-19":["Arrow Disa","Inhabits cool rock fissures and damp waterfall ledges, displaying snow-white sepals pencilled with lilac veins."],"P-SE-0":["Black Stinkwood","Rare evergreen laurel yielding fragrant dark-veined timber—a cornerstone of ancient temperate forests.","The most coveted dark-grained hardwood of classic Cape Dutch cabinetry; powdered bark also features in amaXhosa and Zulu traditional medicine."],"P-SE-1":["Cape Chestnut","Lofty rutaceous forest tree crowning midsummer canopies in billowing clouds of pink starry blossom.","AmaXhosa tradition strings its glossy round seeds into wristlets worn as charms for good fortune."],"P-SE-2":["Outeniqua Pincushion","Southern Tsitsikamma endemic pairing glossy hairless leaves with glowing crimson pincushions."],"P-SE-3":["Broad-Leaf Sugarbush","Clasping heart-shaped leathery leaves crowning south-coast ridges with deep rose-pink flowerheads."],"P-SE-4":["Forest Sugarbush","Tall upright protea thriving along humid forest margins and moist sandstone slopes."],"P-SE-5":["Grey Conebush","Streamside and forest-margin conebush bearing neat, tightly packed conical cones."],"P-SE-6":["Porcelain Heath","South-coast endemic displaying inflated pure-white ribbed urns gleaming like fine porcelain."],"P-SE-7":["Forest-Edge Heath","Deep crimson tubular flowers tipped in emerald green along the boundary of forest and fynbos."],"P-SE-8":["Translucent Heath","Semi-translucent rose-violet tubes rimmed with vivid green on humid windward southern slopes."],"P-SE-9":["White Wild Banana","Arborescent giant bird-of-paradise unfurling pure-white spathes and petals along coastal forest edges."],"P-SE-10":["Common Agapanthus","Clump-forming evergreen strap-leaves lifting dramatic sky-blue spherical umbels in summer.","Known to the amaXhosa as isiCakathi, its root infusions are traditionally prepared for maternal care and newborn protection."],"P-SE-11":["Knysna Lily","Broad, spirally twisted grey-green leaves framing sumptuous pendulous red, yellow and green trumpets."],"P-SE-12":["Arum Lily","Graceful pure-white spathes rising from marshes and streamsides, thriving in seasonal standing water.","Young petioles were traditionally boiled to remove oxalates as a green vegetable, while warmed leaves served as poultices for gout and swellings."],"P-SE-13":["Two-Spurred Disa","Open-slope sandstone orchid bearing tall spikes of white-and-green double-spurred flowers."],"P-SE-14":["Giant Swamp Orchid","Stately evergreen ground orchid of forest-edge marshes raising flowering stems past 1.5 m."],"P-SE-15":["Cape Leadwort","Scrambling shrub covered in cool sky-blue clusters whose sticky glandular calyces hitchhike on passing animals.","Used in amaXhosa herbal practice for headaches and bruises, and planted beside homesteads as protection against lightning."],"P-SE-16":["Cape Honeysuckle","Scrambling woody shrub of forest edges offering blazing tangerine tubular blooms to sunbirds.","Bark decoctions are used in folk medicine to ease fevers, chest discomfort and sleeplessness."],"P-SE-17":["Fourcade's Restio","Tsitsikamma southern-slope endemic forming the verdant understorey on wet sandstones."],"P-SE-18":["Willowmore Cedar","Critically endangered relict cypress clinging solely to sheer cliffs of the Baviaanskloof and Kouga canyons."],"P-SE-19":["Buttonbush","Bruniaceous shrublet tipping fine needle-clad branches with creamy globular flowerheads."],"P-ECR-0":["Crane Flower","Vivid orange and royal-blue petals poised like a bird in flight, pollinated by perching weavers and sunbirds.","Named in the eighteenth century for Queen Charlotte of Mecklenburg-Strelitz, becoming an enduring botanical emblem of South Africa."],"P-ECR-1":["Albany Cycad","Ancient dioecious gymnosperm of Eastern Cape river valleys and coastal forest margins.","Historically, amaXhosa and Khoisan communities buried and fermented its starchy stem pith to remove toxins before baking 'breadtree' loaves."],"P-ECR-2":["Suurberg Cycad","Towering ridge-top cycad rising several metres beneath sweeping palm-like arched fronds."],"P-ECR-3":["Coast Coral Tree","Stately deciduous coastal-forest tree ablaze with scarlet pea-flowers on bare branches at winter's end.","Revered by the amaXhosa as umSintsi, a sacred tree whose late-winter blooming heralds the season for spring planting."],"P-ECR-4":["Real Sugarbush","Widespread honey-rich protea whose copious nectar supplied classic Cape sugarbush syrup.","Early Cape settlers and indigenous communities boiled its abundant nectar into soothing cough syrup—immortalised in the folk song 'Suikerbossie'."],"P-ECR-5":["Silver Sugarbush","Summer-rainfall arborescent protea pairing silky silver foliage with deep crimson bracts."],"P-ECR-6":["Common Sunshine Conebush","Resprouts vigorously from a woody lignotuber after fire, glowing with red-and-gold winter bracts."],"P-ECR-7":["Zuurberg Heath","Endemic to Eastern Cape sandstone ridges, clustering tiny pure-white flowers at branch tips."],"P-ECR-8":["Grahamstown Heath","Endemic to the Van Stadens–Makhanda highlands, crowding branches with rosy pink bells."],"P-ECR-9":["River Euphorbia","Three-angled candelabra tree euphorbia soaring past ten metres to define the thicket skyline."],"P-ECR-10":["Baseball Plant","Rare spineless spherical euphorbia of the Eastern Cape Karoo margin banded in olive-grey and maroon."],"P-ECR-11":["French Aloe","Multi-branched tree aloe with recurved pale-green white-toothed leaves and winter tangerine racemes."],"P-ECR-12":["Gregarious Candelabra Lily","Erupts in synchronised carpets of crimson spherical umbels across Eastern Cape grasslands after autumn rain."],"P-ECR-13":["Paintbrush Lily","Coastal-forest shade bulb unfurling fiery-red stamen brushes cupped within purple-spotted bracts."],"P-ECR-14":["Bearded Disa","Sandstone-grassland disa distinguished by pale-green hoods and intricately fringed lilac lips."],"P-ECR-15":["Yellow Eulophia","Slender flowering spikes carrying bright canary-yellow blooms across coastal dunes and transitional grasslands."],"P-ECR-16":["Ivy-Leaved Pelargonium","Succulent peltate ivy-like leaves scrambling through thicket—progenitor of modern trailing balcony pelargoniums.","Tender tart shoots are edible, while crushed leaf sap is applied in folk medicine to minor cuts and insect stings."],"P-ECR-17":["Port St Johns Creeper","Woody riverine climber native to the Eastern Cape, draped in soft pink throat-veined trumpets."],"P-ECR-18":["Cape Restio","Graceful tall eastern restio swaying reddish-brown plumes like horses' manes in the breeze."],"P-ECR-19":["Tree Aloe","The world's tallest arborescent aloe, rising majestically among subtropical Eastern Cape valley forests."]}};
   </script>
 
   <script id="atlas-engine">
   (function () {
     "use strict";
     const DATA = window.ATLAS_DATA;
+    const EN = window.I18N_EN || {};
     const state = {
+      lang: "zh",
       theme: "dark",
       mapLayer: "topo",
       koppen: "ALL",
       activeReg: null,
+      activeElev: null,
       showMapLabels: true,
       activeFeatIdx: null,
+      openModalId: null,
       starTime: 0,
       maskTime: 0,
       dirty: true
+    };
+    const isEn = () => state.lang === "en";
+    function locItem(it) {
+      if (!isEn() || !it) return it;
+      const fc = EN.fynbosCards && EN.fynbosCards[it.id];
+      if (fc) return { ...it, zh: fc.zh, alt: fc.alt, regName: fc.regName, localName: fc.localName, note: fc.note, ethno: fc.ethno || "" };
+      if (EN.topics) {
+        for (const tid of Object.keys(EN.topics)) {
+          const tc = EN.topics[tid].cards && EN.topics[tid].cards[it.id];
+          if (tc) return { ...it, zh: tc.zh, alt: tc.alt, regName: EN.topics[tid].shortTitle, localName: tc.localName, note: tc.note };
+        }
+      }
+      const ln = EN.land && EN.land[it.id];
+      if (ln) {
+        const regEn = EN.regions && EN.regions[it.regCode];
+        return { ...it, zh: it.sub || ln[0], regName: regEn ? regEn.name : it.regName, note: ln[1] };
+      }
+      const pl = EN.plant && EN.plant[it.id];
+      if (pl) {
+        const regEn = EN.regions && EN.regions[it.regCode];
+        return { ...it, zh: pl[0], regName: regEn ? regEn.name : it.regName, note: pl[1], ethno: pl[2] || "" };
+      }
+      return it;
+    }
+    function locReg(reg) {
+      if (!isEn() || !EN.regions || !EN.regions[reg.code]) return reg;
+      const r = EN.regions[reg.code];
+      return {
+        ...reg,
+        nameZh: r.name,
+        shortZh: r.short,
+        tag: r.tag,
+        endemics: r.endemics,
+        rockSum: r.rockSum,
+        rep: r.rep,
+        contrast: r.contrast,
+        prose: r.prose,
+        culture: r.culture,
+        bands: reg.bands.map((b, i) => ({ ...b, ...r.bands[i] })),
+        pts: (() => {
+          let pi = 0;
+          return reg.pts.map(p => (p.length > 2 && p[2]) ? [p[0], p[1], (r.pts[pi++] || p[2])] : p);
+        })()
+      };
+    }
+    function locTopic(t) {
+      if (!isEn() || !EN.topics || !EN.topics[t.id]) return t;
+      const te = EN.topics[t.id];
+      return { ...t, tag: te.tag, title: te.title, shortTitle: te.shortTitle, lead: te.lead, prose: te.prose, highlights: te.highlights };
+    }
+    function locKoppen(k) {
+      if (!isEn() || !EN.koppen || !EN.koppen[k.code]) return k;
+      return { ...k, name: EN.koppen[k.code][0], desc: EN.koppen[k.code][1] };
+    }
+    function locFeatLabel(code, idx, fallback) {
+      if (isEn() && EN.land && EN.land[`L-${code}-${idx}`]) return EN.land[`L-${code}-${idx}`][0];
+      return fallback;
+    }
+    const ZH_SNAP = {
+      docTitle: document.title,
+      brandTitle: document.querySelector(".brand-title").textContent,
+      eyebrow: document.querySelector(".eyebrow").textContent,
+      heroH1: document.querySelector(".hero h1").textContent,
+      heroLead: document.querySelector(".hero-lead").textContent,
+      quartet: Array.from(document.querySelectorAll("#quartet-grid .q-card")).map(c => ({
+        h3: c.querySelector("h3").textContent,
+        sub: c.querySelector(".q-sub").innerHTML,
+        p: c.querySelector("p").innerHTML
+      })),
+      fynbosTitle: document.querySelector("#fynbos-section .section-title").textContent,
+      fynbosSub: document.querySelector("#fynbos-section .section-sub").innerHTML,
+      fynbosTriad: Array.from(document.querySelectorAll("#fynbos-section .triad-box")).map(b => ({
+        h4: b.querySelector("h4").innerHTML,
+        meta: b.querySelector(".triad-meta").innerHTML,
+        p: b.querySelector("p").innerHTML
+      })),
+      fynbosRail: document.querySelector("#fynbos-section .rail-title").textContent,
+      mapTitle: document.querySelector("#map-section .section-title").textContent,
+      mapSub: document.querySelector("#map-section .section-sub").textContent,
+      mapTabs: Array.from(document.querySelectorAll("#map-layer-tabs .pill-btn")).map(b => b.textContent),
+      regionsTitle: document.querySelector("#selector-section .section-title").textContent,
+      regionsSub: document.querySelector("#selector-section .section-sub").textContent,
+      topicsTitle: document.querySelector("#topics-section .section-title").textContent,
+      topicsSub: document.querySelector("#topics-section .section-sub").textContent,
+      cmpTitle: document.querySelector("#cmp-section .section-title").textContent,
+      cmpSub: document.querySelector("#cmp-section .section-sub").textContent,
+      cmpHeaders: Array.from(document.querySelectorAll("#cmp-table thead th")).map(th => th.textContent),
+      refSummary: document.querySelector(".ref-drawer > summary").textContent,
+      refBody: document.querySelector(".ref-drawer .ref-body").innerHTML,
+      footerCredit: document.querySelector(".footer-credit").textContent
     };
     const itemsMap = new Map();
     const poolsMap = new Map();
@@ -2297,7 +2435,7 @@
         const pulse = isSel ? `<circle class="feat-pulse-ring" cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${(br * 1.5).toFixed(1)}" fill="none" stroke="var(--accent)" stroke-width="${sw(1.5)}"/>` : "";
         const badge = `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="${br.toFixed(1)}" fill="${isSel ? "var(--accent)" : "var(--bg)"}" stroke="${isSel ? "var(--bg)" : "var(--accent)"}" stroke-width="${sw(1.1)}"/>` +
                       `<text x="${ax.toFixed(1)}" y="${(ay + 2.6 * inv).toFixed(1)}" text-anchor="middle" fill="${isSel ? "var(--bg)" : "var(--text)"}" font-size="${fs(7.6)}" font-weight="700" pointer-events="none">${num}</text>`;
-        const lbl = showLbl ? `<text class="map-feat-label" x="${(ax + (f.dx || 0) * inv).toFixed(1)}" y="${(ay + (f.dy || -8) * inv).toFixed(1)}" text-anchor="${f.a || "middle"}" fill="var(--text)" font-size="${fs(8.6)}" font-weight="600" stroke-width="${sw(2.6)}">${f.s}</text>` : "";
+        const lbl = showLbl ? `<text class="map-feat-label" x="${(ax + (f.dx || 0) * inv).toFixed(1)}" y="${(ay + (f.dy || -8) * inv).toFixed(1)}" text-anchor="${f.a || "middle"}" fill="var(--text)" font-size="${fs(8.6)}" font-weight="600" stroke-width="${sw(2.6)}">${locFeatLabel(code, idx, f.s)}</text>` : "";
 
         unclipped += `<g class="map-feat" data-fidx="${idx}" opacity="${dimOp}">${geom}${pulse}${badge}${lbl}</g>`;
       });
@@ -2360,7 +2498,7 @@
       if (layer === "ocean" && !o.focusCode) {
         const bCurve = toSmoothPath(parseLonLat("17.9,-34.7 17.5,-33.4 17.4,-32.0 17.45,-30.8"), false);
         const aCurve = toSmoothPath(parseLonLat("28.1,-33.3 26.2,-34.3 23.4,-34.95 20.5,-35.15"), false);
-        ocean = `<path d="${bCurve}" fill="none" stroke="#62b4d8" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/><text x="26" y="210" fill="#62b4d8" font-size="11" font-weight="700">本格拉寒流 ↑</text><path d="${aCurve}" fill="none" stroke="#e08456" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/><text x="540" y="432" fill="#e08456" font-size="11" font-weight="700">← 厄加勒斯暖流</text>`;
+        ocean = `<path d="${bCurve}" fill="none" stroke="#62b4d8" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/><text x="26" y="210" fill="#62b4d8" font-size="11" font-weight="700">${isEn() ? EN.map.oceanLabels.benguela : "本格拉寒流 ↑"}</text><path d="${aCurve}" fill="none" stroke="#e08456" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round"/><text x="540" y="432" fill="#e08456" font-size="11" font-weight="700">${isEn() ? EN.map.oceanLabels.agulhas : "← 厄加勒斯暖流"}</text>`;
       }
 
       return `${defs}${bath}${land}${islands}<g clip-path="url(#${clipId})">${clipped}${featClipped}</g>${ocean}${labels}${marks}`;
@@ -2425,7 +2563,7 @@
       const svg = document.getElementById("main-map");
       if (svg) svg.innerHTML = buildMapInner(state.mapLayer, state.koppen, { clipId: "cape-land-clip-main", zoomScale: 1 });
       const brief = document.getElementById("map-layer-brief");
-      if (brief) brief.innerHTML = LAYER_BRIEFS[state.mapLayer] || LAYER_BRIEFS.topo;
+      if (brief) brief.innerHTML = (isEn() && EN.layerBriefs ? EN.layerBriefs[state.mapLayer] : LAYER_BRIEFS[state.mapLayer]) || LAYER_BRIEFS.topo;
     }
 
     try {
@@ -2445,21 +2583,26 @@
     } catch (e) { console.error(e); }
 
     /* 3. Köppen Climate Legend */
-    try {
+    function renderKoppen() {
       const strip = document.getElementById("koppen-strip");
       const box = document.getElementById("koppen-box");
-      strip.innerHTML = DATA.koppen.map(k => `<button type="button" class="pill-btn ${k.code === "ALL" ? "is-on" : ""}" data-k="${k.code}">${k.name}</button>`).join("");
-      const updateKoppen = code => {
-        state.koppen = code;
-        const k = DATA.koppen.find(x => x.code === code) || DATA.koppen[0];
-        box.innerHTML = `<strong>${k.name}：</strong>${k.desc}`;
-        strip.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("is-on", b.dataset.k === code));
-        renderMainMap();
-      };
-      updateKoppen("ALL");
+      if (!strip || !box) return;
+      strip.innerHTML = DATA.koppen.map(raw => {
+        const k = locKoppen(raw);
+        return `<button type="button" class="pill-btn ${k.code === state.koppen ? "is-on" : ""}" data-k="${k.code}">${k.name}</button>`;
+      }).join("");
+      const k = locKoppen(DATA.koppen.find(x => x.code === state.koppen) || DATA.koppen[0]);
+      box.innerHTML = `<strong>${k.name}${isEn() ? ": " : "："}</strong>${k.desc}`;
+    }
+    try {
+      const strip = document.getElementById("koppen-strip");
+      renderKoppen();
       strip.addEventListener("click", e => {
         const b = e.target.closest("[data-k]");
-        if (b) updateKoppen(b.dataset.k);
+        if (!b) return;
+        state.koppen = b.dataset.k;
+        renderKoppen();
+        renderMainMap();
       });
     } catch (e) { console.error(e); }
 
@@ -2732,7 +2875,7 @@
     function updateSwapLabel(id) {
       const pool = poolsMap.get(id); if (!pool) return;
       const valid = getValidUrls(pool);
-      const lbl = `換照 ${pool.idx + 1}/${valid.length}`;
+      const lbl = `${isEn() ? EN.ui.swap : "換照"} ${pool.idx + 1}/${valid.length}`;
       document.querySelectorAll(`.card[data-id="${id}"] .btn-swap`).forEach(b => { b.textContent = lbl; });
     }
     function syncCardPhoto(id, announce) {
@@ -2755,7 +2898,7 @@
         img.src = target;
         if (img.complete && img.naturalWidth > 0) img.classList.add("is-loaded");
       });
-      if (announce) showToast(`已切換 ${it.zh}・第 ${pool.idx + 1}/${valid.length} 張`);
+      if (announce) { const li = locItem(it); showToast(isEn() ? `${EN.ui.toastSwapped}${li.zh} · ${pool.idx + 1}/${valid.length}` : `已切換 ${li.zh}・第 ${pool.idx + 1}/${valid.length} 張`); }
     }
 
     /* 7. Simulated Elevation Profile & Climate Chart Builders */
@@ -2789,7 +2932,7 @@
         const x = 12 + p[0] * (W - 24), y = toY(p[1]) - 6;
         return `<text x="${x.toFixed(1)}" y="${Math.max(12, y).toFixed(1)}" text-anchor="middle" fill="var(--text)" font-size="10">${p[2]}</text>`;
       }).join("");
-      const cloud = reg.cloud ? `<ellipse cx="112" cy="${(toY(1086) - 8).toFixed(1)}" rx="46" ry="7" fill="var(--text)" fill-opacity="0.22"/><text x="112" y="${(toY(1086) - 18).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-size="9.5">桌布雲</text>` : "";
+      const cloud = reg.cloud ? `<ellipse cx="112" cy="${(toY(1086) - 8).toFixed(1)}" rx="46" ry="7" fill="var(--text)" fill-opacity="0.22"/><text x="112" y="${(toY(1086) - 18).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-size="9.5">${isEn() ? EN.ui.tablecloth : "桌布雲"}</text>` : "";
       const hy = calcHyps(reg, elev);
       const bars = reg.hyps.map(h => {
         const y1 = toY(h.hi), y2 = toY(h.lo), bh = Math.max(6, y2 - y1 - 3), bw = (h.p / 80) * 110;
@@ -2802,7 +2945,7 @@
         ${cloud}${labels}
         <line x1="10" y1="${scanY.toFixed(1)}" x2="${W - 8}" y2="${scanY.toFixed(1)}" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3"/>
         <line x1="442" y1="14" x2="442" y2="${H}" stroke="var(--border)" stroke-width="1"/>
-        <text x="448" y="12" fill="var(--subtle)" font-size="10">海拔面積佔比</text>
+        <text x="448" y="12" fill="var(--subtle)" font-size="10">${isEn() ? EN.ui.hypsShareTitle : "海拔面積佔比"}</text>
         ${bars}
       `;
     }
@@ -2821,14 +2964,14 @@
       let html = "";
       for (let c = 0; c < 2; c++) {
         ids.forEach(id => {
-          const it = itemsMap.get(id), pool = poolsMap.get(id);
+          const it = locItem(itemsMap.get(id)), pool = poolsMap.get(id);
           const sub = it.kind === "plant" ? `<em class="taxon">${it.sub}</em>` : `<span class="num">${it.sub}</span>`;
           html += `<article class="card" data-id="${id}">
             <div class="card-backdrop"><img class="card-photo" alt="${it.zh}" decoding="async"/></div>
             <canvas class="dot-canvas"></canvas>
             <div class="card-pills">
               <span class="pill-tag num">${it.alt}</span>
-              <button type="button" class="btn-swap" data-id="${id}" aria-label="切換 ${it.zh} 實照">換照 1/${getValidUrls(pool).length}</button>
+              <button type="button" class="btn-swap" data-id="${id}" aria-label="${isEn() ? "Swap photo of " + it.zh : "切換 " + it.zh + " 實照"}">${isEn() ? EN.ui.swap : "換照"} ${(pool.idx || 0) + 1}/${getValidUrls(pool).length}</button>
             </div>
             <div class="card-body">
               <div class="card-title">${it.zh}</div>
@@ -2910,51 +3053,72 @@
       return ctrl;
     }
 
-    function selectRegion(code, scroll) {
+    function renderEmptyStage() {
       const stage = document.getElementById("region-stage");
-      if (state.activeReg === code) {
+      if (!stage) return;
+      stage.innerHTML = isEn()
+        ? `<div class="container"><div class="stage-empty"><strong>${EN.sections.stageEmptyStrong}</strong>${EN.sections.stageEmptyBody}</div></div>`
+        : `<div class="container"><div class="stage-empty"><strong>請點選上方任一分區按鈕或地圖輪廓</strong>系統將即時展開該區之地形剖面、海拔面積佔比、氣候對比、地域人文及三十張實照卡片。</div></div>`;
+    }
+    function formatHypsHtml(hy) {
+      return isEn()
+        ? `<span>${EN.ui.hypsBand}<strong class="num">${hy.act.p}%</strong></span><span>${EN.ui.hypsBelow}<strong class="num">${hy.cum}%</strong>${EN.ui.hypsBelowEnd}</span>`
+        : `<span>此海拔帶佔全區約 <strong class="num">${(hy.act.p / 10).toFixed(1)} 成（${hy.act.p}%）</strong></span><span>全區約 <strong class="num">${(hy.cum / 10).toFixed(1)} 成（${hy.cum}%）</strong> 位於此海拔以下</span>`;
+    }
+    function formatBandHtml(band) {
+      const u = isEn() ? EN.ui : { bandKey: "海拔帶", rockKey: "基岩與土壤", rainKey: "年降水量", vegKey: "植被群系", taxaKey: "指標類群" };
+      return `<div><span class="t-key">${u.bandKey}</span><span class="t-val">${band.b}</span></div><div><span class="t-key">${u.rockKey}</span><span class="t-val">${band.r}</span></div><div><span class="t-key">${u.rainKey}</span><span class="t-val num">${band.rn}</span></div><div><span class="t-key">${u.vegKey}</span><span class="t-val">${band.v}</span></div><div style="grid-column:1/-1;"><span class="t-key">${u.taxaKey}</span><span class="t-val">${band.t}</span></div>`;
+    }
+    function selectRegion(code, scroll, forceRender) {
+      const stage = document.getElementById("region-stage");
+      if (!forceRender && state.activeReg === code) {
         state.activeReg = null;
+        state.activeElev = null;
         document.documentElement.style.removeProperty("--wp-tint");
         teardownRails();
-        stage.innerHTML = `<div class="container"><div class="stage-empty"><strong>請點選上方任一分區按鈕或地圖輪廓</strong>系統將即時展開該區之地形剖面、海拔面積佔比、氣候對比、地域人文及三十張實照卡片。</div></div>`;
+        renderEmptyStage();
         updateDeckUI(); renderMainMap();
         return;
       }
       const idx = DATA.regions.findIndex(r => r.code === code);
       if (idx < 0) return;
+      const keepState = forceRender && state.activeReg === code;
       state.activeReg = code;
-      state.activeFeatIdx = null;
+      if (!keepState) state.activeFeatIdx = null;
       teardownRails();
-      const reg = DATA.regions[idx];
+      const rawReg = DATA.regions[idx];
+      const reg = locReg(rawReg);
       document.documentElement.style.setProperty("--wp-tint", reg.color);
-      const prev = DATA.regions[(idx + DATA.regions.length - 1) % DATA.regions.length];
-      const next = DATA.regions[(idx + 1) % DATA.regions.length];
-      const initE = Math.round((reg.minE + reg.maxE) * 0.48);
+      const prev = locReg(DATA.regions[(idx + DATA.regions.length - 1) % DATA.regions.length]);
+      const next = locReg(DATA.regions[(idx + 1) % DATA.regions.length]);
+      const initE = (keepState && state.activeElev !== null) ? state.activeElev : Math.round((reg.minE + reg.maxE) * 0.48);
+      state.activeElev = initE;
       const hy = calcHyps(reg, initE);
       const band = reg.bands.find(b => initE >= b.lo && initE <= b.hi) || reg.bands[0];
       const kBadges = reg.koppen.map(c => {
         const k = DATA.koppen.find(x => x.code === c);
-        return `<span class="k-badge">${k ? k.name : c}</span>`;
+        return `<span class="k-badge">${k ? locKoppen(k).name : c}</span>`;
       }).join("");
       const subMap = getRegionSubBox(reg.code);
       const geoList = (DATA.landGeo && DATA.landGeo[reg.code]) || [];
       const chipsHtml = reg._landIds.map((lid, i) => {
-        const it = itemsMap.get(lid);
+        const it = locItem(itemsMap.get(lid));
         const f = geoList[i] || { t: "pt", s: it.zh };
         const ico = f.t === "pt" ? "◆" : (f.t === "line" ? "〰" : "⬚");
-        return `<button type="button" class="loc-chip" data-fidx="${i}"><span class="num">${i + 1}</span><span class="g-ico">${ico}</span><span>${f.s}</span></button>`;
+        return `<button type="button" class="loc-chip ${state.activeFeatIdx === i ? "is-on" : ""}" data-fidx="${i}"><span class="num">${i + 1}</span><span class="g-ico">${ico}</span><span>${locFeatLabel(reg.code, i, f.s)}</span></button>`;
       }).join("");
+      const u = isEn() ? EN.ui : null;
 
       stage.innerHTML = `<section class="region-chapter">
         <div class="container">
           <header class="chapter-head-row">
             <div>
-              <div class="chapter-code">${reg.idx} · ${reg.code} · 最高海拔 <span class="num">${reg.maxE.toLocaleString()} m</span> · ${reg.area} · ${reg.endemics}</div>
+              <div class="chapter-code">${reg.idx} · ${reg.code} · ${u ? u.maxElev : "最高海拔"} <span class="num">${reg.maxE.toLocaleString()} m</span> · ${reg.area} · ${reg.endemics}</div>
               <h2 class="chapter-title">${reg.nameZh}</h2>
-              <div class="chapter-sub">${reg.nameEn} · ${reg.tag}</div>
+              <div class="chapter-sub">${isEn() ? reg.tag : reg.nameEn + " · " + reg.tag}</div>
               <div class="chapter-badges">${kBadges}</div>
             </div>
-            <button type="button" class="btn-collapse" id="btn-collapse-reg" aria-label="關閉">×</button>
+            <button type="button" class="btn-collapse" id="btn-collapse-reg" aria-label="${u ? u.closeAria : "關閉"}">×</button>
           </header>
 
           <div class="chapter-grid">
@@ -2963,51 +3127,42 @@
                 <div class="submap-wrap">
                   <svg class="submap-svg" id="submap-svg" viewBox="${subMap.vb}">${buildMapInner("topo", "ALL", { clipId: "cape-land-clip-sub", zoomScale: subMap.k, focusCode: reg.code })}</svg>
                   <div class="submap-overlay-top">
-                    <span class="submap-legend">◆ 點位 &nbsp;〰 河谷山脊 &nbsp;⬚ 地理範圍</span>
-                    <button type="button" class="submap-toggle ${state.showMapLabels ? "is-on" : ""}" id="btn-map-labels">地名標註</button>
+                    <span class="submap-legend">${u ? u.mapLegend : "◆ 點位 &nbsp;〰 河谷山脊 &nbsp;⬚ 地理範圍"}</span>
+                    <button type="button" class="submap-toggle ${state.showMapLabels ? "is-on" : ""}" id="btn-map-labels">${u ? u.mapLabels : "地名標註"}</button>
                   </div>
                   <div class="submap-callout" id="submap-callout">
                     <div class="submap-callout-info" id="submap-callout-info"></div>
-                    <button type="button" class="submap-callout-btn" id="btn-callout-modal">詳情</button>
+                    <button type="button" class="submap-callout-btn" id="btn-callout-modal">${u ? u.details : "詳情"}</button>
                   </div>
                 </div>
                 <div class="locator-strip" id="locator-strip">${chipsHtml}</div>
-                <div class="submap-meta"><span>主導基岩：${reg.rockSum}</span><span class="num">${reg.koppen.join(" · ")}</span></div>
+                <div class="submap-meta"><span>${u ? u.bedrock : "主導基岩："}${reg.rockSum}</span><span class="num">${reg.koppen.join(" · ")}</span></div>
               </div>
               <div class="panel panel-pad">
-                <div class="panel-label"><span>月均降雨與氣溫節律</span><span class="meta num">年雨量約 ${reg.rain.reduce((a, b) => a + b, 0)} mm</span></div>
+                <div class="panel-label"><span>${u ? u.climateTitle : "月均降雨與氣溫節律"}</span><span class="meta num">${u ? u.annualRain : "年雨量約 "}${reg.rain.reduce((a, b) => a + b, 0)} mm</span></div>
                 ${buildClimateSVG(reg)}
-                <div class="climate-contrast"><strong>鄰區氣候對比：</strong>${reg.contrast}</div>
+                <div class="climate-contrast"><strong>${u ? u.climateContrast : "鄰區氣候對比："}</strong>${reg.contrast}</div>
               </div>
             </div>
 
             <div class="geo-col">
               <div class="panel panel-pad">
-                <div class="panel-label"><span>互動海拔剖面檢索</span><span class="meta num">${reg.minE} – ${reg.maxE.toLocaleString()} m</span></div>
+                <div class="panel-label"><span>${u ? u.profileTitle : "互動海拔剖面檢索"}</span><span class="meta num">${reg.minE} – ${reg.maxE.toLocaleString()} m</span></div>
                 <svg class="profile-svg" id="psvg" viewBox="0 0 600 165">${renderProfileSVG(reg, initE)}</svg>
-                <div class="profile-metrics" id="pmet">
-                  <span>此海拔帶佔全區約 <strong class="num">${(hy.act.p / 10).toFixed(1)} 成（${hy.act.p}%）</strong></span>
-                  <span>全區約 <strong class="num">${(hy.cum / 10).toFixed(1)} 成（${hy.cum}%）</strong> 位於此海拔以下</span>
-                </div>
+                <div class="profile-metrics" id="pmet">${formatHypsHtml(hy)}</div>
                 <div class="transect-slider-wrap">
-                  <input type="range" class="transect-slider" id="pslider" min="${reg.minE}" max="${reg.maxE}" value="${initE}" aria-label="海拔高度滑桿"/>
+                  <input type="range" class="transect-slider" id="pslider" min="${reg.minE}" max="${reg.maxE}" value="${initE}" aria-label="${u ? u.profileTitle : "海拔高度滑桿"}"/>
                   <div class="transect-readout num" id="pread">${initE.toLocaleString()} m</div>
                 </div>
-                <div class="transect-grid" id="pgrid">
-                  <div><span class="t-key">海拔帶</span><span class="t-val">${band.b}</span></div>
-                  <div><span class="t-key">基岩與土壤</span><span class="t-val">${band.r}</span></div>
-                  <div><span class="t-key">年降水量</span><span class="t-val num">${band.rn}</span></div>
-                  <div><span class="t-key">植被群系</span><span class="t-val">${band.v}</span></div>
-                  <div style="grid-column:1/-1;"><span class="t-key">指標類群</span><span class="t-val">${band.t}</span></div>
-                </div>
-                <div class="profile-disclaimer">地形剖面與面積佔比為地貌模擬估計</div>
+                <div class="transect-grid" id="pgrid">${formatBandHtml(band)}</div>
+                <div class="profile-disclaimer">${u ? u.profileDisclaimer : "地形剖面與面積佔比為地貌模擬估計"}</div>
               </div>
               <article class="panel panel-pad monograph-prose">
-                <h3>地理氣候與植物相特色</h3>
+                <h3>${u ? u.proseTitle : "地理氣候與植物相特色"}</h3>
                 ${reg.prose.map(p => `<p>${p}</p>`).join("")}
               </article>
               <article class="panel panel-pad monograph-prose">
-                <h3>地域人文</h3>
+                <h3>${u ? u.cultureTitle : "地域人文"}</h3>
                 <p>${reg.culture}</p>
               </article>
             </div>
@@ -3016,10 +3171,10 @@
 
         <div class="rail-block">
           <div class="rail-band-head">
-            <h3 class="rail-band-title">山川、水文與微氣候</h3>
+            <h3 class="rail-band-title">${u ? u.railLand : "山川、水文與微氣候"}</h3>
             <div class="rail-arrows">
-              <button type="button" class="arrow-btn" data-ri="0" data-st="-1" aria-label="向左">‹</button>
-              <button type="button" class="arrow-btn" data-ri="0" data-st="1" aria-label="向右">›</button>
+              <button type="button" class="arrow-btn" data-ri="0" data-st="-1" aria-label="Previous">‹</button>
+              <button type="button" class="arrow-btn" data-ri="0" data-st="1" aria-label="Next">›</button>
             </div>
           </div>
           <div class="rail-viewport" id="vp-L"><div class="rail-track" id="tr-L"></div></div>
@@ -3027,10 +3182,10 @@
 
         <div class="rail-block">
           <div class="rail-band-head">
-            <h3 class="rail-band-title">代表植物</h3>
+            <h3 class="rail-band-title">${u ? u.railPlant : "代表植物"}</h3>
             <div class="rail-arrows">
-              <button type="button" class="arrow-btn" data-ri="1" data-st="-1" aria-label="向左">‹</button>
-              <button type="button" class="arrow-btn" data-ri="1" data-st="1" aria-label="向右">›</button>
+              <button type="button" class="arrow-btn" data-ri="1" data-st="-1" aria-label="Previous">‹</button>
+              <button type="button" class="arrow-btn" data-ri="1" data-st="1" aria-label="Next">›</button>
             </div>
           </div>
           <div class="rail-viewport" id="vp-P"><div class="rail-track" id="tr-P"></div></div>
@@ -3038,9 +3193,9 @@
 
         <div class="container">
           <div class="chapter-nav-bar">
-            <button type="button" class="chapter-nav-btn" data-nav="${prev.code}">← 上一分區：${prev.code} ${prev.shortZh}</button>
-            <button type="button" class="chapter-nav-btn" id="btn-back-deck">回到分區選單</button>
-            <button type="button" class="chapter-nav-btn" data-nav="${next.code}">下一分區：${next.code} ${next.shortZh} →</button>
+            <button type="button" class="chapter-nav-btn" data-nav="${prev.code}">${u ? u.prevCentre : "← 上一分區："}${prev.code} ${prev.shortZh}</button>
+            <button type="button" class="chapter-nav-btn" id="btn-back-deck">${u ? u.backDeck : "回到分區選單"}</button>
+            <button type="button" class="chapter-nav-btn" data-nav="${next.code}">${u ? u.nextCentre : "下一分區："}${next.code} ${next.shortZh} →</button>
           </div>
         </div>
       </section>`;
@@ -3049,13 +3204,14 @@
 
       const updateElev = val => {
         const eVal = Math.max(reg.minE, Math.min(reg.maxE, Math.round(val)));
+        state.activeElev = eVal;
         document.getElementById("pslider").value = eVal;
         document.getElementById("pread").textContent = `${eVal.toLocaleString()} m`;
         document.getElementById("psvg").innerHTML = renderProfileSVG(reg, eVal);
         const h2 = calcHyps(reg, eVal);
-        document.getElementById("pmet").innerHTML = `<span>此海拔帶佔全區約 <strong class="num">${(h2.act.p / 10).toFixed(1)} 成（${h2.act.p}%）</strong></span><span>全區約 <strong class="num">${(h2.cum / 10).toFixed(1)} 成（${h2.cum}%）</strong> 位於此海拔以下</span>`;
+        document.getElementById("pmet").innerHTML = formatHypsHtml(h2);
         const b2 = reg.bands.find(b => eVal >= b.lo && eVal <= b.hi) || reg.bands[0];
-        document.getElementById("pgrid").innerHTML = `<div><span class="t-key">海拔帶</span><span class="t-val">${b2.b}</span></div><div><span class="t-key">基岩與土壤</span><span class="t-val">${b2.r}</span></div><div><span class="t-key">年降水量</span><span class="t-val num">${b2.rn}</span></div><div><span class="t-key">植被群系</span><span class="t-val">${b2.v}</span></div><div style="grid-column:1/-1;"><span class="t-key">指標類群</span><span class="t-val">${b2.t}</span></div>`;
+        document.getElementById("pgrid").innerHTML = formatBandHtml(b2);
       };
       document.getElementById("pslider").addEventListener("input", e => updateElev(Number(e.target.value)));
       const psvg = document.getElementById("psvg");
@@ -3081,7 +3237,7 @@
         const co = document.getElementById("submap-callout");
         const coInfo = document.getElementById("submap-callout-info");
         if (state.activeFeatIdx !== null && reg._landIds[state.activeFeatIdx]) {
-          const it = itemsMap.get(reg._landIds[state.activeFeatIdx]);
+          const it = locItem(itemsMap.get(reg._landIds[state.activeFeatIdx]));
           coInfo.innerHTML = `<strong class="num">${state.activeFeatIdx + 1}.</strong> <strong>${it.zh}</strong>${it.localName ? ` · ${it.localName.split("·")[0].trim()}` : ""} · <span class="num">${it.alt}</span>`;
           co.classList.add("is-open");
         } else if (co) {
@@ -3125,43 +3281,55 @@
 
     /* 9. Tactile 7-Region Selector Deck & Comparison Table */
     function updateDeckUI() {
+      const exp = isEn() ? EN.ui.expanded : "已展開";
+      const tap = isEn() ? EN.ui.expand : "點選展開";
       document.querySelectorAll("#region-deck .region-btn").forEach(btn => {
         const on = btn.dataset.code === state.activeReg;
         btn.classList.toggle("is-active", on);
-        btn.querySelector(".region-btn-hint").textContent = on ? "已展開" : "點選展開";
+        btn.querySelector(".region-btn-hint").textContent = on ? exp : tap;
       });
+    }
+    function renderRegionDeckAndTable() {
+      const deck = document.getElementById("region-deck");
+      const tbody = document.getElementById("cmp-tbody");
+      const tap = isEn() ? EN.ui.expand : "點選展開";
+      if (deck) {
+        deck.innerHTML = DATA.regions.map(raw => {
+          const r = locReg(raw);
+          return `<button type="button" class="region-btn" data-code="${r.code}" style="--rc:${r.color};">
+            <div class="region-btn-main">
+              <div class="region-btn-meta num">${r.idx} · ${r.code} · ${r.maxE.toLocaleString()} m</div>
+              <div class="region-btn-name">${r.nameZh}</div>
+              <div class="region-btn-hint">${tap}</div>
+            </div>
+            <span class="region-btn-chev" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </span>
+          </button>`;
+        }).join("");
+        updateDeckUI();
+      }
+      if (tbody) {
+        tbody.innerHTML = DATA.regions.map(raw => {
+          const r = locReg(raw);
+          return `<tr data-code="${r.code}">
+            <td><strong>${r.code} ${r.nameZh}</strong></td>
+            <td class="num">${r.maxE.toLocaleString()} m</td>
+            <td>${r.koppen.join(" / ")}</td>
+            <td>${r.rockSum}</td>
+            <td>${r.rep}</td>
+          </tr>`;
+        }).join("");
+      }
     }
 
     try {
-      const deck = document.getElementById("region-deck");
-      deck.innerHTML = DATA.regions.map(r => `
-        <button type="button" class="region-btn" data-code="${r.code}" style="--rc:${r.color};">
-          <div class="region-btn-main">
-            <div class="region-btn-meta num">${r.idx} · ${r.code} · ${r.maxE.toLocaleString()} m</div>
-            <div class="region-btn-name">${r.nameZh}</div>
-            <div class="region-btn-hint">點選展開</div>
-          </div>
-          <span class="region-btn-chev" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </span>
-        </button>
-      `).join("");
-      deck.addEventListener("click", e => {
+      renderRegionDeckAndTable();
+      document.getElementById("region-deck").addEventListener("click", e => {
         const b = e.target.closest(".region-btn[data-code]");
         if (b) selectRegion(b.dataset.code, true);
       });
-
-      const tbody = document.getElementById("cmp-tbody");
-      tbody.innerHTML = DATA.regions.map(r => `
-        <tr data-code="${r.code}">
-          <td><strong>${r.code} ${r.nameZh}</strong></td>
-          <td class="num">${r.maxE.toLocaleString()} m</td>
-          <td>${r.koppen.join(" / ")}</td>
-          <td>${r.rockSum}</td>
-          <td>${r.rep}</td>
-        </tr>
-      `).join("");
-      tbody.addEventListener("click", e => {
+      document.getElementById("cmp-tbody").addEventListener("click", e => {
         const tr = e.target.closest("tr[data-code]");
         if (tr) selectRegion(tr.dataset.code, true);
       });
@@ -3169,85 +3337,95 @@
 
 
     /* 9b. Mount Dedicated Fynbos Rail & Interactive 6-Topic Deck */
+    function teardownTopicRails() {
+      while (topicRails.length) {
+        const r = topicRails.pop();
+        r.canvases.forEach(c => { c.cv.width = 1; c.cv.height = 1; });
+      }
+    }
+    function updateTopicDeckUI() {
+      const exp = isEn() ? EN.ui.expanded : "已展開";
+      const tap = isEn() ? EN.ui.expand : "點選展開";
+      document.querySelectorAll("#topic-deck .topic-btn").forEach(b => {
+        const on = b.dataset.tid === activeTopicId;
+        b.classList.toggle("is-active", on);
+        b.querySelector(".topic-btn-hint").textContent = on ? exp : tap;
+      });
+    }
+    function renderTopicDeck() {
+      const tDeck = document.getElementById("topic-deck");
+      if (!tDeck) return;
+      const tap = isEn() ? EN.ui.expand : "點選展開";
+      tDeck.innerHTML = TOPICS_DATA.map(raw => {
+        const t = locTopic(raw);
+        return `<button type="button" class="topic-btn" data-tid="${t.id}" style="--tc:${t.color};">
+          <div style="min-width:0;">
+            <div class="topic-btn-meta num">${t.idx} · ${t.tag}</div>
+            <div class="topic-btn-name">${t.shortTitle}</div>
+            <div class="topic-btn-hint">${tap}</div>
+          </div>
+          <span class="region-btn-chev" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </button>`;
+      }).join("");
+      updateTopicDeckUI();
+    }
+    function selectTopic(tid, shouldScroll, forceRender) {
+      const tStage = document.getElementById("topic-stage");
+      if (!tStage) return;
+      if (!forceRender && activeTopicId === tid) {
+        activeTopicId = null;
+        teardownTopicRails();
+        tStage.innerHTML = "";
+        if (!state.activeReg) document.documentElement.style.removeProperty("--wp-tint");
+        updateTopicDeckUI();
+        return;
+      }
+      const raw = TOPICS_DATA.find(x => x.id === tid);
+      if (!raw) return;
+      const t = locTopic(raw);
+      activeTopicId = tid;
+      teardownTopicRails();
+      document.documentElement.style.setProperty("--wp-tint", t.color);
+      tStage.innerHTML = `
+        <article class="topic-stage-card">
+          <div class="topic-head-row">
+            <div>
+              <div class="topic-kicker" style="color:${t.color};">${t.idx} · ${t.tag}</div>
+              <h3 class="topic-h3">${t.title}</h3>
+            </div>
+            <button type="button" class="btn-collapse" id="btn-collapse-topic" aria-label="${isEn() ? EN.ui.closeAria : "關閉"}">×</button>
+          </div>
+          <p class="topic-lead">${t.lead}</p>
+          <div class="topic-prose">${t.prose.map(p => `<p>${p}</p>`).join("")}</div>
+          <div class="topic-hi-grid">${t.highlights.map(h => `<div class="topic-hi"><strong>${h.k}</strong><span>${h.v}</span></div>`).join("")}</div>
+          <div class="rail-head">
+            <div class="rail-title">${isEn() ? EN.ui.topicRailTitle : "代表物種"}</div>
+            <div class="rail-arrows">
+              <button type="button" class="arrow-btn topic-arrow" data-st="-1" aria-label="Previous">‹</button>
+              <button type="button" class="arrow-btn topic-arrow" data-st="1" aria-label="Next">›</button>
+            </div>
+          </div>
+          <div class="rail-viewport" id="vp-T"><div class="rail-track" id="tr-T"></div></div>
+        </article>
+      `;
+      updateTopicDeckUI();
+      document.getElementById("btn-collapse-topic").addEventListener("click", () => selectTopic(tid, false));
+      const tRail = buildRail("vp-T", "tr-T", raw._cardIds, -1, 16, topicRails);
+      tStage.querySelectorAll(".topic-arrow").forEach(b => b.addEventListener("click", () => {
+        if (tRail) { tRail.vel += Number(b.dataset.st) * 28; tRail.idleUntil = performance.now() + 2000; }
+      }));
+      if (shouldScroll) tStage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
     try {
       const fRail = buildRail("vp-F", "tr-F", fynbosIds, 1, 15, persistentRails);
       document.querySelectorAll(".fynbos-arrow").forEach(b => b.addEventListener("click", () => {
         if (fRail) { fRail.vel += Number(b.dataset.st) * 28; fRail.idleUntil = performance.now() + 2000; }
       }));
-
       const tDeck = document.getElementById("topic-deck");
-      const tStage = document.getElementById("topic-stage");
-      function teardownTopicRails() {
-        while (topicRails.length) {
-          const r = topicRails.pop();
-          r.canvases.forEach(c => { c.cv.width = 1; c.cv.height = 1; });
-        }
-      }
-      function updateTopicDeckUI() {
-        document.querySelectorAll("#topic-deck .topic-btn").forEach(b => {
-          const on = b.dataset.tid === activeTopicId;
-          b.classList.toggle("is-active", on);
-          b.querySelector(".topic-btn-hint").textContent = on ? "已展開" : "點選展開";
-        });
-      }
-      function selectTopic(tid, shouldScroll) {
-        if (!tStage) return;
-        if (activeTopicId === tid) {
-          activeTopicId = null;
-          teardownTopicRails();
-          tStage.innerHTML = "";
-          if (!state.activeReg) document.documentElement.style.removeProperty("--wp-tint");
-          updateTopicDeckUI();
-          return;
-        }
-        const t = TOPICS_DATA.find(x => x.id === tid);
-        if (!t) return;
-        activeTopicId = tid;
-        teardownTopicRails();
-        document.documentElement.style.setProperty("--wp-tint", t.color);
-        tStage.innerHTML = `
-          <article class="topic-stage-card">
-            <div class="topic-head-row">
-              <div>
-                <div class="topic-kicker" style="color:${t.color};">${t.idx} · ${t.tag}</div>
-                <h3 class="topic-h3">${t.title}</h3>
-              </div>
-              <button type="button" class="btn-collapse" id="btn-collapse-topic" aria-label="關閉">×</button>
-            </div>
-            <p class="topic-lead">${t.lead}</p>
-            <div class="topic-prose">${t.prose.map(p => `<p>${p}</p>`).join("")}</div>
-            <div class="topic-hi-grid">${t.highlights.map(h => `<div class="topic-hi"><strong>${h.k}</strong><span>${h.v}</span></div>`).join("")}</div>
-            <div class="rail-head">
-              <div class="rail-title">代表物種</div>
-              <div class="rail-arrows">
-                <button type="button" class="arrow-btn topic-arrow" data-st="-1" aria-label="向左滑動">‹</button>
-                <button type="button" class="arrow-btn topic-arrow" data-st="1" aria-label="向右滑動">›</button>
-              </div>
-            </div>
-            <div class="rail-viewport" id="vp-T"><div class="rail-track" id="tr-T"></div></div>
-          </article>
-        `;
-        updateTopicDeckUI();
-        document.getElementById("btn-collapse-topic").addEventListener("click", () => selectTopic(tid, false));
-        const tRail = buildRail("vp-T", "tr-T", t._cardIds, -1, 16, topicRails);
-        tStage.querySelectorAll(".topic-arrow").forEach(b => b.addEventListener("click", () => {
-          if (tRail) { tRail.vel += Number(b.dataset.st) * 28; tRail.idleUntil = performance.now() + 2000; }
-        }));
-        if (shouldScroll) tStage.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
       if (tDeck) {
-        tDeck.innerHTML = TOPICS_DATA.map(t => `
-          <button type="button" class="topic-btn" data-tid="${t.id}" style="--tc:${t.color};">
-            <div style="min-width:0;">
-              <div class="topic-btn-meta num">${t.idx} · ${t.tag}</div>
-              <div class="topic-btn-name">${t.shortTitle}</div>
-              <div class="topic-btn-hint">點選展開</div>
-            </div>
-            <span class="region-btn-chev" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </span>
-          </button>
-        `).join("");
+        renderTopicDeck();
         tDeck.addEventListener("click", e => {
           const b = e.target.closest(".topic-btn[data-tid]");
           if (b) selectTopic(b.dataset.tid, true);
@@ -3261,26 +3439,125 @@
     /* 10. Card Detail Modal (No Image Source Credit Inside) */
     const modal = document.getElementById("field-modal");
     function openModal(id) {
-      const it = itemsMap.get(id); if (!it || !modal) return;
+      const raw = itemsMap.get(id); if (!raw || !modal) return;
+      const it = locItem(raw);
+      state.openModalId = id;
+      const u = isEn() ? EN.ui : null;
       document.getElementById("modal-title").textContent = it.zh;
       document.getElementById("modal-latin").innerHTML = it.kind === "plant" ? `<em class="taxon">${it.sub}</em>` : `<span class="num">${it.sub}</span>`;
-      document.getElementById("modal-region").textContent = `${it.regName} · ${it.kind === "plant" ? "代表植物" : "山川、水文與微氣候"}`;
+      document.getElementById("modal-region").textContent = `${it.regName} · ${it.kind === "plant" ? (u ? u.modalKindPlant : "代表植物") : (u ? u.modalKindLand : "山川、水文與微氣候")}`;
       let dl = "";
       if (it.localName && it.localName.trim()) {
-        dl += `<div><dt>${it.kind === "plant" ? "本地名稱" : "本地稱謂"}</dt><dd>${it.localName}</dd></div>`;
+        dl += `<div><dt>${it.kind === "plant" ? (u ? u.modalLocalPlant : "本地名稱") : (u ? u.modalLocalLand : "本地稱謂")}</dt><dd>${it.localName}</dd></div>`;
       }
-      dl += `<div><dt>海拔分佈</dt><dd class="num">${it.alt}</dd></div>`;
-      dl += `<div><dt>${it.kind === "plant" ? "生態" : "地理水文"}</dt><dd>${it.note}</dd></div>`;
+      dl += `<div><dt>${u ? u.modalAlt : "海拔分佈"}</dt><dd class="num">${it.alt}</dd></div>`;
+      dl += `<div><dt>${it.kind === "plant" ? (u ? u.modalEco : "生態") : (u ? u.modalGeo : "地理水文")}</dt><dd>${it.note}</dd></div>`;
       if (it.ethno && it.ethno.trim()) {
-        dl += `<div><dt>人文民俗</dt><dd>${it.ethno}</dd></div>`;
+        dl += `<div><dt>${u ? u.modalEthno : "人文民俗"}</dt><dd>${it.ethno}</dd></div>`;
       }
       document.getElementById("modal-dl").innerHTML = dl;
       modal.classList.add("is-open");
     }
     try {
-      document.getElementById("modal-close").addEventListener("click", () => modal.classList.remove("is-open"));
-      modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("is-open"); });
-      window.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("is-open"); });
+      const closeM = () => { modal.classList.remove("is-open"); state.openModalId = null; };
+      document.getElementById("modal-close").addEventListener("click", closeM);
+      modal.addEventListener("click", e => { if (e.target === modal) closeM(); });
+      window.addEventListener("keydown", e => { if (e.key === "Escape") closeM(); });
+    } catch (e) { console.error(e); }
+
+    /* 10b. Bilingual Switcher (Traditional Chinese zh-Hant-HK ↔ British English en-GB) */
+    function refreshPersistentRailCards() {
+      document.querySelectorAll("#tr-F .card").forEach(cardEl => {
+        const id = cardEl.dataset.id;
+        const raw = itemsMap.get(id), pool = poolsMap.get(id);
+        if (!raw || !pool) return;
+        const it = locItem(raw);
+        const tEl = cardEl.querySelector(".card-title"); if (tEl) tEl.textContent = it.zh;
+        const pEl = cardEl.querySelector(".pill-tag"); if (pEl) pEl.textContent = it.alt;
+        const fEl = cardEl.querySelector(".card-footer span:first-child"); if (fEl) fEl.innerHTML = it.localName ? it.localName.split("·")[0].trim() : it.regCode;
+        const img = cardEl.querySelector("img.card-photo"); if (img) img.alt = it.zh;
+        updateSwapLabel(id);
+      });
+    }
+    function applyLanguage() {
+      const en = isEn();
+      document.documentElement.lang = en ? "en-GB" : "zh-Hant-HK";
+      document.title = en ? EN.docTitle : ZH_SNAP.docTitle;
+      const lbtn = document.getElementById("btn-lang");
+      if (lbtn) {
+        lbtn.textContent = en ? "中" : "Eng";
+        lbtn.setAttribute("aria-label", en ? "切換為繁體中文" : "Switch to British English");
+      }
+      const tbtn = document.getElementById("btn-theme");
+      if (tbtn) tbtn.setAttribute("aria-label", en ? EN.ui.themeAria : "切換深淺外觀");
+
+      document.querySelector(".brand-title").textContent = en ? EN.brandTitle : ZH_SNAP.brandTitle;
+      document.querySelector(".eyebrow").textContent = en ? EN.eyebrow : ZH_SNAP.eyebrow;
+      document.querySelector(".hero h1").textContent = en ? EN.heroH1 : ZH_SNAP.heroH1;
+      document.querySelector(".hero-lead").textContent = en ? EN.heroLead : ZH_SNAP.heroLead;
+
+      document.querySelectorAll("#quartet-grid .q-card").forEach((c, i) => {
+        const src = en ? EN.quartet[i] : ZH_SNAP.quartet[i];
+        c.querySelector("h3").textContent = src.h3;
+        c.querySelector(".q-sub").innerHTML = src.sub;
+        c.querySelector("p").innerHTML = src.p;
+      });
+
+      document.querySelector("#fynbos-section .section-title").textContent = en ? EN.fynbos.title : ZH_SNAP.fynbosTitle;
+      document.querySelector("#fynbos-section .section-sub").innerHTML = en ? EN.fynbos.sub : ZH_SNAP.fynbosSub;
+      document.querySelectorAll("#fynbos-section .triad-box").forEach((b, i) => {
+        const src = en ? EN.fynbos.triad[i] : ZH_SNAP.fynbosTriad[i];
+        b.querySelector("h4").innerHTML = src.h4;
+        b.querySelector(".triad-meta").innerHTML = src.meta;
+        b.querySelector("p").innerHTML = src.p;
+      });
+      document.querySelector("#fynbos-section .rail-title").textContent = en ? EN.fynbos.railTitle : ZH_SNAP.fynbosRail;
+
+      document.querySelector("#map-section .section-title").textContent = en ? EN.map.title : ZH_SNAP.mapTitle;
+      document.querySelector("#map-section .section-sub").textContent = en ? EN.map.sub : ZH_SNAP.mapSub;
+      const tabKeys = ["topo", "geo", "ocean"];
+      document.querySelectorAll("#map-layer-tabs .pill-btn").forEach((b, i) => {
+        b.textContent = en ? EN.map.tabs[tabKeys[i]] : ZH_SNAP.mapTabs[i];
+      });
+
+      document.querySelector("#selector-section .section-title").textContent = en ? EN.sections.regionsTitle : ZH_SNAP.regionsTitle;
+      document.querySelector("#selector-section .section-sub").textContent = en ? EN.sections.regionsSub : ZH_SNAP.regionsSub;
+      document.querySelector("#topics-section .section-title").textContent = en ? EN.sections.topicsTitle : ZH_SNAP.topicsTitle;
+      document.querySelector("#topics-section .section-sub").textContent = en ? EN.sections.topicsSub : ZH_SNAP.topicsSub;
+      document.querySelector("#cmp-section .section-title").textContent = en ? EN.sections.cmpTitle : ZH_SNAP.cmpTitle;
+      document.querySelector("#cmp-section .section-sub").textContent = en ? EN.sections.cmpSub : ZH_SNAP.cmpSub;
+      document.querySelectorAll("#cmp-table thead th").forEach((th, i) => {
+        th.textContent = en ? EN.sections.cmpHeaders[i] : ZH_SNAP.cmpHeaders[i];
+      });
+
+      document.querySelector(".ref-drawer > summary").textContent = en ? EN.sections.refSummary : ZH_SNAP.refSummary;
+      document.querySelector(".ref-drawer .ref-body").innerHTML = en ? EN.refsHtml : ZH_SNAP.refBody;
+      document.querySelector(".footer-credit").textContent = en ? EN.sections.footerCredit : ZH_SNAP.footerCredit;
+
+      renderMainMap();
+      renderKoppen();
+      renderRegionDeckAndTable();
+      renderTopicDeck();
+      refreshPersistentRailCards();
+
+      if (state.activeReg) selectRegion(state.activeReg, false, true);
+      else renderEmptyStage();
+      if (activeTopicId) selectTopic(activeTopicId, false, true);
+      if (state.openModalId && modal && modal.classList.contains("is-open")) openModal(state.openModalId);
+      state.dirty = true;
+    }
+    try {
+      const savedLang = localStorage.getItem("cape_atlas_lang");
+      if (savedLang === "en" || savedLang === "zh") state.lang = savedLang;
+      if (state.lang === "en") applyLanguage();
+      const lbtn = document.getElementById("btn-lang");
+      if (lbtn) {
+        lbtn.addEventListener("click", () => {
+          state.lang = state.lang === "zh" ? "en" : "zh";
+          try { localStorage.setItem("cape_atlas_lang", state.lang); } catch (e) {}
+          applyLanguage();
+        });
+      }
     } catch (e) { console.error(e); }
 
     /* 11. Master 60FPS Animation Loop (Wallpaper Mist-Sweep + Card Star-Mist) */
