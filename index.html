@@ -84,24 +84,24 @@
       position: absolute;
       inset: 0;
       background-image: url("./assets/primavera-wallpaper.jpg");
-      background-repeat: repeat;
-      background-position: center;
-      background-size: min(540px, 82vmin) auto;
-      filter: saturate(0.62) brightness(1.12) contrast(1.06);
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      filter: saturate(0.86) brightness(1.04) contrast(1.10);
       transition: filter 0.35s ease;
     }
     [data-theme="light"] .wp-img {
-      filter: invert(1) hue-rotate(180deg) saturate(0.42) brightness(1.04) contrast(0.90);
+      filter: invert(1) hue-rotate(180deg) saturate(0.58) brightness(1.02) contrast(0.94);
     }
     .wp-tint {
       position: absolute;
       inset: 0;
-      background: var(--wp-tint, var(--accent));
+      background: linear-gradient(135deg, var(--wp-tint, var(--accent)) 0%, var(--sage) 100%);
       mix-blend-mode: color;
-      opacity: 0.78;
-      transition: background-color 0.6s ease, opacity 0.35s ease;
+      opacity: 0.42;
+      transition: opacity 0.35s ease;
     }
-    [data-theme="light"] .wp-tint { opacity: 0.62; }
+    [data-theme="light"] .wp-tint { opacity: 0.44; }
     .wp-veil {
       position: absolute;
       inset: 0;
@@ -2709,8 +2709,8 @@
       wpLastTheme = state.theme;
       const d = wpImgData.data;
       const r = isDark ? 13 : 245, g = isDark ? 15 : 242, b = isDark ? 13 : 234;
-      const aClosed = isDark ? 0.94 : 0.96, aOpen = isDark ? 0.24 : 0.56;
-      const mt = reducedMotion ? 1.8 : state.maskTime * 0.42;
+      const aClosed = isDark ? 0.985 : 0.98, aOpen = isDark ? 0.38 : 0.64;
+      const mt = reducedMotion ? 1.8 : state.maskTime * 0.22;
       const sx = vw / WP_W, sy = vh / WP_H;
       let idx = 0;
       for (let y = 0; y < WP_H; y++) {
@@ -2718,10 +2718,11 @@
         for (let x = 0; x < WP_W; x++) {
           const px = x * sx;
           const wb = Math.sin(px * 0.0022 - py * 0.0030 + mt * 0.34) * 1.15 + Math.cos(px * 0.0015 + py * 0.0038 - mt * 0.26) * 0.72;
-          const sw1 = 0.5 + 0.5 * Math.sin(px * 0.0042 + py * 0.0032 - mt * 0.88 + wb);
-          const cl2 = 0.5 + 0.5 * (Math.sin(px * 0.0028 - py * 0.0040 + mt * 0.54) * 0.62 + Math.cos(px * 0.0052 + py * 0.0020 + mt * 0.38) * 0.38);
-          const br = 0.5 + 0.5 * Math.sin(mt * 0.48 + px * 0.0007);
-          const vOpen = ss5(0.24, 0.80, sw1 * 0.56 + cl2 * 0.30 + br * 0.14);
+          const sw1 = 0.5 + 0.5 * Math.sin(px * 0.0040 + py * 0.0030 - mt * 0.82 + wb);
+          const cl2 = 0.5 + 0.5 * (Math.sin(px * 0.0028 - py * 0.0040 + mt * 0.52) * 0.62 + Math.cos(px * 0.0050 + py * 0.0020 + mt * 0.36) * 0.38);
+          const br = 0.5 + 0.5 * Math.sin(mt * 0.44 + px * 0.0007);
+          const rawOpen = ss5(0.36, 0.84, sw1 * 0.56 + cl2 * 0.30 + br * 0.14);
+          const vOpen = Math.pow(rawOpen, 1.35);
           const veilA = aClosed + (aOpen - aClosed) * vOpen;
           d[idx++] = r;
           d[idx++] = g;
