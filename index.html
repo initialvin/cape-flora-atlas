@@ -162,11 +162,13 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      padding-top: env(safe-area-inset-top);
       background: var(--glass);
       border-bottom: 1px solid var(--border);
       -webkit-backdrop-filter: blur(16px) saturate(180%);
       backdrop-filter: blur(16px) saturate(180%);
+    }
+    @media (display-mode: standalone) {
+      .topbar { padding-top: env(safe-area-inset-top); }
     }
     .topbar-inner {
       max-width: 1220px;
@@ -285,8 +287,14 @@
     }
     .quartet-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: 1fr;
       gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .quartet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1100px) {
+      .quartet-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
     .q-card {
       position: relative;
@@ -414,11 +422,13 @@
       gap: 11px;
       margin-top: 12px;
     }
-    @media (min-width: 768px) {
+    @media (min-width: 768px) and (max-width: 1079px) {
       .region-selector-deck { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (min-width: 1080px) {
-      .region-selector-deck { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .region-selector-deck { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .region-selector-deck .region-btn { grid-column: span 3; }
+      .region-selector-deck .region-btn:nth-child(n+5) { grid-column: span 4; }
     }
     .region-btn {
       position: relative;
@@ -456,7 +466,7 @@
       background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 100%);
       box-shadow: 0 0 0 1px var(--border-strong), var(--btn-shadow);
     }
-    @media (max-width: 767px) {
+    @media (max-width: 1079px) {
       .region-btn[data-code="ECR"] { grid-column: 1 / -1; }
     }
     .region-btn-main { min-width: 0; flex: 1; }
@@ -1080,9 +1090,12 @@
     }
     .strata-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
       margin-top: 12px;
+    }
+    @media (min-width: 680px) {
+      .strata-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .strata-card {
       background: var(--surface-elev);
@@ -1099,9 +1112,12 @@
     /* Fynbos Showcase & Concept Contrast Strip */
     .fynbos-triad {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: 1fr;
       gap: 10px;
       margin-bottom: 16px;
+    }
+    @media (min-width: 720px) {
+      .fynbos-triad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .triad-box {
       background: var(--surface-panel);
@@ -1123,9 +1139,15 @@
     /* Interactive 6-Topic Evolutionary Deck & Stage */
     .topic-deck {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: 1fr;
       gap: 10px;
       margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .topic-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1024px) {
+      .topic-deck { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     .topic-btn {
       cursor: pointer;
@@ -1324,7 +1346,7 @@
             <div class="q-content">
               <h3>球根植物</h3>
               <div class="q-sub">Geophytes · 地下芽火後群芳</div>
-              <p>藉深埋地底之球莖、塊莖與鱗莖熬過乾旱夏月，全區彙聚逾二千種球根植物（特有率逾八成）；山火焚盡上層灌叢後旋即競相吐蕊，涵蓋鳶尾科（肖鳶尾屬 <em class="taxon">Moraea</em>、唐菖蒲屬 <em class="taxon">Gladiolus</em>）、石蒜科（燈臺花屬 <em class="taxon">Brunsvigia</em>、垂筒花屬 <em class="taxon">Cyrtanthus</em>）、酢漿草屬（<em class="taxon">Oxalis</em>）與迪薩蘭屬（<em class="taxon">Disa</em>）。</p>
+              <p>以地下球莖、塊莖與鱗莖度過旱夏，火後競相吐蕊；涵蓋鳶尾科、石蒜科與地生蘭科，全區逾二千種、特有率逾八成。</p>
             </div>
           </article>
         </div>
